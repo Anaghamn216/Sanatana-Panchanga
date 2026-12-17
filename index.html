@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="kn" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a2e12">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="application-name" content="Sanatana Panchanga">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panchanga">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>ಸನಾತನ ಪಂಚಾಂಗ – ನಮ್ಮ ಪಂಚಾಂಗ · ನಮ್ಮ ಜ್ಯೋತಿಷ್ಯ</title>
+<meta name="description" content="Offline Vedic astrology in English and Kannada: horoscope, charts, panchanga, Vimshottari dasha and Ashtakoota kundali matching (36 gunas).">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+<div id="welcome" role="dialog" aria-label="Welcome" ><div class="wc"><div class="om">ॐ</div><h1>HARE RAMA</h1><p class="wk">ಹರೇ ರಾಮ</p><div class="wt">tap to continue · ಮುಂದುವರಿಯಲು ಒತ್ತಿ</div></div></div>
+<header>
+  <div class="wrap">
+    <div class="mark">ॐ</div>
+    <div><h1 data-i="title">ಸನಾತನ ಪಂಚಾಂಗ</h1><small data-i="sub">ನಮ್ಮ ಪಂಚಾಂಗ · ನಮ್ಮ ಜ್ಯೋತಿಷ್ಯ</small></div>
+    <div class="spacer"></div>
+    <div class="tabs" id="tabs">
+      <button data-t="today" class="on" data-i="tab_today">ಪಂಚಾಂಗ</button>
+      <button data-t="chart" data-i="tab_chart">ಜ್ಯೋತಿಷ್ಯ</button>
+      <button data-t="match" data-i="tab_match">ಹೊಂದಾಣಿಕೆ</button>
+      <button data-t="learn" data-i="tab_learn">ಕಲಿಕೆ</button>
+    </div>
+    <div class="langsw" id="langsw" role="group" aria-label="Language">
+      <button data-l="en" class="">EN</button>
+      <button data-l="kn" class="on">ಕನ್ನಡ</button>
+    </div>
+    <button class="hbtn" id="themeBtn" data-ti="theme" title="ಥೀಮ್ ಬದಲಿಸಿ">☀</button>
+    <button class="avatar" id="profBtn" aria-label="Profile"><span class="av" id="profIni">👤</span><span class="avn" id="profName"></span></button>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- HOROSCOPE -->
+<section class="panel" id="p-chart">
+  <div class="layout">
+    <div>
+      <form class="card" id="form" autocomplete="off">
+        <h2 data-i="birth_details">ಜನ್ಮ ವಿವರಗಳು</h2>
+        <label for="j-prof-sel" id="jProfLbl">ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆ</label>
+        <select id="j-prof-sel"><option value="">— ಆರಿಸಿ —</option></select>
+        <label for="name" data-i="name">ಹೆಸರು</label>
+        <input id="name" type="text" data-ph="optional" placeholder="ಐಚ್ಛಿಕ">
+        <div class="row2">
+          <div>
+            <label for="gender" data-i="gender">Gender</label>
+            <select id="gender"><option value="" data-i="g_unspec"></option><option value="m" data-i="g_male"></option><option value="f" data-i="g_female"></option><option value="o" data-i="g_other"></option></select>
+          </div>
+          <div>
+            <label for="pcat" id="pcatLbl">ಗುಂಪು / ಸಂಬಂಧ</label>
+            <select id="pcat">
+              <option value="family">ಕುಟುಂಬ / Family</option>
+              <option value="self">ನನ್ನದು / Self</option>
+              <option value="match">ಹೊಂದಾಣಿಕೆ / Match</option>
+              <option value="client">ಕ್ಲೈಂಟ್ / Client</option>
+              <option value="other">ಇತರೆ / Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label for="date" data-i="date">ದಿನಾಂಕ</label><input id="date" type="date" min="1900-01-01" max="2150-12-31" required=""></div>
+          <div><label for="time" data-i="time">ಸಮಯ (ಸ್ಥಳೀಯ)</label><input id="time" type="time" step="1" value="06:00:00" required=""></div>
+        </div>
+        <label for="city" data-i="place">ಸ್ಥಳ</label>
+        <select id="city"></select>
+        <div class="row2">
+          <div><label for="lat" data-i="lat">ಅಕ್ಷಾಂಶ (ಉತ್ತರ +)</label><input id="lat" type="number" step="0.0001" min="-66" max="66" required=""></div>
+          <div><label for="lon" data-i="lon">ರೇಖಾಂಶ (ಪೂರ್ವ +)</label><input id="lon" type="number" step="0.0001" min="-180" max="180" required=""></div>
+        </div>
+        <div class="row2">
+          <div><label for="tz" data-i="tz">UTC ವ್ಯತ್ಯಾಸ (ಗಂಟೆ)</label><input id="tz" type="number" step="0.25" min="-12" max="14" required=""></div>
+          <div><label for="ayan" data-i="ayanamsa">ಅಯನಾಂಶ</label>
+            <select id="ayan">
+              <option value="lahiri" data-i="ay_lahiri">ಲಾಹಿರಿ (ಚಿತ್ರಪಕ್ಷ)</option>
+              <option value="raman" data-i="ay_raman">ರಾಮನ್ (ಅಂದಾಜು)</option>
+              <option value="none" data-i="ay_none">ಇಲ್ಲ (ಸಾಯನ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn" type="submit" data-i="calculate">ಲೆಕ್ಕ ಹಾಕಿ</button>
+          <button class="btn ghost" type="button" id="saveBtn" data-i="save_profile">ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ</button>
+          <button class="btn ghost" type="button" id="resetBtn" data-i="reset_btn">ಮರುಹೊಂದಿಸಿ</button>
+        </div>
+        <div class="err" id="err"></div>
+        <p class="note" data-i="form_note">ಜನ್ಮ ಸಮಯದಲ್ಲಿ ಇದ್ದ UTC ವ್ಯತ್ಯಾಸವನ್ನು ನಮೂದಿಸಿ (ಭಾರತ: 5.5). ಇಂಟರ್ನೆಟ್ ಹುಡುಕಾಟ ಇಲ್ಲ — ಹತ್ತಿರದ ನಗರವನ್ನು ಆರಿಸಿ ಅಥವಾ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.</p>
+      </form>
+
+    </div>
+
+    <div id="result"><div class="card empty">ಜನ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ <b>ಲೆಕ್ಕ ಹಾಕಿ</b> ಒತ್ತಿ.</div></div>
+  </div>
+</section>
+
+<!-- MATCH -->
+<section class="panel" id="p-match">
+  <div id="qrBox"></div>
+  <div id="privOut"></div>
+  <div class="card matchform">
+    <h2 data-i="match_title">ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ (ಅಷ್ಟಕೂಟ)</h2>
+    <p class="muted" data-i="match_intro">ವರ ಮತ್ತು ವಧುವಿನ ಜನ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ. ಇಬ್ಬರ ಚಂದ್ರ ನಕ್ಷತ್ರ ಮತ್ತು ರಾಶಿಯನ್ನು ಹೋಲಿಸಿ 36 ಗುಣಗಳಲ್ಲಿ ಅಂಕ ನೀಡಲಾಗುತ್ತದೆ; ಪ್ರತಿ ಅಂಶದ ಕಾರಣ, ದೋಷಗಳು ಮತ್ತು ಕುಜ (ಮಾಂಗಲ್ಯ) ದೋಷವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ.</p>
+  </div>
+  <form id="mform" class="matchform" autocomplete="off">
+    <div class="pair" id="pairBox"></div>
+    <div class="card">
+      <div class="row2">
+        <div><label for="m-ayan" data-i="ayanamsa">ಅಯನಾಂಶ</label>
+          <select id="m-ayan">
+            <option value="lahiri" data-i="ay_lahiri">ಲಾಹಿರಿ (ಚಿತ್ರಪಕ್ಷ)</option>
+            <option value="raman" data-i="ay_raman">ರಾಮನ್ (ಅಂದಾಜು)</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" type="submit" data-i="match_btn">ಜಾತಕ ಹೊಂದಿಸಿ</button><button class="btn ghost" type="button" id="mResetBtn" data-i="reset_btn" style="margin-left:8px">ಮರುಹೊಂದಿಸಿ</button></div>
+      </div>
+      <div class="err" id="merr"></div>
+    </div>
+  </form>
+  <div id="matchOut"></div>
+</section>
+
+<!-- TODAY -->
+<section class="panel on" id="p-today">
+  <div class="card">
+    <h2 data-i="todays_sky">ಇಂದಿನ ಆಕಾಶ</h2>
+    <p class="muted" id="todayWhen"></p>
+    <label for="t-city" data-i="place">ಸ್ಥಳ</label>
+    <select id="t-city"></select>
+    <div id="t-custom-box" style="display:none;margin-top:6px">
+      <div class="row2">
+        <div><label for="t-lat" data-i="lat">ಅಕ್ಷಾಂಶ (ಉತ್ತರ +)</label><input id="t-lat" type="number" step="0.0001" min="-66" max="66" value="12.9716"></div>
+        <div><label for="t-lon" data-i="lon">ರೇಖಾಂಶ (ಪೂರ್ವ +)</label><input id="t-lon" type="number" step="0.0001" min="-180" max="180" value="77.5946"></div>
+      </div>
+      <label for="t-tz" data-i="tz">UTC ವ್ಯತ್ಯಾಸ (ಗಂಟೆ)</label>
+      <input id="t-tz" type="number" step="0.25" min="-12" max="14" value="5.5">
+    </div>
+    <p class="note" style="margin-top:10px" data-i="today_note">ಪಂಚಾಂಗಕ್ಕೆ ಆಯ್ಕೆ ಮಾಡಿದ ಸ್ಥಳ (ಪೂರ್ವನಿಯೋಜಿತ: ಬೆಂಗಳೂರು) ಮತ್ತು ಜಾತಕ ಟ್ಯಾಬ್‌ನ ಅಯನಾಂಶವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.</p>
+    <div class="btns"><button class="btn sm" id="todayRefresh" data-i="refresh">ಹೊಸದಾಗಿಸಿ</button></div>
+  </div>
+  <div id="todayOut"></div>
+</section>
+
+<!-- LEARN -->
+<section class="panel" id="p-learn">
+  <div class="gl">
+    <div class="card"><h2 data-i="l_grahas">ಗ್ರಹಗಳು</h2><div class="scroll"><table id="tGraha" class="nw"><tbody><tr><th>ಸಂಕ್ಷೇಪ</th><th>ಹೆಸರು</th><th>ಇಂಗ್ಲಿಷ್</th></tr><tr><td>ಸೂ</td><td>ಸೂರ್ಯ</td><td>Sun</td></tr><tr><td>ಚಂ</td><td>ಚಂದ್ರ</td><td>Moon</td></tr><tr><td>ಕು</td><td>ಮಂಗಳ</td><td>Mars</td></tr><tr><td>ಬು</td><td>ಬುಧ</td><td>Mercury</td></tr><tr><td>ಗು</td><td>ಗುರು</td><td>Jupiter</td></tr><tr><td>ಶು</td><td>ಶುಕ್ರ</td><td>Venus</td></tr><tr><td>ಶ</td><td>ಶನಿ</td><td>Saturn</td></tr><tr><td>ರಾ</td><td>ರಾಹು</td><td>Mean node</td></tr><tr><td>ಕೇ</td><td>ಕೇತು</td><td>Mean node + 180°</td></tr></tbody></table></div></div>
+    <div class="card"><h2 data-i="l_rashis">ರಾಶಿಗಳು</h2><div class="scroll"><table id="tRashi" class="nw"><tbody><tr><th>#</th><th>ರಾಶಿ</th><th>ಪಾಶ್ಚಾತ್ಯ ಹೆಸರು</th><th>ಅಧಿಪತಿ</th></tr><tr><td>1</td><td>ಮೇಷ</td><td>Aries</td><td>ಮಂಗಳ</td></tr><tr><td>2</td><td>ವೃಷಭ</td><td>Taurus</td><td>ಶುಕ್ರ</td></tr><tr><td>3</td><td>ಮಿಥುನ</td><td>Gemini</td><td>ಬುಧ</td></tr><tr><td>4</td><td>ಕರ್ಕಾಟಕ</td><td>Cancer</td><td>ಚಂದ್ರ</td></tr><tr><td>5</td><td>ಸಿಂಹ</td><td>Leo</td><td>ಸೂರ್ಯ</td></tr><tr><td>6</td><td>ಕನ್ಯಾ</td><td>Virgo</td><td>ಬುಧ</td></tr><tr><td>7</td><td>ತುಲಾ</td><td>Libra</td><td>ಶುಕ್ರ</td></tr><tr><td>8</td><td>ವೃಶ್ಚಿಕ</td><td>Scorpio</td><td>ಮಂಗಳ</td></tr><tr><td>9</td><td>ಧನು</td><td>Sagittarius</td><td>ಗುರು</td></tr><tr><td>10</td><td>ಮಕರ</td><td>Capricorn</td><td>ಶನಿ</td></tr><tr><td>11</td><td>ಕುಂಭ</td><td>Aquarius</td><td>ಶನಿ</td></tr><tr><td>12</td><td>ಮೀನ</td><td>Pisces</td><td>ಗುರು</td></tr></tbody></table></div></div>
+    <div class="card"><h2 data-i="l_naks">ನಕ್ಷತ್ರಗಳು</h2><div class="scroll"><table id="tNak" class="nw"><tbody><tr><th>#</th><th>ನಕ್ಷತ್ರ</th><th>ದಶಾಧಿಪತಿ</th></tr><tr><td>1</td><td>ಅಶ್ವಿನಿ</td><td>ಕೇತು</td></tr><tr><td>2</td><td>ಭರಣಿ</td><td>ಶುಕ್ರ</td></tr><tr><td>3</td><td>ಕೃತ್ತಿಕಾ</td><td>ಸೂರ್ಯ</td></tr><tr><td>4</td><td>ರೋಹಿಣಿ</td><td>ಚಂದ್ರ</td></tr><tr><td>5</td><td>ಮೃಗಶಿರ</td><td>ಮಂಗಳ</td></tr><tr><td>6</td><td>ಆರ್ದ್ರಾ</td><td>ರಾಹು</td></tr><tr><td>7</td><td>ಪುನರ್ವಸು</td><td>ಗುರು</td></tr><tr><td>8</td><td>ಪುಷ್ಯ</td><td>ಶನಿ</td></tr><tr><td>9</td><td>ಆಶ್ಲೇಷಾ</td><td>ಬುಧ</td></tr><tr><td>10</td><td>ಮಘಾ</td><td>ಕೇತು</td></tr><tr><td>11</td><td>ಪೂರ್ವ ಫಲ್ಗುಣಿ</td><td>ಶುಕ್ರ</td></tr><tr><td>12</td><td>ಉತ್ತರ ಫಲ್ಗುಣಿ</td><td>ಸೂರ್ಯ</td></tr><tr><td>13</td><td>ಹಸ್ತ</td><td>ಚಂದ್ರ</td></tr><tr><td>14</td><td>ಚಿತ್ತಾ</td><td>ಮಂಗಳ</td></tr><tr><td>15</td><td>ಸ್ವಾತಿ</td><td>ರಾಹು</td></tr><tr><td>16</td><td>ವಿಶಾಖಾ</td><td>ಗುರು</td></tr><tr><td>17</td><td>ಅನುರಾಧಾ</td><td>ಶನಿ</td></tr><tr><td>18</td><td>ಜ್ಯೇಷ್ಠಾ</td><td>ಬುಧ</td></tr><tr><td>19</td><td>ಮೂಲಾ</td><td>ಕೇತು</td></tr><tr><td>20</td><td>ಪೂರ್ವಾಷಾಢ</td><td>ಶುಕ್ರ</td></tr><tr><td>21</td><td>ಉತ್ತರಾಷಾಢ</td><td>ಸೂರ್ಯ</td></tr><tr><td>22</td><td>ಶ್ರವಣ</td><td>ಚಂದ್ರ</td></tr><tr><td>23</td><td>ಧನಿಷ್ಠಾ</td><td>ಮಂಗಳ</td></tr><tr><td>24</td><td>ಶತಭಿಷಾ</td><td>ರಾಹು</td></tr><tr><td>25</td><td>ಪೂರ್ವಾಭಾದ್ರಪದ</td><td>ಗುರು</td></tr><tr><td>26</td><td>ಉತ್ತರಾಭಾದ್ರಪದ</td><td>ಶನಿ</td></tr><tr><td>27</td><td>ರೇವತಿ</td><td>ಬುಧ</td></tr></tbody></table></div></div>
+    <div class="card"><h2 data-i="l_dasha">ವಿಂಶೋತ್ತರಿ ದಶಾ ವರ್ಷಗಳು</h2><div class="scroll"><table id="tDasha" class="nw"><tbody><tr><th>ಅಧಿಪತಿ</th><th>ವರ್ಷ</th></tr><tr><td>ಕೇತು</td><td>7</td></tr><tr><td>ಶುಕ್ರ</td><td>20</td></tr><tr><td>ಸೂರ್ಯ</td><td>6</td></tr><tr><td>ಚಂದ್ರ</td><td>10</td></tr><tr><td>ಮಂಗಳ</td><td>7</td></tr><tr><td>ರಾಹು</td><td>18</td></tr><tr><td>ಗುರು</td><td>16</td></tr><tr><td>ಶನಿ</td><td>19</td></tr><tr><td>ಬುಧ</td><td>17</td></tr></tbody></table></div>
+      <p class="note" data-i="l_dasha_note">ಒಟ್ಟು ಚಕ್ರ: 120 ವರ್ಷ. ಜನ್ಮ ದಶಾಧಿಪತಿಯನ್ನು ಚಂದ್ರನ ನಕ್ಷತ್ರ ನಿರ್ಧರಿಸುತ್ತದೆ.</p></div>
+    <div class="card"><h2 data-i="l_koota">ಅಷ್ಟಕೂಟ (36 ಗುಣ)</h2><div class="scroll"><table id="tKoota" class="nw"><tbody><tr><th>ಅಂಶ</th><th>ಗರಿಷ್ಠ</th><th></th></tr><tr><td>ವರ್ಣ</td><td>1</td><td class="muted">ಅಹಂ / ಆಧ್ಯಾತ್ಮಿಕ ಮಟ್ಟ</td></tr><tr><td>ವಶ್ಯ</td><td>2</td><td class="muted">ಪರಸ್ಪರ ಪ್ರಭಾವ</td></tr><tr><td>ತಾರಾ</td><td>3</td><td class="muted">ಆರೋಗ್ಯ ಮತ್ತು ಕ್ಷೇಮ</td></tr><tr><td>ಯೋನಿ</td><td>4</td><td class="muted">ದೈಹಿಕ / ದಾಂಪತ್ಯ ಸಾಮರಸ್ಯ</td></tr><tr><td>ಗ್ರಹ ಮೈತ್ರಿ</td><td>5</td><td class="muted">ಮಾನಸಿಕ ಹೊಂದಾಣಿಕೆ</td></tr><tr><td>ಗಣ</td><td>6</td><td class="muted">ಸ್ವಭಾವ</td></tr><tr><td>ಭಕೂಟ</td><td>7</td><td class="muted">ಕುಟುಂಬ ಕಲ್ಯಾಣ ಮತ್ತು ಪ್ರೀತಿ</td></tr><tr><td>ನಾಡಿ</td><td>8</td><td class="muted">ಆರೋಗ್ಯ ಮತ್ತು ಸಂತಾನ</td></tr><tr><td><b>ಒಟ್ಟು ಅಂಕ</b></td><td><b>36</b></td><td></td></tr></tbody></table></div>
+      <p class="note" data-i="l_koota_note">ಎರಡು ಜಾತಕಗಳ ಚಂದ್ರ ರಾಶಿ ಮತ್ತು ನಕ್ಷತ್ರವನ್ನು ಎಂಟು ಅಂಶಗಳಲ್ಲಿ ಹೋಲಿಸಲಾಗುತ್ತದೆ. ಗರಿಷ್ಠ 36 ಅಂಕ; ಕನಿಷ್ಠ 18 ಅಂಕ ಸಾಂಪ್ರದಾಯಿಕವಾಗಿ ಅಗತ್ಯ.</p></div>
+  </div>
+  <div id="rulesBox"></div>
+</section>
+
+</div>
+
+<footer>
+  <span class="dot" id="dot"></span><span id="net">ಆನ್‌ಲೈನ್</span> · <span data-i="foot">ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್ ಕೆಲಸ ಮಾಡುತ್ತದೆ · ಮಧ್ಯಮ ರಾಹು · ಗ್ರಹಗಳಿಗೆ ಸುಮಾರು ಒಂದು ಕಲಾ, ಚಂದ್ರನಿಗೆ ಕೆಲವು ಕಲಾ ನಿಖರತೆ (1900–2150). ಕಲಿಕೆ ಮತ್ತು ಉಲ್ಲೇಖಕ್ಕಾಗಿ.</span>
+  <p class="disc" data-i="disclaimer">ಎಲ್ಲಾ ವಿಷಯವು ಕೇವಲ ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಉಲ್ಲೇಖ ಉದ್ದೇಶಕ್ಕಾಗಿ ಮಾತ್ರ; ಇದು ವೃತ್ತಿಪರ ಸಲಹೆಯಲ್ಲ.</p>
+<p class="disc"><a href="#" id="pvLink" style="color:inherit;text-decoration:underline">Privacy & contact · ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ</a></p>
+</footer>
+
+<script src="js/vendor/qrcode-generator.js"></script>
+<script src="js/vendor/jsqr.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/names.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/jyotisha.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/today.js"></script>
+<script src="js/matching.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/match-rules.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/ui-extras.js"></script>
+<script src="js/privacy.js"></script>
+<script src="js/predictions.js"></script>
+<script src="js/default-profile.js"></script>
+<script src="js/qr-match.js"></script>
+<script src="js/safety.js"></script>
+<script src="js/init.js"></script>
+<noscript><p style="padding:16px;font-family:sans-serif">Please enable JavaScript to use Sanatana Panchanga.</p></noscript>
+
+
+
+
+</body></html>

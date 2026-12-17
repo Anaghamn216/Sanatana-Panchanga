@@ -1,0 +1,95 @@
+# ಸನಾತನ ಪಂಚಾಂಗ · Sanatana Panchanga
+
+Offline Vedic astrology and panchanga web app in **English and Kannada** — a small static site (HTML + CSS + JavaScript files, no build step) that runs entirely in your browser. No server, no account, no tracking.
+
+**Version 14.0** · Installable (PWA) · Works offline · MIT licensed
+
+## Features
+- **Panchanga** — today's vara, tithi, nakshatra, yoga, karana, sunrise/sunset, transits, personal day reading on your birth chart.
+- **Jyotisha** — horoscope with North/South charts, grahas, Avakahada, Bhāva Chalita, Vimshottari daśā, Aṣṭakavarga, yogas & doshas, **Predictions** (pick a year → daśā–bhukti, Jupiter/Saturn/Rahu transits, Sāḍe Sāti and a category-wise reading).
+- **Matching** — 36-guṇa Ashtakoota, Manglik, 7th-house / D9 / Upapada insights, and **private QR matching** (below).
+- **Profiles** — save many; the first one is your **default (main) profile** (⌂ to change). It auto-loads and pre-fills Matching.
+- **Learn** tab, print/PDF, light/dark themes, many palettes and fonts.
+
+## Private QR matching
+1. Mark your profile's gender (Male = groom, Female = bride) and keep it as the default profile.
+2. *Matching* tab → **My QR** is generated from the default profile. It carries only a coded key (Moon position rounded to ~3°20′, Mars sign, Lagna sign, role, optional name, checksum) — **never birth date, time or place**.
+3. The other person scans it (camera, uploaded image or pasted code). Their default profile is matched against it.
+4. They see **only** the Ashtakoota score, yogas, doshas (incl. Manglik) and precautions — not either kundali.
+
+## Privacy and the DPDP Act, 2023
+All processing happens on the user's device for the user's own purposes. The app is built to follow the principles of India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (notified 13–14 Nov 2025; notice/consent/rights provisions commence 13–14 May 2027):
+
+| Requirement | How the app handles it |
+|---|---|
+| Notice (s.5, Rule 3) | First-run notice in English **and** Kannada (an Eighth Schedule language), plus [`privacy.html`](privacy.html): what data, why, where, rights, grievance route, Data Protection Board |
+| Consent (s.6) | Explicit "I agree / No thanks" on first launch; declining still lets you calculate but **nothing personal is saved** |
+| Withdraw consent (s.6(4)) | Settings → Privacy & data → Withdraw consent (erases saved personal data) — as easy as giving it |
+| Access / correction / erasure (s.11–12) | Export my data · edit & re-save profile · Erase all my data |
+| Grievance (s.13) | Settings → Contact developer · `Anaghamn621@gmail.com` · resolution within the legal limit (≤ 90 days) |
+| Children (s.9) | Notice asks for parent/guardian consent for anyone under 18 |
+| Security safeguards | No network use: Content-Security-Policy `connect-src 'none'`, no analytics, no third-party requests; QR contains no birth data |
+
+> This is a technical summary, **not legal advice**. If you distribute the app commercially or add any server-side processing, review your obligations as a Data Fiduciary with a qualified lawyer.
+
+## Run locally
+Just open `index.html` — or serve the folder for the installable/offline version:
+
+```bash
+python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+## Deploy to GitHub Pages
+1. Create a repository and push this folder to the `main` branch.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. The workflow `.github/workflows/pages.yml` checks the files (and that no external resource was added) and publishes the site at `https://<your-user>.github.io/<repo>/`.
+
+Open the site once online; afterwards it works fully offline and can be installed (Settings → Contact developer → *Install app*, or the browser's install button).
+
+### Updating
+Edit the file for the part you are changing (see the table below), bump `VERSION` in `sw.js` (so phones fetch the new copy) and `APP_VERSION` in `js/shell.js`, add a line to `CHANGELOG.md`, push. If you add or rename a file, add it to `index.html` (script order matters) and to `ASSETS` in `sw.js`.
+
+## Project structure
+```
+index.html            page markup + the ordered list of scripts
+css/styles.css        base styles, themes, layout, components
+css/features.css      QR matching, predictions, privacy/consent, polish
+js/vendor/            qrcode-generator (MIT), jsQR (Apache-2.0)  — third party, unmodified
+js/engine.js          astronomy, panchanga and Ashtakoota maths
+js/names.js           planet / sign / nakshatra names (English, Kannada)
+js/strings.js         all UI text (English, Kannada)
+js/core.js            helpers, theme, tabs, city selects, matching form
+js/charts.js          SVG charts, Shodashavarga (D1–D60), Bhava Chalita
+js/jyotisha.js        horoscope result, Avakahada, Ashtakavarga, sub-tabs
+js/profiles.js        birth form and saved-profile management
+js/today.js           today's panchanga, gochara, dasha roadmap
+js/matching.js        matching screen
+js/shell.js           Learn, language, tab indicator, Settings, demo, version
+js/extras.js          gender, reset, gotra helpers
+js/match-rules.js     extra match rules, couple-level yogas and doshas
+js/learn.js           Learn-tab rules and the yogas card
+js/ui-extras.js       matching reset, profile swipe, welcome screen
+js/privacy.js         privacy notice, consent, data rights (DPDP Act, 2023)
+js/predictions.js     yearly predictions
+js/default-profile.js default (main) profile
+js/qr-match.js        private QR key, QR draw/scan, private result, QR reset
+js/safety.js          input validation, crash guard, print handler
+js/init.js            start-up
+```
+The scripts are plain (non-module) scripts that share one global scope, loaded in the order listed in `index.html` — keep that order. A strict Content-Security-Policy (`script-src 'self'`) blocks inline scripts, so there are no inline event handlers.
+
+## Files
+| File | Purpose |
+|---|---|
+| `index.html`, `css/`, `js/` | The app (see structure above) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Offline cache and installability |
+| `privacy.html` | Standalone privacy notice (EN + ಕನ್ನಡ) |
+| `.github/workflows/pages.yml` | Checks and deploys to GitHub Pages |
+| `THIRD_PARTY_NOTICES.md` | qrcode-generator (MIT), jsQR (Apache-2.0) |
+
+## Accuracy and disclaimer
+Planetary positions use compact Keplerian/Meeus-style series (Lahiri / Raman / Sāyana ayanāṁśa). Predictions are traditional rule-based readings for **education and reflection only** — not a guarantee and not professional advice.
+
+## Contact
+Developer: **Anaghamn621@gmail.com** — feedback, bug reports, data-protection requests and grievances.

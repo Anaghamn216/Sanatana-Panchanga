@@ -1,0 +1,554 @@
+/* Sanatana Panchanga — Learn, language, tab indicator, Settings, demo */
+"use strict";
+/* ---------- learn ---------- */
+function drawLearn(){
+  $("#tGraha").innerHTML='<tr><th>'+t("th_abbr")+'</th><th>'+t("th_name")+'</th><th>'+t("th_english")+'</th></tr>'+ORDER.map(function(k){return '<tr><td>'+ab(k)+'</td><td>'+gn(k)+'</td><td>'+GW[k]+'</td></tr>'}).join("");
+  $("#tRashi").innerHTML='<tr><th>#</th><th>'+t("th_rashi")+'</th><th>'+t("th_western")+'</th><th>'+t("th_lord")+'</th></tr>'+RA_EN.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+rn(i)+'</td><td>'+RA_W[i]+'</td><td>'+gn(SIGN_LORD[i])+'</td></tr>'}).join("");
+  $("#tNak").innerHTML='<tr><th>#</th><th>'+t("nak")+'</th><th>'+t("th_dlord")+'</th></tr>'+NK_EN.map(function(n,i){return '<tr><td>'+(i+1)+'</td><td>'+nn(i)+'</td><td>'+dn(i%9)+'</td></tr>'}).join("");
+  $("#tDasha").innerHTML='<tr><th>'+t("th_lord")+'</th><th>'+t("years")+'</th></tr>'+DLK.map(function(k,i){return '<tr><td>'+gn(k)+'</td><td>'+DY[i]+'</td></tr>'}).join("");
+  var mx=[1,2,3,4,5,6,7,8];
+  $("#tKoota").innerHTML='<tr><th>'+t("th_koota")+'</th><th>'+t("th_max")+'</th><th></th></tr>'+KEYS.map(function(k,i){return '<tr><td>'+t("k_"+k)+'</td><td>'+mx[i]+'</td><td class="muted">'+t("k_"+k+"_m")+'</td></tr>'}).join("")+'<tr><td><b>'+t("total")+'</b></td><td><b>36</b></td><td></td></tr>';
+}
+
+/* ---------- language ---------- */
+function applyStatic(){
+  document.documentElement.lang=lang;
+  $$("[data-i]").forEach(function(el){el.innerHTML=t(el.dataset.i)});
+  $$("[data-ph]").forEach(function(el){el.placeholder=t(el.dataset.ph)});
+  $$("[data-ti]").forEach(function(el){el.title=t(el.dataset.ti)});
+  $$("#langsw button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang)});
+  document.title=t("title")+" – "+t("sub");
+  net();
+  updateProfBadge();
+  mvTab();
+}
+function setLang(l){
+  lang=l;store("jd-lang",l);var _pt=document.getElementById("pmUndoToast");if(_pt)_pt.classList.remove("on");document.title=K("Sanatana Panchanga – Our Panchanga · Our Jyotisha","ಸನಾತನ ಪಂಚಾಂಗ – ನಮ್ಮ ಪಂಚಾಂಗ · ನಮ್ಮ ಜ್ಯೋತಿಷ್ಯ");
+  ["","t-","g-","b-"].forEach(function(p){fillCities($("#"+p+"city"))});
+  fillGotra();applyStatic();
+  drawProfiles();fillProfileSelects();drawLearn();drawQR();
+  if(current)render(current);else showEmpty();
+  if(activeTab==="today")renderToday();
+  if(lastMatch)renderMatch(lastMatch);
+  if(lastPriv)showPrivate(lastPriv.tk,lastPriv.role,false);
+  if(demoOn)renderDemoStep(demoStep);
+}
+$$("#langsw button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+
+/* ---------- status / save copy ---------- */
+function net(){var on=navigator.onLine;$("#dot").className="dot"+(on?"":" off");$("#net").textContent=t(on?"online":"offline")}
+addEventListener("online",net);addEventListener("offline",net);
+
+/* ---------- tab indicator & slide direction ---------- */
+var tabInd=null,tabIdx=0;
+function mvTab(){
+  if(!tabInd)return;var on=$("#tabs button.on");if(!on)return;
+  tabInd.style.width=on.offsetWidth+"px";tabInd.style.height=on.offsetHeight+"px";
+  tabInd.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)";
+}
+(function(){
+  var tabs=$("#tabs"),btns=$$("#tabs button");
+  tabInd=document.createElement("span");tabInd.className="tabind";tabs.insertBefore(tabInd,tabs.firstChild);
+  btns.forEach(function(b,i){b.addEventListener("click",function(){
+    document.documentElement.style.setProperty("--dir",i>=tabIdx?1:-1);tabIdx=i;mvTab();
+  })});
+  addEventListener("resize",mvTab);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mvTab);
+  mvTab();setTimeout(function(){mvTab();tabInd.classList.add("ready")},80);
+})();
+
+/* ---------- settings ---------- */
+var PALETTES=[
+  ["saffron","Saffron","ಕೇಸರಿ","#9a3f20"],
+  ["kumkuma","Kumkuma","ಕುಂಕುಮ","#a82424"],
+  ["gold","Swarna Gold","ಸ್ವರ್ಣ","#a67214"],
+  ["sandal","Chandana","ಚಂದನ","#875a36"],
+  ["sunset","Sandhyā","ಸಂಧ್ಯಾ","#c44d27"],
+  ["indigo","Indigo","ನೀಲ","#3f4fb5"],
+  ["midnight","Midnight","ಮಧ್ಯರಾತ್ರಿ","#284b8c"],
+  ["ocean","Ocean","ಸಾಗರ","#137f95"],
+  ["emerald","Emerald","ಹಸಿರು","#1f7a52"],
+  ["forest","Araṇya","ಅರಣ್ಯ","#3b6e3c"],
+  ["rose","Rose","ಗುಲಾಬಿ","#b83a62"],
+  ["violet","Violet","ನೇರಳೆ","#7a43b8"]
+];
+var FONTS=[
+  ["sans","Modern Sans","ಆಧುನಿಕ"],
+  ["serif","Classical Serif","ಶಾಸ್ತ್ರೀಯ"],
+  ["traditional","Traditional","ಸಾಂಪ್ರದಾಯಿಕ"],
+  ["rounded","Soft Rounded","ಮೃದು"],
+  ["mono","Astronomical","ಗಣಿತೀಯ"]
+];
+var FS=[["0.92","A−"],["1","A"],["1.12","A+"],["1.25","A++"]];
+var UI_STYLES=[
+  ["solid","Original Solid","ಮೂಲ ಘನ"],
+  ["glass","Glassy & Blurry","ಗಾಜಿನ ಮಸುಕು"]
+];
+function setPalette(n){root.setAttribute("data-palette",n);store("jd-palette",n)}
+function setBlur(px){
+  px=Math.max(0,Math.min(36,+px||0));
+  root.style.setProperty("--blur",px+"px");
+  store("jd-blur",px);
+}
+function setSolid(pct){
+  pct=Math.max(30,Math.min(100,+pct||100));
+  root.style.setProperty("--solid",pct+"%");
+  store("jd-solid",pct);
+}
+function setUiStyle(u,keepVals){
+  root.setAttribute("data-ui",u);store("jd-ui",u);
+  if(!keepVals){
+    if(u==="solid"){setBlur(0);setSolid(100)}
+    else{
+      var b=store("jd-blur"),s=store("jd-solid");
+      setBlur((b!==null&&+b>0)?+b:20);
+      setSolid((s!==null&&+s<100)?+s:64);
+    }
+  }
+}
+function setStretch(s){root.setAttribute("data-stretch",s);store("jd-stretch",s)}
+function setFont(f){root.setAttribute("data-font",f);store("jd-font",f);mvTab()}
+function setFs(v){root.style.setProperty("--fs",v);store("jd-fs",v);mvTab()}
+function themeMode(){return store("jd-mode")||store("jd-theme")||"auto"}
+function setMode(m){
+  store("jd-mode",m);
+  if(m==="auto"){store("jd-theme","");setTheme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");store("jd-theme","")}
+  else{setTheme(m);store("jd-mode",m)}
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themeMode()==="auto"){setTheme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");store("jd-theme","");store("jd-mode","auto")}});
+var sheetEl=document.createElement("div");sheetEl.className="sheet";sheetEl.id="sheet";document.body.appendChild(sheetEl);
+var demoOn=false,demoStep=0,demoBarEl=null,_demoPrevEl=null,_demoAutoTimer=null,ugOpen=false;
+var DEMO_STEPS=[
+  {
+    tab:"today",sel:"#p-today .card",
+    en:["1. Daily Panchanga & PIN Code Lookup","Search any Indian city, taluk, or 6-digit PIN code (e.g., 560001) to view live Tithi, Nakshatra, Yoga, Karaṇa, Rāhu Kāla, Abhijit Muhūrta, and personalized Gochara transits."],
+    kn:["1. ದೈನಂದಿನ ಪಂಚಾಂಗ ಮತ್ತು ಪಿನ್‌ಕೋಡ್ ಹುಡುಕಾಟ","ಯಾವುದೇ ಭಾರತೀಯ ನಗರ, ತಾಲೂಕು ಅಥವಾ 6-ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ (ಉದಾ: 560001) ಹುಡುಕಿ ತಿಥಿ, ನಕ್ಷತ್ರ, ಯೋಗ, ಕರಣ, ರಾಹು ಕಾಲ, ಅಭಿಜಿತ್ ಮುಹೂರ್ತ ಮತ್ತು ಗೋಚಾರ ಫಲ ನೋಡಿ."]
+  },
+  {
+    tab:"chart",jsub:"charts",sel:"#chartsBox",
+    en:["2. Kuṇḍali Charts, Vargas (D1–D60) & Dṛṣṭi","Switch between North & South Indian styles, inspect Bhāva Chalita or D1–D60 divisional charts, and tap any graha to highlight its whole-sign Dṛṣṭi aspects."],
+    kn:["2. ಕುಂಡಲಿ ಚಕ್ರಗಳು, ವರ್ಗ (D1–D60) ಮತ್ತು ದೃಷ್ಟಿ","ಉತ್ತರ/ದಕ್ಷಿಣ ಭಾರತ ಶೈಲಿ ಬದಲಿಸಿ, ಭಾವ ಚಲಿತ ಅಥವಾ D1–D60 ವರ್ಗ ಕುಂಡಲಿಗಳನ್ನು ನೋಡಿ, ಮತ್ತು ಯಾವುದೇ ಗ್ರಹವನ್ನು ಒತ್ತಿ ಅದರ ದೃಷ್ಟಿಯನ್ನು ವೀಕ್ಷಿಸಿ."]
+  },
+  {
+    tab:"chart",jsub:"avakahada",sel:"#jSubTabs",
+    en:["3. Jyotisha Feature Sub-Tabs","Use the left-to-right pill bar to jump straight into Avakahada & Ghātaka Chakra, Graha Positions, Śrīpati Bhāva Chalita, Vimshottari Daśā, Aṣṭakavarga (SAV), and 24 Yogas & Doshas."],
+    kn:["3. ಜ್ಯೋತಿಷ್ಯ ವೈಶಿಷ್ಟ್ಯ ಟ್ಯಾಬ್‌ಗಳು","ಎಡದಿಂದ ಬಲಕ್ಕೆ ಇರುವ ಪಿಲ್ ಬಾರ್ ಬಳಸಿ ಅವಕಹಡ ಚಕ್ರ, ಗ್ರಹ ಸ್ಥಾನಗಳು, ಶ್ರೀಪತಿ ಭಾವ ಚಲಿತ, ವಿಂಶೋತ್ತರಿ ದಶೆ, ಅಷ್ಟಕವರ್ಗ ಮತ್ತು 24 ಯೋಗ-ದೋಷಗಳನ್ನು ನೇರವಾಗಿ ನೋಡಿ."]
+  },
+  {
+    tab:"chart",jsub:"charts",sel:"#j-prof-sel",
+    en:["4. Saved Profiles Dropdown & Settings Hub","Select saved profiles directly in Basic Details, or open Settings (top-right avatar) to search, filter by group, pin (★), edit notes, or Quick Match."],
+    kn:["4. ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಡ್ರಾಪ್‌ಡೌನ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್","ಮೂಲ ವಿವರಗಳಲ್ಲಿ ನೇರವಾಗಿ ಪ್ರೊಫೈಲ್ ಆರಿಸಿ, ಅಥವಾ ಮೇಲಿನ ಬಲಭಾಗದ ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆದು ಹುಡುಕಾಟ, ಗುಂಪು, ಪಿನ್ (★), ಸಂಪಾದನೆ ಮತ್ತು ಹೊಂದಾಣಿಕೆ ಬಳಸಿ."]
+  },
+  {
+    tab:"match",sel:"#mform",
+    en:["5. Ashtakoota (36-Guṇa) & Dosha Matching","Compare Groom & Bride charts for 36 Guṇas, Kuja (Manglik), Nāḍī, Bhakūṭa, Rajju, Vedha, Gotra, and cross-chart planetary harmony — 100% offline."],
+    kn:["5. ಅಷ್ಟಕೂಟ (36 ಗುಣ) ಮತ್ತು ದೋಷ ಹೊಂದಾಣಿಕೆ","ವರ ಮತ್ತು ವಧುವಿನ 36 ಗುಣಗಳು, ಕುಜ, ನಾಡಿ, ಭಕೂಟ, ರಜ್ಜು, ವೇಧ, ಗೋತ್ರ ಮತ್ತು ಗ್ರಹ ಹೊಂದಾಣಿಕೆಯನ್ನು ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."]
+  },
+  {
+    tab:"match",sel:"#qrBox",
+    en:["6. Private QR Matching","Your Default (⌂) profile makes a private match QR. The other person scans it and sees only the Aṣṭakūṭa score, yogas, doshas and precautions — never your kundali, birth date, time or place."],
+    kn:["6. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ","ನಿಮ್ಮ ಮುಖ್ಯ (⌂) ಪ್ರೊಫೈಲ್‌ನಿಂದ ಖಾಸಗಿ ಹೊಂದಾಣಿಕೆ QR ಆಗುತ್ತದೆ. ಇನ್ನೊಬ್ಬರು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಅಷ್ಟಕೂಟ ಅಂಕ, ಯೋಗ, ದೋಷ ಮತ್ತು ಪರಿಹಾರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ — ನಿಮ್ಮ ಕುಂಡಲಿ, ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ ಅಥವಾ ಸ್ಥಳ ಎಂದಿಗೂ ಕಾಣುವುದಿಲ್ಲ."]
+  },
+  {
+    tab:"match",sel:"#qrBox",
+    en:["7. Default Profile (⌂)","Tap ⌂ on any saved profile to make it your main one. It opens automatically, fills the Groom/Bride box by gender and powers your QR. Set it from the profile list or in Settings."],
+    kn:["7. ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ (⌂)","ಯಾವುದೇ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ⌂ ಒತ್ತಿ ಅದನ್ನು ಮುಖ್ಯ ಮಾಡಿ. ಅದು ತಾನಾಗಿ ತೆರೆಯುತ್ತದೆ, ಲಿಂಗಕ್ಕೆ ತಕ್ಕಂತೆ ವರ/ವಧು ಪೆಟ್ಟಿಗೆ ತುಂಬುತ್ತದೆ ಮತ್ತು QR ಗೆ ಆಧಾರವಾಗುತ್ತದೆ."]
+  },
+  {
+    tab:"chart",jsub:"predict",sel:"#jSubTabs",
+    en:["8. Year Predictions","Open Jyotisha → Predictions, pick any year and read a one-page forecast from your kundali: Daśā, career, money, relationships, family, health, cautions, advice and preparation."],
+    kn:["8. ವರ್ಷ ಭವಿಷ್ಯ","ಜ್ಯೋತಿಷ್ಯ → ಭವಿಷ್ಯ ತೆರೆಯಿರಿ, ಯಾವುದೇ ವರ್ಷ ಆರಿಸಿ. ನಿಮ್ಮ ಕುಂಡಲಿಯ ಆಧಾರದ ಮೇಲೆ ದಶೆ, ವೃತ್ತಿ, ಹಣ, ಸಂಬಂಧ, ಕುಟುಂಬ, ಆರೋಗ್ಯ, ಎಚ್ಚರ, ಸಲಹೆ ಮತ್ತು ಸಿದ್ಧತೆ ಓದಿ."]
+  },
+  {
+    tab:"today",sel:"#pvLink",
+    en:["9. Privacy, Install & Offline","Everything stays on your device (DPDP Act 2023). Export, erase or withdraw consent in Settings → Privacy & data, contact the developer there, and install the app to use it fully offline."],
+    kn:["9. ಗೌಪ್ಯತೆ, ಇನ್‌ಸ್ಟಾಲ್ ಮತ್ತು ಆಫ್‌ಲೈನ್","ಎಲ್ಲಾ ಮಾಹಿತಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ (DPDP ಕಾಯ್ದೆ 2023). ಸೆಟ್ಟಿಂಗ್ಸ್ → ಗೌಪ್ಯತೆ ಮತ್ತು ಮಾಹಿತಿಯಲ್ಲಿ ರಫ್ತು, ಅಳಿಸುವಿಕೆ ಅಥವಾ ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ; ಅಲ್ಲೇ ಡೆವಲಪರ್ ಸಂಪರ್ಕ; ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಆಫ್‌ಲೈನ್ ಬಳಸಿ."]
+  }
+];
+function clearDemoHl(){
+  if(_demoPrevEl){_demoPrevEl.classList.remove("demo-hl");_demoPrevEl=null}
+}
+function renderDemoStep(idx){
+  if(!demoOn)return;
+  demoStep=(idx+DEMO_STEPS.length)%DEMO_STEPS.length;
+  var st=DEMO_STEPS[demoStep];
+  /* Switch main tab */
+  var tb=$('#tabs button[data-t="'+st.tab+'"]');
+  if(tb&&activeTab!==st.tab)tb.click();
+  /* Ensure sample chart is calculated if Jyotisha tab has no active chart yet */
+  if(st.tab==="chart"&&!current){
+    try{
+      var sample={name:K("Demo Chart (Bengaluru)","ಡೆಮೊ ಜಾತಕ (ಬೆಂಗಳೂರು)"),y:1995,mo:5,d:14,hh:8,mm:30,ss:0,lat:12.9716,lon:77.5946,tz:5.5,ayan:$("#ayan").value||"lahiri",gender:"m",cat:"self"};
+      fillFields("",sample);render(compute(sample));
+    }catch(e){}
+  }
+  if(st.tab==="chart"&&st.jsub&&current){
+    var jbtn=$('#jSubTabs button[data-jt="'+st.jsub+'"]');
+    if(jbtn)jbtn.click();
+  }
+  clearDemoHl();
+  setTimeout(function(){
+    if(!demoOn)return;
+    var el=$(st.sel);
+    if(el){
+      el.classList.add("demo-hl");_demoPrevEl=el;
+      if(el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  },120);
+  if(!demoBarEl){
+    demoBarEl=document.createElement("div");
+    demoBarEl.className="demo-bar";
+    document.body.appendChild(demoBarEl);
+  }
+  var dots=DEMO_STEPS.map(function(_,i){return '<i class="'+(i===demoStep?'on':'')+'"></i>'}).join("");
+  demoBarEl.innerHTML='<div class="demo-top"><span class="demo-step">✦ '+K("Feature Demo","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ")+' ('+(demoStep+1)+'/'+DEMO_STEPS.length+')</span><button type="button" class="xb" id="demoClose" style="width:28px;height:28px;font-size:13px" aria-label="Stop Demo">✕</button></div>'+
+    '<div class="demo-title">'+esc(K(st.en[0],st.kn[0]))+'</div>'+
+    '<p class="demo-desc">'+esc(K(st.en[1],st.kn[1]))+'</p>'+
+    '<div class="demo-acts"><div class="demo-dots">'+dots+'</div>'+
+    '<div style="display:flex;gap:6px">'+
+      '<button type="button" class="btn ghost sm" id="demoPrev">‹ '+K("Prev","ಹಿಂದೆ")+'</button>'+
+      '<button type="button" class="btn sm" id="demoNext">'+(demoStep===DEMO_STEPS.length-1?K("Finish ✓","ಮುಗಿಸಿ ✓"):K("Next ›","ಮುಂದೆ ›"))+'</button>'+
+    '</div></div>';
+  $("#demoClose").onclick=function(){setDemoMode(false)};
+  $("#demoPrev").onclick=function(){clearInterval(_demoAutoTimer);renderDemoStep(demoStep-1)};
+  $("#demoNext").onclick=function(){
+    clearInterval(_demoAutoTimer);
+    if(demoStep===DEMO_STEPS.length-1)setDemoMode(false);
+    else renderDemoStep(demoStep+1);
+  };
+}
+function setDemoMode(on){
+  demoOn=!!on;
+  clearInterval(_demoAutoTimer);
+  if(demoOn){
+    closeSettings();
+    renderDemoStep(0);
+    _demoAutoTimer=setInterval(function(){if(demoOn)renderDemoStep(demoStep+1)},6500);
+  }else{
+    clearDemoHl();
+    if(demoBarEl){demoBarEl.remove();demoBarEl=null}
+  }
+}
+function userGuideHtml(){
+  var items=[
+    [K("1. Panchanga & PIN Search","1. ಪಂಚಾಂಗ ಮತ್ತು ಪಿನ್‌ಕೋಡ್ ಹುಡುಕಾಟ"),K("Select any Indian city, taluk, or type a 6-digit PIN code (e.g., 560001) to view live Tithi, Nakshatra, Yoga, Karaṇa, Rāhu Kāla, Abhijit Muhūrta, and personalized Gochara.","ಯಾವುದೇ ಭಾರತೀಯ ನಗರ, ತಾಲೂಕು ಅಥವಾ 6-ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ (ಉದಾ: 560001) ಟೈಪ್ ಮಾಡಿ ತಿಥಿ, ನಕ್ಷತ್ರ, ಯೋಗ, ಕರಣ, ರಾಹು ಕಾಲ, ಅಭಿಜಿತ್ ಮುಹೂರ್ತ ಮತ್ತು ಗೋಚಾರ ನೋಡಿ.")],
+    [K("2. Jyotisha & Sub-Tabs","2. ಜ್ಯೋತಿಷ್ಯ ಮತ್ತು ಉಪ-ಟ್ಯಾಬ್‌ಗಳು"),K("Enter birth details and tap Calculate. Use the horizontal pill bar to switch between Charts (D1, D9, Bhāva Chalita, D2–D60 & Dṛṣṭi), Graha Positions, Avakahada Chakra, Vimshottari Daśā, Aṣṭakavarga, and 24 Yogas & Doshas.","ಜನ್ಮ ವಿವರ ನಮೂದಿಸಿ ಲೆಕ್ಕ ಹಾಕಿ ಒತ್ತಿ. ಅಡ್ಡ ಪಿಲ್ ಬಾರ್ ಮೂಲಕ ಕುಂಡಲಿಗಳು (D1, D9, ಭಾವ ಚಲಿತ, D2–D60, ದೃಷ್ಟಿ), ಗ್ರಹ ಸ್ಥಾನಗಳು, ಅವಕಹಡ ಚಕ್ರ, ವಿಂಶೋತ್ತರಿ ದಶೆ, ಅಷ್ಟಕವರ್ಗ ಮತ್ತು 24 ಯೋಗ-ದೋಷಗಳನ್ನು ನೋಡಿ.")],
+    [K("3. Saved Profiles & Quick Switch","3. ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳು ಮತ್ತು ತ್ವರಿತ ಬದಲಾವಣೆ"),K("Save profiles with group tags, pin favorites (★), search by name/Rāśi/Nakshatra, or swipe left/right on the top-right profile avatar to switch active profiles.","ಗುಂಪು ಟ್ಯಾಗ್‌ಗಳೊಂದಿಗೆ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ, ಮೆಚ್ಚಿನವುಗಳನ್ನು ಪಿನ್ ಮಾಡಿ (★), ಹುಡುಕಿ, ಅಥವಾ ಮೇಲಿನ ಬಲಭಾಗದ ಪ್ರೊಫೈಲ್ ಐಕಾನ್ ಮೇಲೆ ಎಡ/ಬಲ ಸ್ವೈಪ್ ಮಾಡಿ ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ.")],
+    [K("4. Kundali Matching (36 Guṇas)","4. ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ (36 ಗುಣ)"),K("Load any two saved profiles or enter Groom & Bride details to check 36-Guṇa Ashtakoota, Kuja, Nāḍī, Bhakūṭa, Rajju, Vedha, Gotra, and cross-chart planetary harmony.","ಎರಡು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಆರಿಸಿ ಅಥವಾ ವರ-ವಧು ವಿವರ ನಮೂದಿಸಿ 36 ಗುಣ ಅಷ್ಟಕೂಟ, ಕುಜ, ನಾಡಿ, ಭಕೂಟ, ರಜ್ಜು, ವೇಧ, ಗೋತ್ರ ಪರಿಶೀಲಿಸಿ.")],
+    [K("5. Private QR Matching & Default Profile","5. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಮುಖ್ಯ ಪ್ರೊಫೈಲ್"),K("Mark one profile ⌂ Default. Match tab shows its private QR; the other person scans it and sees only score, yogas, doshas and precautions.","ಒಂದು ಪ್ರೊಫೈಲ್ ಅನ್ನು ⌂ ಮುಖ್ಯ ಮಾಡಿ. ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಅದರ ಖಾಸಗಿ QR ಕಾಣುತ್ತದೆ; ಇನ್ನೊಬ್ಬರು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಅಂಕ, ಯೋಗ, ದೋಷ, ಪರಿಹಾರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.")],
+    [K("6. Year Predictions","6. ವರ್ಷ ಭವಿಷ್ಯ"),K("Jyotisha → Predictions: choose a year for a reading based on your Daśā and transits.","ಜ್ಯೋತಿಷ್ಯ → ಭವಿಷ್ಯ: ವರ್ಷ ಆರಿಸಿ; ನಿಮ್ಮ ದಶೆ ಮತ್ತು ಗೋಚಾರದ ಆಧಾರದ ಭವಿಷ್ಯ ಓದಿ.")],
+    [K("7. Privacy & Contact","7. ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ"),K("Bottom of Settings: export, erase or withdraw consent, read the privacy notice, and contact the developer.","ಸೆಟ್ಟಿಂಗ್ಸ್ ಕೆಳಗೆ: ರಫ್ತು, ಅಳಿಸಿ, ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ, ಗೌಪ್ಯತಾ ಸೂಚನೆ ಓದಿ ಮತ್ತು ಡೆವಲಪರ್ ಸಂಪರ್ಕಿಸಿ.")],
+    [K("8. Appearance & Offline Backup","8. ವಿನ್ಯಾಸ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್"),K("Customize Light/Dark mode, Blur & Solid glass opacity, Elastic Stretch motion, 12 color themes, and export/share profiles offline via JSON or URL link.","ಹಗಲು/ರಾತ್ರಿ ಮೋಡ್, ಮಸುಕು ಮತ್ತು ಘನತೆ (Blur & Solid), ಸ್ಟ್ರೆಚ್ ಪರಿಣಾಮ, 12 ಬಣ್ಣದ ಥೀಮ್‌ಗಳನ್ನು ಬದಲಿಸಿ ಮತ್ತು JSON ಅಥವಾ ಲಿಂಕ್ ಮೂಲಕ ಪ್ರೊಫೈಲ್ ಬ್ಯಾಕಪ್ ಮಾಡಿ.")]
+  ];
+  return '<div class="ug-box"><ul class="ug-list">'+items.map(function(it){
+    return '<li><b>'+esc(it[0])+':</b> '+esc(it[1])+'</li>';
+  }).join("")+'</ul></div>';
+}
+var APP_VERSION="v14";
+var whatsNewSelVal="";
+function whatsNewDetailsHtml(val){
+  if(!val)return "";
+  if(val==="v14"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Default (main) profile","ಮುಖ್ಯ (ಡೀಫಾಲ್ಟ್) ಪ್ರೊಫೈಲ್")+':</b> '+K("Your first saved profile becomes the default; tap ⌂ on any saved profile to change it. The default loads automatically when the app opens and pre-fills the Matching tab.","ಮೊದಲು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ ಆಗುತ್ತದೆ; ಬದಲಿಸಲು ಯಾವುದೇ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ⌂ ಒತ್ತಿ. ಆಪ್ ತೆರೆದಾಗ ಅದು ತಾನಾಗಿ ಲೋಡ್ ಆಗಿ ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತುಂಬುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Private QR matching for bride / groom","ವರ / ವಧು ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ")+':</b> '+K("The Matching tab shows a QR made from your default profile. It carries only a coded match key — never your birth date, time, place or chart. The other party scans it (camera, image or pasted code) and their own default profile is matched against it.","ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್‌ನಿಂದ QR ಮೂಡುತ್ತದೆ. ಅದರಲ್ಲಿ ಸಂಕೇತ ರೂಪದ ಹೊಂದಾಣಿಕೆ ಕೀ ಮಾತ್ರ ಇದೆ — ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ, ಸ್ಥಳ ಅಥವಾ ಕುಂಡಲಿ ಇಲ್ಲ. ಇನ್ನೊಬ್ಬರು ಅದನ್ನು ಸ್ಕ್ಯಾನ್ (ಕ್ಯಾಮೆರಾ, ಚಿತ್ರ ಅಥವಾ ಕೋಡ್ ಅಂಟಿಸಿ) ಮಾಡಿದರೆ ಅವರ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ ಜೊತೆ ಹೊಂದಿಸಲಾಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Result only — no kundali shared","ಫಲಿತಾಂಶ ಮಾತ್ರ — ಕುಂಡಲಿ ಹಂಚಿಕೆ ಇಲ್ಲ")+':</b> '+K("Only the Ashtakoota score, yogas, doshas (incl. Manglik) and precautions are shown. Neither person's Moon sign, nakshatra or lagna is displayed or saved, which protects privacy and reduces mismatches.","ಅಷ್ಟಕೂಟ ಅಂಕ, ಯೋಗಗಳು, ದೋಷಗಳು (ಕುಜ ಸಹಿತ) ಮತ್ತು ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ. ಯಾರ ಚಂದ್ರ ರಾಶಿ, ನಕ್ಷತ್ರ, ಲಗ್ನವನ್ನೂ ತೋರಿಸುವುದಿಲ್ಲ/ಉಳಿಸುವುದಿಲ್ಲ.")+'</li>'+
+      '<li><b>'+K("Charts always on top","ಕುಂಡಲಿ ಯಾವಾಗಲೂ ಮೇಲೆ")+':</b> '+K("In Jyotisha the charts stay visible; the sub-tabs below hold Grahas, Avakahada, Bhāva, Daśā, Aṣṭakavarga, Yogas and Predictions.","ಜ್ಯೋತಿಷ್ಯದಲ್ಲಿ ಕುಂಡಲಿ ಯಾವಾಗಲೂ ಕಾಣುತ್ತದೆ; ಕೆಳಗಿನ ಉಪ-ಟ್ಯಾಬ್‌ಗಳಲ್ಲಿ ಗ್ರಹ, ಅವಕಹಡ, ಭಾವ, ದಶಾ, ಅಷ್ಟಕವರ್ಗ, ಯೋಗ ಮತ್ತು ಭವಿಷ್ಯ.")+'</li>'+
+      '<li><b>'+K("Complete Learn rules","ಸಂಪೂರ್ಣ ಕಲಿಕೆ ನಿಯಮಗಳು")+':</b> '+K("Simple summary plus rules for dignity, vargas, aspects, Bhāva Chalita, Avakahada, Aṣṭakavarga, predictions and QR matching.","ಸರಳ ಸಾರಾಂಶ ಮತ್ತು ಘನತೆ, ವರ್ಗ, ದೃಷ್ಟಿ, ಭಾವ ಚಲಿತ, ಅವಕಹಡ, ಅಷ್ಟಕವರ್ಗ, ಭವಿಷ್ಯ ಹಾಗೂ QR ಹೊಂದಾಣಿಕೆ ನಿಯಮಗಳು.")+'</li>'+
+      '<li><b>'+K("Safer & smoother","ಸುರಕ್ಷಿತ ಮತ್ತು ಸುಗಮ")+':</b> '+K("Imported or shared data is validated, a crash guard keeps the app usable, the app runs from separate files under a strict script policy, and settings no longer jump.","ಆಮದು/ಹಂಚಿದ ಮಾಹಿತಿ ಪರಿಶೀಲನೆ, ಕ್ರ್ಯಾಶ್ ರಕ್ಷಣೆ, ಪ್ರತ್ಯೇಕ ಫೈಲ್‌ಗಳು ಮತ್ತು ಕಟ್ಟುನಿಟ್ಟಿನ ಸ್ಕ್ರಿಪ್ಟ್ ನೀತಿ, ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್ ಜಿಗಿಯುವುದಿಲ್ಲ.")+'</li>'+
+      '<li><b>'+K("Predictions tab","ಭವಿಷ್ಯ ಟ್ಯಾಬ್")+':</b> '+K("New Predictions sub-tab in Jyotisha: choose a year and get a category-wise reading for that year (career, money, relationship, family/home, health, caution, advice) with the running daśā–bhukti, Jupiter / Saturn transits and Sāḍe Sāti, based on the kundali.","ಜ್ಯೋತಿಷ್ಯದಲ್ಲಿ ಹೊಸ ಭವಿಷ್ಯ ಉಪ-ಟ್ಯಾಬ್: ವರ್ಷ ಆರಿಸಿದರೆ ಆ ವರ್ಷದ ದಶಾ-ಭುಕ್ತಿ, ಗುರು/ಶನಿ ಗೋಚಾರ, ಸಾಡೇಸಾತಿ ಸಹಿತ ವೃತ್ತಿ, ಹಣ, ಸಂಬಂಧ, ಕುಟುಂಬ/ಮನೆ, ಆರೋಗ್ಯ, ಎಚ್ಚರ ಮತ್ತು ಸಲಹೆ ವಿಭಾಗಗಳಲ್ಲಿ ಕುಂಡಲಿ ಆಧಾರಿತ ಫಲ ಸಿಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Privacy & DPDP Act","ಗೌಪ್ಯತೆ ಮತ್ತು DPDP ಕಾಯ್ದೆ")+':</b> '+K("First-run privacy notice and consent (English / Kannada), a Privacy & data section in Settings (export, erase, withdraw consent), developer contact, installable offline web app and mobile-fit fixes.","ಮೊದಲ ಬಳಕೆಯಲ್ಲಿ ಗೌಪ್ಯತಾ ಸೂಚನೆ ಮತ್ತು ಸಮ್ಮತಿ (ಇಂಗ್ಲಿಷ್ / ಕನ್ನಡ), ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಗೌಪ್ಯತೆ ಮತ್ತು ಮಾಹಿತಿ ವಿಭಾಗ (ರಫ್ತು, ಅಳಿಸಿ, ಸಮ್ಮತಿ ಹಿಂಪಡೆ), ಡೆವಲಪರ್ ಸಂಪರ್ಕ, ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದಾದ ಆಫ್‌ಲೈನ್ ವೆಬ್ ಆಪ್ ಮತ್ತು ಮೊಬೈಲ್ ಪರದೆ ಸರಿಪಡಿಕೆ.")+'</li>'+
+      '<li><b>'+K("Safer scans","ಸುರಕ್ಷಿತ ಸ್ಕ್ಯಾನ್")+':</b> '+K("The QR has a checksum (damaged codes are rejected) and a warning appears if the two sides used different ayanamsa settings. Set Gender on a profile so your role (groom / bride) is known.","QR ನಲ್ಲಿ ಚೆಕ್‌ಸಮ್ ಇದೆ (ಹಾಳಾದ ಕೋಡ್ ತಿರಸ್ಕರಿಸಲಾಗುತ್ತದೆ); ಇಬ್ಬರ ಅಯನಾಂಶ ಬೇರೆ ಇದ್ದರೆ ಎಚ್ಚರಿಕೆ ಬರುತ್ತದೆ. ವರ/ವಧು ಪಾತ್ರ ತಿಳಿಯಲು ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಲಿಂಗ ಆರಿಸಿ.")+'</li>'+
+    '</ul></div>';
+  }
+  if(val==="v13"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Enhanced Printed Jyotisha Preview (v13.1)","ಸುಧಾರಿತ ಮುದ್ರಣ / PDF ಜಾತಕ ವಿನ್ಯಾಸ (v13.1)")+
+      ':</b> '+K("Added print header banner, ink-friendly paper styling, full sub-tab expansion in print preview, and page-break protection.","ಮುದ್ರಣ ಶೀರ್ಷಿಕೆ ಬ್ಯಾನರ್, ಸ್ಪಷ್ಟ ಮುದ್ರಣ ಬಣ್ಣ, ಎಲ್ಲಾ ವಿಭಾಗಗಳ ಪೂರ್ಣ ಮುದ್ರಣ ಮತ್ತು ಪುಟ ಕತ್ತರಿಸುವಿಕೆಯ ತಡೆಗಟ್ಟುವಿಕೆ ಸೇರಿಸಲಾಗಿದೆ.")+'</li>'+
+      '<li><b>'+K("Marriage Life & Daśā Insights","ದಾಂಪತ್ಯ ಜೀವನ ಮತ್ತು ದಶಾ ವಿಶ್ಲೇಷಣೆ")+':</b> '+K("Added 7th House & Lord (Kalatra Bhāva) harmony, Navāṁśa (D9) marital depth, Jaimini Upapada Lagna (UL) alignment, and running Mahādaśā & Daśā Sandhi checks in Matching.","ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ 7ನೇ ಭಾವ ಮತ್ತು ಅಧಿಪತಿ (ಕಳತ್ರ ಭಾವ), ನವಾಂಶ (D9) ದಾಂಪತ್ಯ ಆಳ, ಜೈಮಿನಿ ಉಪಪದ ಲಗ್ನ (UL) ಮತ್ತು ನಡೆಯುತ್ತಿರುವ ಮಹಾದಶೆ / ದಶಾ ಸಂಧಿ ಪರಿಶೀಲನೆಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ.")+'</li>'+
+      '<li><b>'+K("Comprehensive Marriage Precaution Advisory","ಸಮಗ್ರ ದಾಂಪತ್ಯ ಎಚ್ಚರಿಕೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ")+':</b> '+K("Expanded overall assessment with practical guidance on holistic chart reading, health/medical screening, communication, and financial/family alignment.","ಸಮಗ್ರ ಜಾತಕ ವಿಶ್ಲೇಷಣೆ, ಆರೋಗ್ಯ/ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ, ಮುಕ್ತ ಸಂವಹನ ಮತ್ತು ಕುಟುಂಬ/ಆರ್ಥಿಕ ಸ್ಪಷ್ಟತೆಯ ಬಗ್ಗೆ ವಿವರವಾದ ಎಚ್ಚರಿಕೆ ಸೂಚನೆಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ.")+'</li>'+
+    '</ul></div>';
+  }
+  if(val==="v12"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Instant Welcome Screen Dismissal & Stability","ತ್ವರಿತ ಸ್ವಾಗತ ಪರದೆ ಮತ್ತು ಸ್ಥಿರತೆ")+':</b> '+K("Fixed touch, click, and keyboard dismissal on the welcome screen, improved Feature Demo step targeting, and added null-safe profile reset/import handlers.","ಸ್ವಾಗತ ಪರದೆಯ ಸ್ಪರ್ಶ/ಕ್ಲಿಕ್ ಸಮಸ್ಯೆಯನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ, ವೈಶಿಷ್ಟ್ಯ ಡೆಮೊ ಹಂತಗಳನ್ನು ಸುಧಾರಿಸಲಾಗಿದೆ ಮತ್ತು ಪ್ರೊಫೈಲ್ ಆಮದು/ಮರುಹೊಂದಿಸುವಿಕೆಯನ್ನು ಸ್ಥಿರಗೊಳಿಸಲಾಗಿದೆ.")+'</li>'+
+    '</ul></div>';
+  }
+  if(val==="v11"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Profile Dropdown in Basic Details & Hub in Settings","ಮೂಲ ವಿವರಗಳಲ್ಲಿ ಡ್ರಾಪ್‌ಡೌನ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಪ್ರೊಫೈಲ್ ವಿಭಾಗ")+':</b> '+K("Jyotisha form now has a Profile dropdown; full profile search, tags, pin, edit, quick match, and backup live inside Settings.","ಜ್ಯೋತಿಷ್ಯ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಪ್ರೊಫೈಲ್ ಡ್ರಾಪ್‌ಡೌನ್ ಇದೆ; ಹುಡುಕಾಟ, ಗುಂಪು, ಪಿನ್, ಸಂಪಾದನೆ ಮತ್ತು ಬ್ಯಾಕಪ್ ಸೌಲಭ್ಯಗಳು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿವೆ.")+'</li>'+
+      '<li><b>'+K("Previous 6 Months Transits & Today/Tomorrow Only","ಕಳೆದ 6 ತಿಂಗಳ ಬದಲಾವಣೆ ಮತ್ತು ಇಂದು/ನಾಳೆ ಮಾತ್ರ")+':</b> '+K("Panchanga planet transit section includes a dropdown for Upcoming vs Previous (6 months), and the day strip shows Today and Tomorrow only.","ಪಂಚಾಂಗ ಗ್ರಹ ಬದಲಾವಣೆಯಲ್ಲಿ ಮುಂದಿನ/ಹಿಂದಿನ (6 ತಿಂಗಳು) ಡ್ರಾಪ್‌ಡೌನ್ ಇದೆ ಮತ್ತು ದಿನಗಳ ಪಟ್ಟಿ ಇಂದು ಮತ್ತು ನಾಳೆಗೆ ಸೀಮಿತವಾಗಿದೆ.")+'</li>'+
+    '</ul></div>';
+  }
+  return "";
+}
+function drawSettings(){var _o=sheetEl.querySelector('.sp'),_st=_o?_o.scrollTop:0,_was=sheetEl.classList.contains('open');drawSettings0();var _n=sheetEl.querySelector('.sp');if(_n&&_was){_n.style.transition='none';_n.scrollTop=_st}}
+function drawSettings0(){
+  var l=profiles(),ai=activeIndex(),pal=root.getAttribute("data-palette")||"saffron",uis=root.getAttribute("data-ui")||"solid",blurVal=+(store("jd-blur")!==null?store("jd-blur"):(uis==="glass"?20:0)),solidVal=+(store("jd-solid")!==null?store("jd-solid"):(uis==="glass"?64:100)),strc=root.getAttribute("data-stretch")||"on",fnt=root.getAttribute("data-font")||"sans",fs=store("jd-fs")||"1",md=themeMode();
+  var h='<div class="sp" role="dialog" aria-modal="true"><div class="sh"><h2>'+K("Settings","ಸೆಟ್ಟಿಂಗ್ಸ್")+' <span class="pm-cnt">'+esc(APP_VERSION)+'</span></h2><button class="xb" id="shClose" aria-label="Close">✕</button></div>';
+  h+='<p class="hint">'+K("App Version: ","ಆಪ್ ಆವೃತ್ತಿ: ")+'<b>'+esc(APP_VERSION)+'</b> · '+K("Offline Vedic Astrology & Panchanga","ಆಫ್‌ಲೈನ್ ಪಂಚಾಂಗ ಮತ್ತು ಜ್ಯೋತಿಷ್ಯ")+'</p>';
+  h+='<h3>'+K("What’s new in the update","ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಹೊಸದೇನಿದೆ")+'</h3>'+
+    '<select id="whatsNewSel" style="border-radius:999px;padding:8px 14px">'+
+      '<option value=""'+(whatsNewSelVal===""?' selected':'')+'>'+K("— Select to view what’s new —","— ಹೊಸದೇನಿದೆ ನೋಡಲು ಆರಿಸಿ —")+'</option>'+
+      '<option value="v14"'+(whatsNewSelVal==="v14"?' selected':'')+'>'+K("v14.0 (Latest) — Default Profile, Private QR Matching & Predictions","v14.0 (ಹೊಸದು) — ಮುಖ್ಯ ಪ್ರೊಫೈಲ್, ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಭವಿಷ್ಯ")+'</option>'+
+    '</select>'+whatsNewDetailsHtml(whatsNewSelVal);
+
+  h+='<h3>'+K("Demo of features & User guide","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ ಮತ್ತು ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+'</h3><div class="pills">'+
+    '<button type="button" data-demo="on" class="demo-pill '+(demoOn?'on':'')+'">▶ '+K("Demo: On","ಡೆಮೊ: ಚಾಲಿತ")+'</button>'+
+    '<button type="button" data-demo="off" class="demo-pill '+(!demoOn?'on':'')+'">⏹ '+K("Demo: Off","ಡೆಮೊ: ನಿಲ್ಲಿಸಿ")+'</button>'+
+    '<button type="button" id="ugToggle" class="'+(ugOpen?'on':'')+'">📖 '+K("User Guide","ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+(ugOpen?' ▴':' ▾')+'</button>'+
+  '</div>'+(ugOpen?userGuideHtml():'');
+
+  /* Full Saved Profiles Management Hub inside Settings */
+  h+='<div class="pm-drawer" style="margin-top:16px">'+
+    '<div class="pm-head"><h3 style="margin:0">'+K("Saved profiles & management","ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳು ಮತ್ತು ನಿರ್ವಹಣೆ")+'</h3><span class="pm-cnt" id="shProfCount">'+l.length+'</span></div>'+
+    (l.length>=2?'<div class="pm-tools"><input type="search" class="pm-search" id="shProfSearch" value="'+esc(profSearchQ)+'" autocomplete="off" placeholder="'+K("Search name, rāśi, nakshatra, place…","ಹೆಸರು, ರಾಶಿ, ನಕ್ಷತ್ರ, ಸ್ಥಳ ಹುಡುಕಿ…")+'"><div class="pm-tags" id="shProfCatBar">'+
+      PROF_CATS.map(function(c){return '<button type="button" data-shpcat="'+c[0]+'" class="'+(profFilterCat===c[0]?'on':'')+'">'+K(c[1],c[2])+'</button>'}).join("")+
+    '</div></div>':'')+
+    '<div id="shProfList"></div>'+
+    '<div id="shProfQm"></div>'+
+    '<div class="btns" style="margin-top:8px">'+
+      '<button type="button" class="btn ghost sm" id="shExpBtn">'+t("export")+'</button>'+
+      '<button type="button" class="btn ghost sm" id="shImpBtn">'+t("import")+'</button>'+
+      '<button type="button" class="btn ghost sm" id="shIoBtn">⇄ '+K("Backup / Share","ಬ್ಯಾಕಪ್ / ಹಂಚಿಕೆ")+'</button>'+
+    '</div>'+
+    '<div id="shProfIo" style="display:none"></div>'+
+    '<p class="hint" style="margin-top:8px">'+K("Tap a profile to activate it for Jyotisha & Panchanga; star (★) to pin, edit (✎) notes/group, or delete (✕).","ಜ್ಯೋತಿಷ್ಯ ಮತ್ತು ಪಂಚಾಂಗಕ್ಕೆ ಸಕ್ರಿಯಗೊಳಿಸಲು ಪ್ರೊಫೈಲ್ ಒತ್ತಿ; ಪಿನ್ (★), ಸಂಪಾದನೆ (✎) ಅಥವಾ ಅಳಿಸಲು (✕) ಬಳಸಿ.")+'</p>'+
+  '</div>';
+
+  h+='<div class="set-sec">'+K("Appearance & display","ವಿನ್ಯಾಸ ಮತ್ತು ಪ್ರದರ್ಶನ")+'</div>';
+  h+='<h3>'+K("Mode","ಮೋಡ್")+'</h3><div class="pills">'+[["auto","Auto","ಸ್ವಯಂ"],["light","Light","ಹಗಲು"],["dark","Dark","ರಾತ್ರಿ"]].map(function(m){return '<button data-md="'+m[0]+'" class="'+(md===m[0]?'on':'')+'">'+K(m[1],m[2])+'</button>'}).join("")+'</div>';
+  h+='<h3>'+K("UI surface style (Blur & Solid)","ವಿನ್ಯಾಸ ಶೈಲಿ (ಮಸುಕು ಮತ್ತು ಘನತೆ)")+'</h3><div class="pills">'+UI_STYLES.map(function(u){return '<button data-ui="'+u[0]+'" class="'+(uis===u[0]?'on':'')+'">'+K(u[1],u[2])+'</button>'}).join("")+'</div>'+
+    '<div class="slrow"><label for="blurRange">'+K("Blur intensity","ಮಸುಕು ಪ್ರಮಾಣ")+'</label><input id="blurRange" type="range" min="0" max="36" step="1" value="'+blurVal+'"><b id="blurOut">'+blurVal+'px</b></div>'+
+    '<div class="slrow"><label for="solidRange">'+K("Solid opacity","ಘನತೆ (Opacity)")+'</label><input id="solidRange" type="range" min="30" max="100" step="2" value="'+solidVal+'"><b id="solidOut">'+solidVal+'%</b></div>';
+  h+='<h3>'+K("Stretch effect","ಹಿಗ್ಗುವಿಕೆ (ಸ್ಟ್ರೆಚ್) ಪರಿಣಾಮ")+'</h3><div class="pills">'+[["on","On (Elastic)","ಚಾಲಿತ"],["off","Off","ನಿಲ್ಲಿಸಿ"]].map(function(s){return '<button data-str="'+s[0]+'" class="'+(strc===s[0]?'on':'')+'">'+K(s[1],s[2])+'</button>'}).join("")+'</div>';
+  h+='<h3>'+K("Colour theme","ಬಣ್ಣದ ಥೀಮ್")+'</h3><div class="pills">'+PALETTES.map(function(p){return '<button class="sw '+(pal===p[0]?'on':'')+'" data-pal="'+p[0]+'"><i style="background:'+p[3]+'"></i>'+K(p[1],p[2])+'</button>'}).join("")+'</div>';
+  h+='<h3>'+K("Language","ಭಾಷೆ")+'</h3><div class="pills"><button data-lg="en" class="'+(lang==="en"?'on':'')+'">English</button><button data-lg="kn" class="'+(lang==="kn"?'on':'')+'">ಕನ್ನಡ</button></div>';
+  h+='<h3>'+K("Font style","ಅಕ್ಷರ ಶೈಲಿ")+'</h3><div class="pills">'+FONTS.map(function(fn){return '<button data-fn="'+fn[0]+'" class="'+(fnt===fn[0]?'on':'')+'">'+K(fn[1],fn[2])+'</button>'}).join("")+'</div>';
+  h+='<h3>'+K("Text size","ಅಕ್ಷರ ಗಾತ್ರ")+'</h3><div class="pills">'+FS.map(function(f){return '<button data-fs="'+f[0]+'" class="'+(fs===f[0]?'on':'')+'">'+f[1]+'</button>'}).join("")+'</div>';
+  h+='<h3>'+K("Chart style","ಕುಂಡಲಿ ಶೈಲಿ")+'</h3><div class="pills"><button data-cs="north" class="'+(chartStyle==="north"?'on':'')+'">'+t("north")+'</button><button data-cs="south" class="'+(chartStyle==="south"?'on':'')+'">'+t("south")+'</button></div>';
+  h+='<div class="set-sec">'+K("Privacy & contact","ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ")+'</div>';
+  h+=privacySettingsHtml();
+  h+='<div class="credit">'+K('✦ This app was designed by <b>Anagha M N</b> with the help of <b>Claude</b>.','✦ ಈ ಆ್ಯಪ್ ಅನ್ನು <b>ಅನಘ ಎಂ. ಎನ್.</b> ಅವರು <b>Claude</b> ಸಹಾಯದಿಂದ ವಿನ್ಯಾಸಗೊಳಿಸಿದ್ದಾರೆ.')+'</div></div>';
+  sheetEl.innerHTML=h;
+
+  $("#shClose").onclick=closeSettings;
+  var wns=$("#whatsNewSel");if(wns)wns.onchange=function(){whatsNewSelVal=this.value;drawSettings()};
+  $$("[data-demo]",sheetEl).forEach(function(b){b.onclick=function(){setDemoMode(b.dataset.demo==="on")}});
+  var ugt=$("#ugToggle");if(ugt)ugt.onclick=function(){ugOpen=!ugOpen;drawSettings()};
+
+  /* Populate & bind Settings Saved Profiles list */
+  var shList=$("#shProfList"),shQm=$("#shProfQm");
+  if(shList){
+    var q=profSearchQ.trim().toLowerCase();
+    var activeK=current?pKey(current.inp):(store("jd-active")||"");
+    var filtered=l.map(function(p,idx){return {p:p,idx:idx}}).filter(function(item){
+      var p=item.p;
+      if(profFilterCat==="pin"&&!p.pin)return false;
+      if(profFilterCat!=="all"&&profFilterCat!=="pin"&&(p.cat||"family")!==profFilterCat)return false;
+      if(!q)return true;
+      var m=p.meta||{};
+      return ([p.name||"",p.y,p.note||"",p.placeEn||"",p.placeKn||"",
+        m.ms!==undefined?RA_EN[m.ms]+" "+RA_KN[m.ms]:"",
+        m.nn!==undefined?NK_EN[m.nn]+" "+NK_KN[m.nn]:""].join(" ").toLowerCase()).indexOf(q)>-1;
+    });
+    if(!l.length){
+      shList.innerHTML='<p class="hint">'+t("none_saved")+'</p>';
+    }else if(!filtered.length){
+      shList.innerHTML='<p class="hint">'+K("No matching profiles found.","ಹೊಂದುವ ಪ್ರೊಫೈಲ್ ಕಂಡುಬಂದಿಲ್ಲ.")+'</p>';
+    }else{
+      shList.innerHTML=filtered.map(function(item){
+        var p=item.p,i=item.idx,isAct=(pKey(p)===activeK);
+        if(!p.meta)enrichProfile(p);
+        var m=p.meta,ini=firstGlyph(p.name||"?").toUpperCase();
+        var z=function(n){return n<10?"0"+n:n};
+        var isDef=!!(p.uid&&p.uid===store("jd-default"));
+        var badges=(isDef?'<span class="pbadge dflt">⌂ '+t("is_default")+'</span>':'')+'<span class="pbadge cat">'+esc(catLabel(p.cat||"family"))+'</span>';
+        if(m&&m.ms!==undefined)badges+='<span class="pbadge">'+rn(m.ms)+' · '+nn(m.nn)+' '+m.np+'</span>';
+        if(p.note)badges+='<span class="pbadge">📝 '+esc(p.note)+'</span>';
+        return '<div class="pcard'+(isAct?' act':'')+(isDef?' isdef':'')+'">'+
+          '<div class="pav" data-shopen="'+i+'">'+esc(ini)+'</div>'+
+          '<div class="pinfo" data-shopen="'+i+'">'+
+            '<div class="pname">'+(isAct?'✔ ':'')+(p.pin?'<span style="color:var(--accent)">★ </span>':'')+esc(p.name||t("unnamed"))+'</div>'+
+            '<div class="pmeta">'+z(p.d)+"-"+z(p.mo)+"-"+p.y+' · '+z(p.hh)+":"+z(p.mm)+'</div>'+
+            '<div class="pbadges">'+badges+'</div>'+
+          '</div>'+
+          '<div class="pacts">'+
+            '<button type="button" class="picon def'+(isDef?' on':'')+'" data-shdef="'+(p.uid||"")+'" title="'+esc(t("set_default"))+'">⌂</button>'+
+            '<button type="button" class="picon pin'+(p.pin?' on':'')+'" data-shpin="'+i+'" title="Pin">★</button>'+
+            '<button type="button" class="picon" data-shedit="'+i+'" title="Edit">✎</button>'+
+            '<button type="button" class="picon del" data-shdel="'+i+'" title="Delete">✕</button>'+
+          '</div>'+
+        '</div>';
+      }).join("");
+    }
+    $$("[data-shopen]",shList).forEach(function(el){
+      el.onclick=function(){
+        var idx=+el.dataset.shopen;
+        activateProfile(idx);
+        if(activeTab==="today")renderToday();
+        drawSettings();
+      };
+    });
+    $$("[data-shdef]",shList).forEach(function(b){
+      b.onclick=function(e){e.stopPropagation();if(b.dataset.shdef)setDefaultProfile(b.dataset.shdef)};
+    });
+    $$("[data-shpin]",shList).forEach(function(b){
+      b.onclick=function(e){
+        e.stopPropagation();
+        var arr=profiles(),idx=+b.dataset.shpin;if(!arr[idx])return;
+        arr[idx].pin=!arr[idx].pin;
+        store("jd-profiles",JSON.stringify(arr));
+        fillProfileSelects();updateProfBadge();drawSettings();
+      };
+    });
+    $$("[data-shedit]",shList).forEach(function(b){
+      b.onclick=function(e){
+        e.stopPropagation();
+        var arr=profiles(),idx=+b.dataset.shedit,p=arr[idx];if(!p)return;
+        var io=$("#shProfIo");io.style.display="block";
+        io.innerHTML='<div class="pm-drawer"><h3>'+K("Edit Saved Profile","ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ")+'</h3>'+
+          '<label>'+t("name")+'</label><input id="shedName" type="text" value="'+esc(p.name||"")+'">'+
+          '<label>'+K("Group / Tag","ಗುಂಪು / ಸಂಬಂಧ")+'</label><select id="shedCat">'+
+          PROF_CATS.slice(2).map(function(c){return '<option value="'+c[0]+'"'+((p.cat||"family")===c[0]?' selected':'')+'>'+K(c[1],c[2])+'</option>'}).join("")+'</select>'+
+          '<label>'+K("Personal Note","ವೈಯಕ್ತಿಕ ಟಿಪ್ಪಣಿ")+'</label><input id="shedNote" type="text" value="'+esc(p.note||"")+'">'+
+          '<div class="btns" style="margin-top:8px">'+
+            '<button type="button" class="btn sm" id="shedSave">'+K("Save Changes","ಉಳಿಸಿ")+'</button>'+
+            '<button type="button" class="btn ghost sm" id="shedDup">'+K("Duplicate","ನಕಲು ಮಾಡಿ")+'</button>'+
+            '<button type="button" class="btn ghost sm" id="shedCancel">'+K("Cancel","ರದ್ದು")+'</button>'+
+          '</div></div>';
+        $("#shedSave").onclick=function(){
+          p.name=$("#shedName").value.trim()||t("unnamed");p.cat=$("#shedCat").value;p.note=$("#shedNote").value.trim();
+          store("jd-profiles",JSON.stringify(arr));fillProfileSelects();updateProfBadge();drawSettings();
+        };
+        $("#shedDup").onclick=function(){
+          var cp=JSON.parse(JSON.stringify(p));cp.name=(cp.name||t("unnamed"))+" (Copy)";cp.pin=false;
+          arr.splice(idx+1,0,cp);store("jd-profiles",JSON.stringify(arr));fillProfileSelects();drawSettings();
+        };
+        $("#shedCancel").onclick=function(){io.style.display="none"};
+      };
+    });
+    $$("[data-shdel]",shList).forEach(function(b){
+      b.onclick=function(e){
+        e.stopPropagation();
+        var arr=profiles(),idx=+b.dataset.shdel,removed=arr[idx];if(!removed)return;
+        _lastDeleted={item:removed,idx:idx};arr.splice(idx,1);
+        if(editingProfIdx===idx)editingProfIdx=-1;
+        store("jd-profiles",JSON.stringify(arr));fillProfileSelects();updateProfBadge();drawSettings();
+        showUndoToast(K("Deleted “"+(removed.name||"Profile")+"”","“"+(removed.name||"ಪ್ರೊಫೈಲ್")+"” ಅಳಿಸಲಾಗಿದೆ"),function(){
+          if(!_lastDeleted)return;
+          var cur=profiles();cur.splice(Math.min(_lastDeleted.idx,cur.length),0,_lastDeleted.item);
+          _lastDeleted=null;store("jd-profiles",JSON.stringify(cur));fillProfileSelects();updateProfBadge();drawSettings();
+        });
+      };
+    });
+  }
+  if(shQm){
+    if(l.length>=2){
+      var opts=l.map(function(p,i){return '<option value="'+i+'">'+esc(p.name||t("unnamed"))+'</option>'}).join("");
+      shQm.innerHTML='<div style="font-size:12.5px;font-weight:700;color:var(--accent);margin-top:8px">'+K("⚡ Quick Match Saved Profiles","⚡ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳ ತ್ವರಿತ ಹೊಂದಾಣಿಕೆ")+'</div>'+
+        '<div class="pm-qmatch"><select id="shQmG">'+opts+'</select><select id="shQmB">'+opts+'</select><button type="button" class="btn sm" id="shQmGo">'+K("Match","ಹೊಂದಿಸಿ")+'</button></div>';
+      $("#shQmB").value="1";
+      $("#shQmGo").onclick=function(){
+        var go=l[+$("#shQmG").value],bo=l[+$("#shQmB").value];if(!go||!bo)return;
+        fillFields("g-",go);fillFields("b-",bo);closeSettings();
+        var tb=$('.tabs button[data-t="match"]');if(tb)tb.click();
+        $("#mform").dispatchEvent(new Event("submit",{cancelable:true}));
+      };
+    }else shQm.innerHTML="";
+  }
+  var shps=$("#shProfSearch");if(shps)shps.oninput=function(){profSearchQ=this.value;drawSettings()};
+  $$("[data-shpcat]",sheetEl).forEach(function(b){b.onclick=function(){profFilterCat=b.dataset.shpcat;drawSettings()}});
+  if($("#shExpBtn"))$("#shExpBtn").onclick=exportProfiles;
+  if($("#shImpBtn"))$("#shImpBtn").onclick=triggerImportProfiles;
+  if($("#shIoBtn"))$("#shIoBtn").onclick=function(){
+    var io=$("#shProfIo");if(io.style.display==="block"){io.style.display="none";return}
+    var jsonStr=JSON.stringify(profiles()),shareUrl="";
+    try{var curObj=current?current.inp:readFields("","ayan");shareUrl=location.href.split("#")[0]+"#p="+btoa(unescape(encodeURIComponent(JSON.stringify(curObj))))}catch(e){}
+    io.style.display="block";
+    io.innerHTML='<div class="pm-drawer"><h3>'+K("Clipboard Backup & Offline Share Link","ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಬ್ಯಾಕಪ್ ಮತ್ತು ಹಂಚಿಕೆ ಲಿಂಕ್")+'</h3>'+
+      (shareUrl?'<label>'+K("Shareable Link","ಹಂಚಿಕೆ ಲಿಂಕ್")+'</label><input id="shShareUrl" type="text" readonly value="'+esc(shareUrl)+'">':'')+
+      '<label>'+K("JSON Backup","JSON ಬ್ಯಾಕಪ್")+'</label><textarea id="shJsonArea">'+esc(jsonStr)+'</textarea>'+
+      '<div class="btns" style="margin-top:8px">'+
+        (shareUrl?'<button type="button" class="btn sm" id="shCopyLink">'+K("Copy Link","ಲಿಂಕ್ ನಕಲಿಸಿ")+'</button>':'')+
+        '<button type="button" class="btn ghost sm" id="shCopyJson">'+K("Copy JSON","JSON ನಕಲಿಸಿ")+'</button>'+
+        '<button type="button" class="btn ghost sm" id="shRestoreJson">'+K("Restore","ಮರುಸ್ಥಾಪಿಸಿ")+'</button>'+
+      '</div></div>';
+    if($("#shCopyLink"))$("#shCopyLink").onclick=function(){var u=$("#shShareUrl");u.select();try{navigator.clipboard.writeText(u.value)}catch(e){document.execCommand("copy")}showUndoToast(K("Chart link copied!","ಜಾತಕ ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ!"))};
+    $("#shCopyJson").onclick=function(){var a=$("#shJsonArea");a.select();try{navigator.clipboard.writeText(a.value)}catch(e){document.execCommand("copy")}showUndoToast(K("Profiles JSON copied!","ಪ್ರೊಫೈಲ್ JSON ನಕಲಿಸಲಾಗಿದೆ!"))};
+    $("#shRestoreJson").onclick=function(){
+      try{
+        var arr=JSON.parse($("#shJsonArea").value);if(!Array.isArray(arr))throw 0;arr=safeProfileList(arr);
+        arr=arr.map(enrichProfile);
+        var seen={},merged=[];arr.concat(profiles()).forEach(function(o){var k=pKey(o);if(!seen[k]){seen[k]=1;merged.push(o)}});
+        store("jd-profiles",JSON.stringify(merged));fillProfileSelects();updateProfBadge();drawSettings();
+        showUndoToast(K("Restored "+arr.length+" profile(s)","ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ: "+arr.length));
+      }catch(e){$("#err").textContent=t("err_file")}
+    };
+  };
+
+  $$("[data-md]",sheetEl).forEach(function(b){b.onclick=function(){setMode(b.dataset.md);drawSettings()}});
+  $$("[data-ui]",sheetEl).forEach(function(b){b.onclick=function(){setUiStyle(b.dataset.ui);drawSettings()}});
+  var br=$("#blurRange"),sr=$("#solidRange");
+  if(br)br.oninput=function(){
+    var v=+this.value;$("#blurOut").textContent=v+"px";setBlur(v);
+    if(v>0&&root.getAttribute("data-ui")!=="glass"){setUiStyle("glass",true);$$("[data-ui]",sheetEl).forEach(function(x){x.classList.toggle("on",x.dataset.ui==="glass")})}
+    else if(v===0&&+(sr?sr.value:100)===100){setUiStyle("solid",true);$$("[data-ui]",sheetEl).forEach(function(x){x.classList.toggle("on",x.dataset.ui==="solid")})}
+  };
+  if(sr)sr.oninput=function(){
+    var v=+this.value;$("#solidOut").textContent=v+"%";setSolid(v);
+    if(v<100&&root.getAttribute("data-ui")!=="glass"){setUiStyle("glass",true);$$("[data-ui]",sheetEl).forEach(function(x){x.classList.toggle("on",x.dataset.ui==="glass")})}
+    else if(v===100&&+(br?br.value:0)===0){setUiStyle("solid",true);$$("[data-ui]",sheetEl).forEach(function(x){x.classList.toggle("on",x.dataset.ui==="solid")})}
+  };
+  $$("[data-str]",sheetEl).forEach(function(b){b.onclick=function(){setStretch(b.dataset.str);drawSettings()}});
+  $$("[data-pal]",sheetEl).forEach(function(b){b.onclick=function(){setPalette(b.dataset.pal);drawSettings()}});
+  $$("[data-lg]",sheetEl).forEach(function(b){b.onclick=function(){setLang(b.dataset.lg);drawSettings()}});
+  $$("[data-fn]",sheetEl).forEach(function(b){b.onclick=function(){setFont(b.dataset.fn);drawSettings()}});
+  $$("[data-fs]",sheetEl).forEach(function(b){b.onclick=function(){setFs(b.dataset.fs);drawSettings()}});
+  $$("[data-cs]",sheetEl).forEach(function(b){b.onclick=function(){chartStyle=b.dataset.cs;store("jd-style",chartStyle);if(current)render(current);if(activeTab==="today")renderToday();drawSettings()}});
+}
+function openSettings(){drawSettings();sheetEl.classList.add("open");document.body.classList.add("noscroll")}
+function closeSettings(){sheetEl.classList.remove("open");document.body.classList.remove("noscroll")}
+sheetEl.addEventListener("click",function(e){if(e.target===sheetEl)closeSettings()});
+addEventListener("keydown",function(e){if(e.key==="Escape")closeSettings()});
+$("#profBtn").onclick=openSettings;
+setPalette(store("jd-palette")||"saffron");
+(function(){
+  var u=store("jd-ui")||"solid";
+  setUiStyle(u,true);
+  var b=store("jd-blur"),s=store("jd-solid");
+  setBlur(b!==null?+b:(u==="glass"?20:0));
+  setSolid(s!==null?+s:(u==="glass"?64:100));
+})();
+setStretch(store("jd-stretch")||"on");
+setFont(store("jd-font")||"sans");
+setFs(store("jd-fs")||"1");
+
+/* ---------- swipe between tabs ---------- */
+(function(){
+  var sx=0,sy=0,st=0,ok=false;
+  function blocked(el){
+    while(el&&el!==document.body&&el.nodeType===1){
+      if(el.id==="profBtn")return true;
+      var tg=el.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return true;
+      if(el.classList&&el.classList.contains("jtabs-wrap"))return true;
+      if(el.scrollWidth>el.clientWidth+2){var ox=getComputedStyle(el).overflowX;if(ox==="auto"||ox==="scroll")return true}
+      el=el.parentNode;
+    }
+    return false;
+  }
+  document.addEventListener("touchstart",function(e){
+    if(e.touches.length!==1||sheetEl.classList.contains("open")){ok=false;return}
+    var p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now();ok=!blocked(e.target);
+  },{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(!ok)return;ok=false;
+    var p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st>800)return;
+    var btns=$$("#tabs button"),i=0;
+    btns.forEach(function(b,k){if(b.classList.contains("on"))i=k});
+    var n=i+(dx<0?1:-1);
+    if(n>=0&&n<btns.length){btns[n].click();window.scrollTo({top:0,behavior:"smooth"})}
+  },{passive:true});
+})();
+

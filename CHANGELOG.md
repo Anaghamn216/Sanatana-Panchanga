@@ -1,0 +1,32 @@
+# Changelog
+
+## 14.1 structure update
+- The app is now a proper multi-file project: `index.html`, `css/` (2 files), `js/` (20 modules in a fixed load order) and `js/vendor/` — see README "Project structure".
+- Strict Content-Security-Policy `script-src 'self'`: no inline scripts or inline event handlers anywhere.
+- New app icon (Om inside a ring) in all sizes, including maskable and Apple touch icon.
+- QR Matching: new Reset button (stops the camera, clears the scan result, pasted code and match forms, then refills from the default profile).
+- Service worker v14.1.0 pre-caches every file; GitHub workflow checks every file, rejects inline scripts and syntax-checks the JavaScript.
+
+## 14.0 stability & learning update
+- Jyotisha: Charts are permanent at the top; sub-tabs (Grahas, Avakahada, Bhava, Dasha, Ashtakavarga, Yogas, Predictions, All) sit below.
+- Learn: added a simple summary and rules for dignity, vargas, Dristi, Bhava Chalita, Jaimini karakas/AL/UL, Avakahada/Ghataka, Ashtakavarga, Predictions and QR matching.
+- Security: profile data (storage, import, share link) is validated and clamped; hostile input tested (XSS, prototype pollution, oversize); anti-framing; no-referrer; debug hooks removed from production.
+- Stability: crash guard toast, swipe left/right to change tabs, tap-delay removal, reduced-motion support.
+
+## 14.0 final polish
+- Settings re-organised: appearance and profile options on top; Privacy & data and Contact developer at the bottom.
+- Feature Demo now has 9 steps (added Private QR Matching, Default Profile, Year Predictions, Privacy/Install); User guide updated.
+- First-run consent notice no longer shows the developer e-mail (it stays in Settings, Contact developer and privacy.html).
+- New Om (ॐ) app icon (vector favicon + PNG, maskable, Apple touch icon).
+- No-jitter fixes: Settings keeps its scroll position when an option changes, toast moved to the bottom so it never covers the tabs, stable scrollbar gutter.
+
+## v14.0 — 2026-12-16
+- Default (main) profile: first saved profile becomes default; ⌂ to change; auto-loads and pre-fills Matching.
+- Private QR matching: QR carries only a coded match key (checksum protected); scanner sees only Ashtakoota score, yogas, doshas and precautions.
+- Predictions sub-tab (Jyotisha): pick a year → daśā–bhukti, Jupiter/Saturn/Rahu transits, Sāḍe Sāti and a category-wise reading (career, money, relationship, family/home, health, caution, advice).
+- Privacy: first-run notice and consent (English/Kannada), Settings → Privacy & data (export, erase, withdraw consent), developer contact, standalone privacy.html, Content-Security-Policy with `connect-src 'none'`.
+- Installable offline web app (PWA): manifest, service worker, icons.
+- Fixes: English header/title, sideways scrolling on phones, Learn tab grid on narrow screens, What's new now shows only the latest notes in a dropdown (hidden by default).
+
+## v13.1
+- Enhanced print preview, marriage-life / D9 / Upapada insights in matching, precaution advisory.
