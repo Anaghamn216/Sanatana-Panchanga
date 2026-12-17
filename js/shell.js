@@ -146,8 +146,8 @@ var DEMO_STEPS=[
   },
   {
     tab:"match",sel:"#qrBox",
-    en:["6. Private QR Matching","Your Default (⌂) profile makes a private match QR. The other person scans it and sees only the Aṣṭakūṭa score, yogas, doshas and precautions — never your kundali, birth date, time or place."],
-    kn:["6. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ","ನಿಮ್ಮ ಮುಖ್ಯ (⌂) ಪ್ರೊಫೈಲ್‌ನಿಂದ ಖಾಸಗಿ ಹೊಂದಾಣಿಕೆ QR ಆಗುತ್ತದೆ. ಇನ್ನೊಬ್ಬರು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಅಷ್ಟಕೂಟ ಅಂಕ, ಯೋಗ, ದೋಷ ಮತ್ತು ಪರಿಹಾರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ — ನಿಮ್ಮ ಕುಂಡಲಿ, ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ ಅಥವಾ ಸ್ಥಳ ಎಂದಿಗೂ ಕಾಣುವುದಿಲ್ಲ."]
+    en:["6. Private QR Matching", "Your Default (⌂) profile's full Kundali goes into the QR in scrambled form. The scanner sees only score, yogas, doshas, full-chart verdicts and precautions — never your chart or birth details on screen. Scrambling is not encryption."],
+    kn:["6. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ", "ನಿಮ್ಮ ಮುಖ್ಯ (⌂) ಪ್ರೊಫೈಲ್‌ನ ಪೂರ್ಣ ಕುಂಡಲಿ QR ನಲ್ಲಿ ಮರೆಮಾಡಿ ಇರುತ್ತದೆ. ಸ್ಕ್ಯಾನ್ ಮಾಡುವವರಿಗೆ ಅಂಕ, ಯೋಗ, ದೋಷ, ಪೂರ್ಣ ಕುಂಡಲಿ ಪರಿಶೀಲನೆ ಮತ್ತು ಪರಿಹಾರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ — ಕುಂಡಲಿ ಅಥವಾ ಜನ್ಮ ವಿವರ ತೆರೆಯಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ. ಮರೆಮಾಡುವುದು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅಲ್ಲ."]
   },
   {
     tab:"match",sel:"#qrBox",
@@ -235,7 +235,7 @@ function userGuideHtml(){
     [K("2. Jyotisha & Sub-Tabs","2. ಜ್ಯೋತಿಷ್ಯ ಮತ್ತು ಉಪ-ಟ್ಯಾಬ್‌ಗಳು"),K("Enter birth details and tap Calculate. Use the horizontal pill bar to switch between Charts (D1, D9, Bhāva Chalita, D2–D60 & Dṛṣṭi), Graha Positions, Avakahada Chakra, Vimshottari Daśā, Aṣṭakavarga, and 24 Yogas & Doshas.","ಜನ್ಮ ವಿವರ ನಮೂದಿಸಿ ಲೆಕ್ಕ ಹಾಕಿ ಒತ್ತಿ. ಅಡ್ಡ ಪಿಲ್ ಬಾರ್ ಮೂಲಕ ಕುಂಡಲಿಗಳು (D1, D9, ಭಾವ ಚಲಿತ, D2–D60, ದೃಷ್ಟಿ), ಗ್ರಹ ಸ್ಥಾನಗಳು, ಅವಕಹಡ ಚಕ್ರ, ವಿಂಶೋತ್ತರಿ ದಶೆ, ಅಷ್ಟಕವರ್ಗ ಮತ್ತು 24 ಯೋಗ-ದೋಷಗಳನ್ನು ನೋಡಿ.")],
     [K("3. Saved Profiles & Quick Switch","3. ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳು ಮತ್ತು ತ್ವರಿತ ಬದಲಾವಣೆ"),K("Save profiles with group tags, pin favorites (★), search by name/Rāśi/Nakshatra, or swipe left/right on the top-right profile avatar to switch active profiles.","ಗುಂಪು ಟ್ಯಾಗ್‌ಗಳೊಂದಿಗೆ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ, ಮೆಚ್ಚಿನವುಗಳನ್ನು ಪಿನ್ ಮಾಡಿ (★), ಹುಡುಕಿ, ಅಥವಾ ಮೇಲಿನ ಬಲಭಾಗದ ಪ್ರೊಫೈಲ್ ಐಕಾನ್ ಮೇಲೆ ಎಡ/ಬಲ ಸ್ವೈಪ್ ಮಾಡಿ ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ.")],
     [K("4. Kundali Matching (36 Guṇas)","4. ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ (36 ಗುಣ)"),K("Load any two saved profiles or enter Groom & Bride details to check 36-Guṇa Ashtakoota, Kuja, Nāḍī, Bhakūṭa, Rajju, Vedha, Gotra, and cross-chart planetary harmony.","ಎರಡು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಆರಿಸಿ ಅಥವಾ ವರ-ವಧು ವಿವರ ನಮೂದಿಸಿ 36 ಗುಣ ಅಷ್ಟಕೂಟ, ಕುಜ, ನಾಡಿ, ಭಕೂಟ, ರಜ್ಜು, ವೇಧ, ಗೋತ್ರ ಪರಿಶೀಲಿಸಿ.")],
-    [K("5. Private QR Matching & Default Profile","5. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಮುಖ್ಯ ಪ್ರೊಫೈಲ್"),K("Mark one profile ⌂ Default. Match tab shows its private QR; the other person scans it and sees only score, yogas, doshas and precautions.","ಒಂದು ಪ್ರೊಫೈಲ್ ಅನ್ನು ⌂ ಮುಖ್ಯ ಮಾಡಿ. ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಅದರ ಖಾಸಗಿ QR ಕಾಣುತ್ತದೆ; ಇನ್ನೊಬ್ಬರು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಅಂಕ, ಯೋಗ, ದೋಷ, ಪರಿಹಾರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.")],
+    [K("5. Private QR Matching & Default Profile","5. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಮುಖ್ಯ ಪ್ರೊಫೈಲ್"),K("Mark one profile ⌂ Default. Its QR carries the full Kundali, scrambled; the scanner sees only the match results.","ಒಂದು ಪ್ರೊಫೈಲ್ ಅನ್ನು ⌂ ಮುಖ್ಯ ಮಾಡಿ. ಅದರ QR ನಲ್ಲಿ ಪೂರ್ಣ ಕುಂಡಲಿ ಮರೆಮಾಡಿ ಇರುತ್ತದೆ; ಸ್ಕ್ಯಾನ್ ಮಾಡುವವರಿಗೆ ಹೊಂದಾಣಿಕೆ ಫಲಿತಾಂಶ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.")],
     [K("6. Year Predictions","6. ವರ್ಷ ಭವಿಷ್ಯ"),K("Jyotisha → Predictions: choose a year for a reading based on your Daśā and transits.","ಜ್ಯೋತಿಷ್ಯ → ಭವಿಷ್ಯ: ವರ್ಷ ಆರಿಸಿ; ನಿಮ್ಮ ದಶೆ ಮತ್ತು ಗೋಚಾರದ ಆಧಾರದ ಭವಿಷ್ಯ ಓದಿ.")],
     [K("7. Privacy & Contact","7. ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ"),K("Bottom of Settings: export, erase or withdraw consent, read the privacy notice, and contact the developer.","ಸೆಟ್ಟಿಂಗ್ಸ್ ಕೆಳಗೆ: ರಫ್ತು, ಅಳಿಸಿ, ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ, ಗೌಪ್ಯತಾ ಸೂಚನೆ ಓದಿ ಮತ್ತು ಡೆವಲಪರ್ ಸಂಪರ್ಕಿಸಿ.")],
     [K("8. Appearance & Offline Backup","8. ವಿನ್ಯಾಸ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್"),K("Customize Light/Dark mode, Blur & Solid glass opacity, Elastic Stretch motion, 12 color themes, and export/share profiles offline via JSON or URL link.","ಹಗಲು/ರಾತ್ರಿ ಮೋಡ್, ಮಸುಕು ಮತ್ತು ಘನತೆ (Blur & Solid), ಸ್ಟ್ರೆಚ್ ಪರಿಣಾಮ, 12 ಬಣ್ಣದ ಥೀಮ್‌ಗಳನ್ನು ಬದಲಿಸಿ ಮತ್ತು JSON ಅಥವಾ ಲಿಂಕ್ ಮೂಲಕ ಪ್ರೊಫೈಲ್ ಬ್ಯಾಕಪ್ ಮಾಡಿ.")]
@@ -244,14 +244,15 @@ function userGuideHtml(){
     return '<li><b>'+esc(it[0])+':</b> '+esc(it[1])+'</li>';
   }).join("")+'</ul></div>';
 }
-var APP_VERSION="v14";
+var APP_VERSION="v14.2";
 var whatsNewSelVal="";
 function whatsNewDetailsHtml(val){
   if(!val)return "";
   if(val==="v14"){
     return '<div class="ug-box"><ul class="ug-list">'+
       '<li><b>'+K("Default (main) profile","ಮುಖ್ಯ (ಡೀಫಾಲ್ಟ್) ಪ್ರೊಫೈಲ್")+':</b> '+K("Your first saved profile becomes the default; tap ⌂ on any saved profile to change it. The default loads automatically when the app opens and pre-fills the Matching tab.","ಮೊದಲು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ ಆಗುತ್ತದೆ; ಬದಲಿಸಲು ಯಾವುದೇ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ⌂ ಒತ್ತಿ. ಆಪ್ ತೆರೆದಾಗ ಅದು ತಾನಾಗಿ ಲೋಡ್ ಆಗಿ ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತುಂಬುತ್ತದೆ.")+'</li>'+
-      '<li><b>'+K("Private QR matching for bride / groom","ವರ / ವಧು ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ")+':</b> '+K("The Matching tab shows a QR made from your default profile. It carries only a coded match key — never your birth date, time, place or chart. The other party scans it (camera, image or pasted code) and their own default profile is matched against it.","ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್‌ನಿಂದ QR ಮೂಡುತ್ತದೆ. ಅದರಲ್ಲಿ ಸಂಕೇತ ರೂಪದ ಹೊಂದಾಣಿಕೆ ಕೀ ಮಾತ್ರ ಇದೆ — ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ, ಸ್ಥಳ ಅಥವಾ ಕುಂಡಲಿ ಇಲ್ಲ. ಇನ್ನೊಬ್ಬರು ಅದನ್ನು ಸ್ಕ್ಯಾನ್ (ಕ್ಯಾಮೆರಾ, ಚಿತ್ರ ಅಥವಾ ಕೋಡ್ ಅಂಟಿಸಿ) ಮಾಡಿದರೆ ಅವರ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ ಜೊತೆ ಹೊಂದಿಸಲಾಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Full-Kundali private QR","ಪೂರ್ಣ ಕುಂಡಲಿ ಖಾಸಗಿ QR")+':</b> '+K("The default profile's QR now carries all 9 grahas and the Lagna, scrambled. The scanner sees only results, including new Full Kundali checks. No birth date, time or place is stored, but scrambling is not encryption. Both phones need v14.2; old QR codes still scan.","ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ QR ನಲ್ಲಿ ಈಗ 9 ಗ್ರಹಗಳು ಮತ್ತು ಲಗ್ನ ಮರೆಮಾಡಿ ಇರುತ್ತದೆ. ಸ್ಕ್ಯಾನ್ ಮಾಡುವವರಿಗೆ ಹೊಸ ಪೂರ್ಣ ಕುಂಡಲಿ ಪರಿಶೀಲನೆ ಸೇರಿ ಫಲಿತಾಂಶ ಮಾತ್ರ. ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ, ಸ್ಥಳ ಇರುವುದಿಲ್ಲ; ಆದರೆ ಇದು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅಲ್ಲ. ಎರಡೂ ಫೋನ್‌ಗಳಲ್ಲಿ v14.2 ಬೇಕು; ಹಳೆಯ QR ಕೂಡ ಸ್ಕ್ಯಾನ್ ಆಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("New large app icon","ಹೊಸ ದೊಡ್ಡ ಆಪ್ ಐಕಾನ್")+':</b> '+K("Bigger Om with a 12-rashi ring, in sizes up to 1024 px.","ದೊಡ್ಡ ಓಂ ಮತ್ತು 12 ರಾಶಿ ವಲಯ, 1024 px ವರೆಗೆ.")+'</li>'+
       '<li><b>'+K("Result only — no kundali shared","ಫಲಿತಾಂಶ ಮಾತ್ರ — ಕುಂಡಲಿ ಹಂಚಿಕೆ ಇಲ್ಲ")+':</b> '+K("Only the Ashtakoota score, yogas, doshas (incl. Manglik) and precautions are shown. Neither person's Moon sign, nakshatra or lagna is displayed or saved, which protects privacy and reduces mismatches.","ಅಷ್ಟಕೂಟ ಅಂಕ, ಯೋಗಗಳು, ದೋಷಗಳು (ಕುಜ ಸಹಿತ) ಮತ್ತು ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ. ಯಾರ ಚಂದ್ರ ರಾಶಿ, ನಕ್ಷತ್ರ, ಲಗ್ನವನ್ನೂ ತೋರಿಸುವುದಿಲ್ಲ/ಉಳಿಸುವುದಿಲ್ಲ.")+'</li>'+
       '<li><b>'+K("Charts always on top","ಕುಂಡಲಿ ಯಾವಾಗಲೂ ಮೇಲೆ")+':</b> '+K("In Jyotisha the charts stay visible; the sub-tabs below hold Grahas, Avakahada, Bhāva, Daśā, Aṣṭakavarga, Yogas and Predictions.","ಜ್ಯೋತಿಷ್ಯದಲ್ಲಿ ಕುಂಡಲಿ ಯಾವಾಗಲೂ ಕಾಣುತ್ತದೆ; ಕೆಳಗಿನ ಉಪ-ಟ್ಯಾಬ್‌ಗಳಲ್ಲಿ ಗ್ರಹ, ಅವಕಹಡ, ಭಾವ, ದಶಾ, ಅಷ್ಟಕವರ್ಗ, ಯೋಗ ಮತ್ತು ಭವಿಷ್ಯ.")+'</li>'+
       '<li><b>'+K("Complete Learn rules","ಸಂಪೂರ್ಣ ಕಲಿಕೆ ನಿಯಮಗಳು")+':</b> '+K("Simple summary plus rules for dignity, vargas, aspects, Bhāva Chalita, Avakahada, Aṣṭakavarga, predictions and QR matching.","ಸರಳ ಸಾರಾಂಶ ಮತ್ತು ಘನತೆ, ವರ್ಗ, ದೃಷ್ಟಿ, ಭಾವ ಚಲಿತ, ಅವಕಹಡ, ಅಷ್ಟಕವರ್ಗ, ಭವಿಷ್ಯ ಹಾಗೂ QR ಹೊಂದಾಣಿಕೆ ನಿಯಮಗಳು.")+'</li>'+
@@ -290,7 +291,7 @@ function drawSettings0(){
   h+='<h3>'+K("What’s new in the update","ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಹೊಸದೇನಿದೆ")+'</h3>'+
     '<select id="whatsNewSel" style="border-radius:999px;padding:8px 14px">'+
       '<option value=""'+(whatsNewSelVal===""?' selected':'')+'>'+K("— Select to view what’s new —","— ಹೊಸದೇನಿದೆ ನೋಡಲು ಆರಿಸಿ —")+'</option>'+
-      '<option value="v14"'+(whatsNewSelVal==="v14"?' selected':'')+'>'+K("v14.0 (Latest) — Default Profile, Private QR Matching & Predictions","v14.0 (ಹೊಸದು) — ಮುಖ್ಯ ಪ್ರೊಫೈಲ್, ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಭವಿಷ್ಯ")+'</option>'+
+      '<option value="v14"'+(whatsNewSelVal==="v14"?' selected':'')+'>'+K("v14.2 (Latest) — Full-Kundali Private QR & New Icon","v14.2 (ಹೊಸದು) — ಪೂರ್ಣ ಕುಂಡಲಿ ಖಾಸಗಿ QR ಮತ್ತು ಹೊಸ ಐಕಾನ್")+'</option>'+
     '</select>'+whatsNewDetailsHtml(whatsNewSelVal);
 
   h+='<h3>'+K("Demo of features & User guide","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ ಮತ್ತು ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+'</h3><div class="pills">'+

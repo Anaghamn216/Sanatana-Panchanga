@@ -1,5 +1,5 @@
 /* Sanatana Panchanga — offline service worker (cache-first, no network calls with user data) */
-const VERSION = "v14.1.1";
+const VERSION = "v14.2.0";
 const CACHE = "sanatana-panchanga-" + VERSION;
 const ASSETS = [
   "./",
@@ -30,7 +30,13 @@ const ASSETS = [
   "./js/qr-match.js",
   "./js/safety.js",
   "./js/init.js",
+  "./icons/icon-96.png",
+  "./icons/icon-144.png",
   "./icons/icon-192.png",
+  "./icons/icon-256.png",
+  "./icons/icon-384.png",
+  "./icons/icon-1024.png",
+  "./icons/maskable-1024.png",
   "./icons/icon-512.png",
   "./icons/maskable-512.png",
   "./icons/apple-touch-icon.png",

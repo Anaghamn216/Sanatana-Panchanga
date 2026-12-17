@@ -1,5 +1,10 @@
 # Changelog
 
+## 14.2 — 2026-12-17
+- Private QR now carries the full Kundali of the default profile (9 grahas + Lagna), scrambled; the scanner sees results only, plus new "Full Kundali checks" verdicts. Old codes still scan.
+- New large app icon in 96–1024 px, maskable 512/1024, Apple touch icon and SVG.
+- Demo, feature notes, Learn text and privacy notice updated to match.
+
 ## 14.1 structure update
 - The app is now a proper multi-file project: `index.html`, `css/` (2 files), `js/` (20 modules in a fixed load order) and `js/vendor/` — see README "Project structure".
 - Strict Content-Security-Policy `script-src 'self'`: no inline scripts or inline event handlers anywhere.

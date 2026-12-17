@@ -1,31 +1,82 @@
 /* Sanatana Panchanga — Private QR match key, QR drawing/scanning and private result */
 "use strict";
-/* ---------- match key (QR payload): only coded match data, never birth details ---------- */
+/* ---------- match key (QR payload) ----------
+   JDM2: the full Kundali of the default profile (9 grahas + Lagna, to 1 arc-minute),
+   scrambled so that ordinary QR readers show no readable details.
+   Scrambling is NOT encryption: the app's source is public. No birth date, time or place
+   is stored, but planet positions could let a skilled person work them out. */
 function crc16(s){var c=0xFFFF,i,j;for(i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(j=0;j<8;j++)c=(c&0x8000)?(((c<<1)^0x1021)&0xFFFF):((c<<1)&0xFFFF)}return ("000"+c.toString(16)).slice(-4)}
 
+var QR_GRAHAS=["Su","Mo","Ma","Me","Ju","Ve","Sa","Ra","Ke"];
+function scramble(s){
+  var x=0x5A17,o="",i;
+  for(i=0;i<s.length;i++){x=(x*25173+13849)&0xFFFF;o+=String.fromCharCode(s.charCodeAt(i)^(x>>8))}
+  return o;
+}
+function packBody(body){return "JDM2:"+btoa(scramble(body)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unpackBody(str){
+  try{return scramble(atob(str.slice(5).replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return ""}
+}
+/* floor to the arc-minute: sign, nakshatra, pada and navamsa borders are whole minutes */
+function toMin(lon){return Math.floor((((lon%360)+360)%360)*60)%21600}
+
 function tokenOf(C,role,showName){
-  var mo=C.g.Mo.lon,p=Math.floor(mo*108/360)%108,sg=Math.floor(mo/30),h=(mo-sg*30)<15?1:0;
-  var ms=Math.floor(C.g.Ma.lon/30)%12,as=Math.floor(C.asc/30)%12;
+  var retro=0,pos=QR_GRAHAS.map(function(k,i){if(C.g[k].retro)retro|=1<<i;return toMin(C.g[k].lon).toString(36)});
+  pos.push(toMin(C.asc).toString(36));
   var nm=(showName&&C.inp.name)?encodeURIComponent(Array.from(C.inp.name).slice(0,12).join("")):"";
-  var body=["JDM1",role||"-",p,h,ms,as,AYC[C.inp.ayan]||"l",nm].join(";");
-  return body+";"+crc16(body);
+  var body=[role||"-",AYC[C.inp.ayan]||"l",pos.join("."),retro.toString(36),nm].join(";");
+  return packBody(body+";"+crc16(body));
 }
 function parseToken(str){
-  if(typeof str!=="string")return null;
-  var a=str.trim().split(";");
-  if(a.length!==9||a[0]!=="JDM1")return null;
-  if(crc16(a.slice(0,8).join(";"))!==a[8].toLowerCase())return null;
+  if(typeof str!=="string"||str.length>600)return null;
+  str=str.trim();
+  if(str.indexOf("JDM1;")===0)return parseOldToken(str);
+  if(str.indexOf("JDM2:")!==0)return null;
+  var a=unpackBody(str).split(";");
+  if(a.length!==6||crc16(a.slice(0,5).join(";"))!==a[5])return null;
+  var role=a[0],ay=AYR[a[1]],nm="",retro=parseInt(a[3],36);
+  var pos=a[2].split(".").map(function(v){return /^[0-9a-z]{1,3}$/.test(v)?parseInt(v,36):-1});
+  if(["G","B","-"].indexOf(role)<0||!ay||pos.length!==10||!(retro>=0&&retro<512))return null;
+  if(!pos.every(function(m){return m>=0&&m<21600}))return null;
+  try{nm=decodeURIComponent(a[4])}catch(e){nm=""}
+  return {full:true,role:role==="-"?"":role,pos:pos,retro:retro,ay:ay,name:nm.slice(0,12)};
+}
+/* older v14 codes (Moon, Mars and Lagna only) still scan */
+function parseOldToken(str){
+  var a=str.split(";");
+  if(a.length!==9||crc16(a.slice(0,8).join(";"))!==a[8].toLowerCase())return null;
   var role=a[1],p=+a[2],h=+a[3],ms=+a[4],as=+a[5],ay=a[6],nm="";
   if(["G","B","-"].indexOf(role)<0)return null;
   if(!(Number.isInteger(p)&&p>=0&&p<108&&(h===0||h===1)&&Number.isInteger(ms)&&ms>=0&&ms<12&&Number.isInteger(as)&&as>=0&&as<12&&AYR[ay]))return null;
   try{nm=decodeURIComponent(a[7])}catch(e){nm=""}
   return {role:role==="-"?"":role,p:p,h:h,ms:ms,as:as,ay:AYR[ay],name:nm.slice(0,12)};
 }
-/* rebuild just enough of a chart for matchCalc() from a match key */
+/* rebuild the chart for matching; it is held in memory only and never displayed */
 function synthChart(tk){
+  if(tk.full){
+    var g={};
+    QR_GRAHAS.forEach(function(k,i){g[k]={lon:(tk.pos[i]+0.5)/60,retro:!!(tk.retro&(1<<i))}});
+    return {g:g,asc:(tk.pos[9]+0.5)/60};
+  }
   var sp=360/108,sg=Math.floor(tk.p/9),k=tk.p%9,lo=k*sp,hi=(k+1)*sp;
   if(lo<15&&hi>15){if(tk.h)hi=15;else lo=15}
   return {g:{Mo:{lon:sg*30+(lo+hi)/2},Ma:{lon:tk.ms*30+15}},asc:tk.as*30+15};
+}
+
+/* further full-Kundali checks, reported as verdicts only: no signs, planets or houses */
+function privateChecks(G,B,R){
+  function harmony(a,b){var d=((a-b+12)%12)+1,r=d>6?13-d:d;return d===1||d===7||r===3||r===4||r===5}
+  function papa(C){var as=msign(C.asc);return ["Su","Ma","Sa","Ra","Ke"].filter(function(k){return [1,2,4,7,8,12].indexOf(((msign(C.g[k].lon)-as+12)%12)+1)>-1}).length}
+  var gL=msign(G.asc),bL=msign(B.asc);
+  return [
+    [K("Rajju","ರಜ್ಜು"),RAJJU_OF[R.gN.n]!==RAJJU_OF[R.bN.n]],
+    [K("Vedha","ವೇಧ"),!isVedha(R.gN.n,R.bN.n)],
+    [K("Lagna harmony","ಲಗ್ನ ಹೊಂದಾಣಿಕೆ"),harmony(gL,bL)],
+    [K("7th house lords","7ನೇ ಭಾವಾಧಿಪತಿಗಳು"),maitri(SIGN_LORD[(gL+6)%12],SIGN_LORD[(bL+6)%12]).s>=4],
+    [K("Navāṁśa (D9) harmony","ನವಾಂಶ (D9) ಹೊಂದಾಣಿಕೆ"),harmony(navSign(G.g.Mo.lon),navSign(B.g.Mo.lon))],
+    [K("Upapada Lagna","ಉಪಪದ ಲಗ್ನ"),harmony(jaiminiInfo(G).ul,jaiminiInfo(B).ul)],
+    [K("Pāpa-sāmya (balance)","ಪಾಪ ಸಾಮ್ಯ"),Math.abs(papa(G)-papa(B))<=1]
+  ];
 }
 
 /* ---------- QR drawing / camera / image decoding ---------- */
@@ -168,10 +219,10 @@ var MAHENDRA=[4,7,10,13,16,19,22,25];
 function showPrivate(tk,theirRole,isNew){
   var d=getDefault();if(!d)return;
   var C=compute(d),O=synthChart(tk);
-  var R=theirRole==="G"?matchCalc(O,C):matchCalc(C,O);
+  var G=theirRole==="G"?O:C,B=theirRole==="G"?C:O,R=matchCalc(G,B);
   lastPriv={tk:tk,role:theirRole};
   var flagged=privateDoshas(R);
-  $("#privOut").innerHTML=privateHtml(R,tk,d,flagged);
+  $("#privOut").innerHTML=privateHtml(R,tk,d,flagged,tk.full?privateChecks(G,B,R):null);
   if(isNew){
     var rc=recents();rc.unshift({t:Date.now(),n:tk.name,s:R.effective});
     store("jd-recent",JSON.stringify(rc.slice(0,10)));
@@ -206,7 +257,7 @@ function privateYogas(R){
   if(m==="none")y.push("y_kuja0");else if(m==="both")y.push("y_kuja2");
   return y;
 }
-function privateHtml(R,tk,d,flagged){
+function privateHtml(R,tk,d,flagged,checks){
   var lvl=levelOf(R.total),effLvl=levelOf(R.effective),h="";
   h+='<div class="card priv"><h2>'+t("r_title")+'</h2>'+
     '<p class="lockline"><span>🔒</span><span>'+t("r_private_note")+'</span></p>'+
@@ -236,6 +287,12 @@ function privateHtml(R,tk,d,flagged){
   });
   var ms=manState(R),mb={none:"ok",both:"ok",mild:"mid",one:"bad"}[ms];
   h+='<div class="dosha"><b>'+t("m_title")+' <span class="badge '+mb+'">'+(ms==="none"?t("d_absent"):(ms==="both"?t("m_both").split(" — ")[0]:t("d_present")))+'</span></b><span class="muted">'+t("dg_man")+'</span><br>'+t("mp_"+ms)+'</div></div>';
+  /* full-Kundali checks */
+  if(checks){
+    h+='<div class="card priv"><h2>'+K("Full Kundali checks","ಪೂರ್ಣ ಕುಂಡಲಿ ಪರಿಶೀಲನೆ")+'</h2>'+checks.map(function(c){
+      return '<div class="hist"><span>'+c[0]+'</span><span class="badge '+(c[1]?"ok":"mid")+'">'+(c[1]?K("Favourable","ಅನುಕೂಲ"):K("Check","ಪರಿಶೀಲಿಸಿ"))+'</span></div>';
+    }).join("")+'</div>';
+  }
   /* precautions */
   var pr=[];
   flagged.forEach(function(k){pr.push(t("p_"+k))});

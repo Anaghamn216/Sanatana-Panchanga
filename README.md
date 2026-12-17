@@ -2,7 +2,7 @@
 
 Offline Vedic astrology and panchanga web app in **English and Kannada** — a small static site (HTML + CSS + JavaScript files, no build step) that runs entirely in your browser. No server, no account, no tracking.
 
-**Version 14.0** · Installable (PWA) · Works offline · MIT licensed
+**Version 14.2** · Installable (PWA) · Works offline · MIT licensed
 
 ## Features
 - **Panchanga** — today's vara, tithi, nakshatra, yoga, karana, sunrise/sunset, transits, personal day reading on your birth chart.
@@ -13,9 +13,9 @@ Offline Vedic astrology and panchanga web app in **English and Kannada** — a s
 
 ## Private QR matching
 1. Mark your profile's gender (Male = groom, Female = bride) and keep it as the default profile.
-2. *Matching* tab → **My QR** is generated from the default profile. It carries only a coded key (Moon position rounded to ~3°20′, Mars sign, Lagna sign, role, optional name, checksum) — **never birth date, time or place**.
+2. *Matching* tab → **My QR** is generated from the default profile. It carries the full Kundali (9 grahas + Lagna), role, ayanāṁśa and optional name, scrambled. No birth date, time or place is stored. Scrambling is **not encryption**: the source is public, and a decoded chart allows birth details to be estimated.
 3. The other person scans it (camera, uploaded image or pasted code). Their default profile is matched against it.
-4. They see **only** the Ashtakoota score, yogas, doshas (incl. Manglik) and precautions — not either kundali.
+4. They see **only** the score, yogas, doshas, full-Kundali verdicts and precautions — no chart is displayed. Old v14 codes still scan; new codes need v14.2.
 
 ## Privacy and the DPDP Act, 2023
 All processing happens on the user's device for the user's own purposes. The app is built to follow the principles of India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (notified 13–14 Nov 2025; notice/consent/rights provisions commence 13–14 May 2027):
@@ -28,7 +28,7 @@ All processing happens on the user's device for the user's own purposes. The app
 | Access / correction / erasure (s.11–12) | Export my data · edit & re-save profile · Erase all my data |
 | Grievance (s.13) | Settings → Contact developer · `Anaghamn621@gmail.com` · resolution within the legal limit (≤ 90 days) |
 | Children (s.9) | Notice asks for parent/guardian consent for anyone under 18 |
-| Security safeguards | No network use: Content-Security-Policy `connect-src 'none'`, no analytics, no third-party requests; QR contains no birth data |
+| Security safeguards | No network use: Content-Security-Policy `connect-src 'none'`, no analytics, no third-party requests; QR stores no birth date, time or place (it does carry the scrambled chart) |
 
 > This is a technical summary, **not legal advice**. If you distribute the app commercially or add any server-side processing, review your obligations as a Data Fiduciary with a qualified lawyer.
 
