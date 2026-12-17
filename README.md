@@ -86,7 +86,8 @@ The scripts are plain (non-module) scripts that share one global scope, loaded i
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline cache and installability |
 | `privacy.html` | Standalone privacy notice (EN + ಕನ್ನಡ) |
 | `.github/workflows/pages.yml` | Checks and deploys to GitHub Pages |
-| `THIRD_PARTY_NOTICES.md` | qrcode-generator (MIT), jsQR (Apache-2.0) |
+| `LICENSE` | MIT license for this app |
+| `THIRD_PARTY_NOTICES.md`, `licenses/` | Credits and full license texts for qrcode-generator (MIT) and jsQR (Apache-2.0) |
 
 ## Accuracy and disclaimer
 Planetary positions use compact Keplerian/Meeus-style series (Lahiri / Raman / Sāyana ayanāṁśa). Predictions are traditional rule-based readings for **education and reflection only** — not a guarantee and not professional advice.

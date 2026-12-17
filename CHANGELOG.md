@@ -1,5 +1,10 @@
 # Changelog
 
+## 14.2 licensing update — 2026-12-17
+- Full license texts for the QR libraries added in `licenses/`; third-party notices corrected, with the QR Code trademark credit.
+- License links on the privacy page; license files cached for offline use and checked by the deploy workflow.
+- In-app privacy notice version now matches privacy.html (v1.1). Service worker v14.2.1.
+
 ## 14.2 — 2026-12-17
 - Private QR now carries the full Kundali of the default profile (9 grahas + Lagna), scrambled; the scanner sees results only, plus new "Full Kundali checks" verdicts. Old codes still scan.
 - New large app icon in 96–1024 px, maskable 512/1024, Apple touch icon and SVG.

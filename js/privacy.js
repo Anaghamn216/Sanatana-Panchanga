@@ -3,7 +3,7 @@
 /* =====================================================================
    v14 — PRIVACY NOTICE, CONSENT & DATA RIGHTS (DPDP Act, 2023) + PWA hooks
    ===================================================================== */
-var PV_VER="1.0",PV_DATE="15 Dec 2026",DEV_MAIL="Anaghamn621@gmail.com";
+var PV_VER="1.1",PV_DATE="17 Dec 2026",DEV_MAIL="Anaghamn621@gmail.com";
 var PV_KEYS=["jd-profiles","jd-active","jd-default","jd-recent","jd-sharename","jd-today-city","jd-today-custom"];
 function pvRaw(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function pvConsent(){return pvRaw("jd-consent")}
