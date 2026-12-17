@@ -139,7 +139,7 @@ function drawQR(){
   stopCam();
   var box=$("#qrBox");if(!box)return;
   var d=getDefault(),h="",tk="";
-  h+='<div class="card noprint"><h2>'+t("q_title")+'</h2><p class="muted" style="margin:0">'+t("q_intro")+'</p></div>';
+  h+='<div class="card noprint"><h2>'+t("q_title")+' <span class="badge mid">BETA</span></h2><p class="muted" style="margin:0">'+t("q_intro")+'</p></div>';
   h+='<div class="card noprint"><h2>'+t("q_mine")+'</h2>';
   if(d){try{tk=tokenOf(compute(d),roleOf(d),shareName)}catch(e){tk=""}}
   if(!d||!tk){
@@ -210,7 +210,7 @@ function handleCode(text){
 function askRole(tk,mine){
   var pre=mine==="G"?"B":(mine==="B"?"G":"");
   lastPriv=null;
-  $("#privOut").innerHTML='<div class="card priv noprint"><h2>'+t("r_title")+'</h2><p>'+t("q_role_note")+'</p><div class="rolepick">'+
+  $("#privOut").innerHTML='<div class="card priv noprint"><h2>'+t("r_title")+' <span class="badge mid">BETA</span></h2><p>'+t("q_role_note")+'</p><div class="rolepick">'+
     '<button class="btn'+(pre==="G"?'':' ghost')+'" data-r="G">'+t("q_is_groom")+'</button><button class="btn'+(pre==="B"?'':' ghost')+'" data-r="B">'+t("q_is_bride")+'</button></div></div>';
   $$("#privOut [data-r]").forEach(function(b){b.onclick=function(){showPrivate(tk,b.dataset.r,true)}});
   $("#privOut").scrollIntoView({behavior:"smooth",block:"start"});
@@ -259,7 +259,7 @@ function privateYogas(R){
 }
 function privateHtml(R,tk,d,flagged,checks){
   var lvl=levelOf(R.total),effLvl=levelOf(R.effective),h="";
-  h+='<div class="card priv"><h2>'+t("r_title")+'</h2>'+
+  h+='<div class="card priv"><h2>'+t("r_title")+' <span class="badge mid">BETA</span></h2>'+
     '<p class="lockline"><span>🔒</span><span>'+t("r_private_note")+'</span></p>'+
     '<p style="margin:0"><b>'+t("r_with",{n:esc(tk.name||t("q_anon"))})+'</b></p>';
   if(tk.ay!==d.ayan)h+='<p class="err">'+t("ay_warn")+'</p>';
