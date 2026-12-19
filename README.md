@@ -55,6 +55,7 @@ Edit the file for the part you are changing (see the table below), bump `VERSION
 index.html            page markup + the ordered list of scripts
 css/styles.css        base styles, themes, layout, components
 css/features.css      QR matching, predictions, privacy/consent, polish
+css/theme.css         v15 design layer (masthead, tabs, cards, Moon card, splash)
 js/vendor/            qrcode-generator (MIT), jsQR (Apache-2.0)  — third party, unmodified
 js/engine.js          astronomy, panchanga and Ashtakoota maths
 js/names.js           planet / sign / nakshatra names (English, Kannada)

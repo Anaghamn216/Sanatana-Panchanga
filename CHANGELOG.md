@@ -1,5 +1,13 @@
 # Changelog
 
+## 15.0 design & Panchanga update
+- New visual identity (`css/theme.css`): night-sky indigo and parchment themes, gold rules, editorial underline tabs, a colour per Panchanga limb, redesigned splash and masthead. All Settings palettes, fonts and glass mode still work.
+- Panchanga: choose **any date (1900–2150) and place**; ‹ › buttons step one day, optional time, Today button. Empty time = current time for today, sunrise for other days. Vara, sunrise/Rahu kala etc. follow the chosen local date.
+- New **Moon of the day** card: phase drawn from the real Sun–Moon angle (waxing/waning shadow), illumination %, Moon age, next Full and New Moon, and a 7-day strip of phases (tap a day to jump to it).
+- Fix: Panchanga headings no longer say "now" when another date is chosen; "Today & Tomorrow" and the personal card follow the chosen date.
+- Settings → What's new now lists v15.0 (Latest) in English and Kannada; app version is v15.0.
+- Service worker v15.0.0 caches the new stylesheet.
+
 ## 14.2 licensing update — 2026-12-17
 - Full license texts for the QR libraries added in `licenses/`; third-party notices corrected, with the QR Code trademark credit.
 - License links on the privacy page; license files cached for offline use and checked by the deploy workflow.

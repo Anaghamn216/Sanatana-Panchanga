@@ -244,10 +244,18 @@ function userGuideHtml(){
     return '<li><b>'+esc(it[0])+':</b> '+esc(it[1])+'</li>';
   }).join("")+'</ul></div>';
 }
-var APP_VERSION="v14.2";
+var APP_VERSION="v15.0";
 var whatsNewSelVal="";
 function whatsNewDetailsHtml(val){
   if(!val)return "";
+  if(val==="v15"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Panchanga for any date","ಯಾವುದೇ ದಿನಾಂಕದ ಪಂಚಾಂಗ")+':</b> '+K("Pick any date (1900–2150) and place on the Panchanga tab. Use ‹ › to move one day, add an optional time, or tap Today. Empty time means the current time for today and sunrise for other days.","ಪಂಚಾಂಗ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಯಾವುದೇ ದಿನಾಂಕ (1900–2150) ಮತ್ತು ಸ್ಥಳ ಆರಿಸಿ. ‹ › ಒತ್ತಿ ಒಂದು ದಿನ ಮುಂದೆ/ಹಿಂದೆ ಹೋಗಿ, ಬೇಕಾದರೆ ಸಮಯ ನೀಡಿ, ಅಥವಾ ಇಂದು ಒತ್ತಿ. ಸಮಯ ಖಾಲಿ ಇದ್ದರೆ ಇಂದಿಗೆ ಈಗಿನ ಸಮಯ, ಬೇರೆ ದಿನಕ್ಕೆ ಸೂರ್ಯೋದಯ.")+'</li>'+
+      '<li><b>'+K("Moon of the day","ದಿನದ ಚಂದ್ರ")+':</b> '+K("A new card draws the Moon's shadow for the chosen date from the real Sun–Moon angle, with illumination, Moon age, Moon sign, nakshatra, next Full and New Moon, and a 7-day strip of phases. Tap a day to jump to it.","ಆಯ್ದ ದಿನಕ್ಕೆ ಸೂರ್ಯ–ಚಂದ್ರರ ನಿಜವಾದ ಕೋನದಿಂದ ಚಂದ್ರನ ನೆರಳನ್ನು ಬಿಡಿಸುವ ಹೊಸ ಕಾರ್ಡ್: ಪ್ರಕಾಶ, ಚಂದ್ರ ವಯಸ್ಸು, ರಾಶಿ, ನಕ್ಷತ್ರ, ಮುಂದಿನ ಹುಣ್ಣಿಮೆ ಮತ್ತು ಅಮಾವಾಸ್ಯೆ, ಮತ್ತು 7 ದಿನಗಳ ಕಲೆಗಳ ಪಟ್ಟಿ. ಒಂದು ದಿನವನ್ನು ಒತ್ತಿದರೆ ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("New look","ಹೊಸ ವಿನ್ಯಾಸ")+':</b> '+K("A fresh design: night-sky indigo and parchment themes, gold rules, underline tabs, a colour for each Panchanga limb and a redesigned welcome screen. Your palette, font and glass choices in Settings still work.","ಹೊಸ ವಿನ್ಯಾಸ: ರಾತ್ರಿ ಆಕಾಶದ ನೀಲಿ ಮತ್ತು ಪಾರ್ಚ್‌ಮೆಂಟ್ ಥೀಮ್‌ಗಳು, ಚಿನ್ನದ ರೇಖೆಗಳು, ಅಂಡರ್‌ಲೈನ್ ಟ್ಯಾಬ್‌ಗಳು, ಪಂಚಾಂಗದ ಪ್ರತಿ ಅಂಗಕ್ಕೂ ಒಂದು ಬಣ್ಣ ಮತ್ತು ಹೊಸ ಸ್ವಾಗತ ಪರದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನ ಪ್ಯಾಲೆಟ್, ಫಾಂಟ್ ಮತ್ತು ಗ್ಲಾಸ್ ಆಯ್ಕೆಗಳು ಮೊದಲಿನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ.")+'</li>'+
+      '<li><b>'+K("Fixes","ತಿದ್ದುಪಡಿಗಳು")+':</b> '+K("Headings no longer say “now” for other dates; weekday, sunrise, Rāhu kāla and the personal sky card follow the chosen date.","ಬೇರೆ ದಿನಾಂಕಕ್ಕೆ ಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ “ಈಗ” ಎಂದು ಬರುವುದಿಲ್ಲ; ವಾರ, ಸೂರ್ಯೋದಯ, ರಾಹು ಕಾಲ ಮತ್ತು ವೈಯಕ್ತಿಕ ಗೋಚಾರ ಕಾರ್ಡ್ ಆಯ್ದ ದಿನಾಂಕವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.")+'</li>'+
+    '</ul></div>';
+  }
   if(val==="v14"){
     return '<div class="ug-box"><ul class="ug-list">'+
       '<li><b>'+K("Default (main) profile","ಮುಖ್ಯ (ಡೀಫಾಲ್ಟ್) ಪ್ರೊಫೈಲ್")+':</b> '+K("Your first saved profile becomes the default; tap ⌂ on any saved profile to change it. The default loads automatically when the app opens and pre-fills the Matching tab.","ಮೊದಲು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ ಆಗುತ್ತದೆ; ಬದಲಿಸಲು ಯಾವುದೇ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ⌂ ಒತ್ತಿ. ಆಪ್ ತೆರೆದಾಗ ಅದು ತಾನಾಗಿ ಲೋಡ್ ಆಗಿ ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತುಂಬುತ್ತದೆ.")+'</li>'+
@@ -291,7 +299,8 @@ function drawSettings0(){
   h+='<h3>'+K("What’s new in the update","ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಹೊಸದೇನಿದೆ")+'</h3>'+
     '<select id="whatsNewSel" style="border-radius:999px;padding:8px 14px">'+
       '<option value=""'+(whatsNewSelVal===""?' selected':'')+'>'+K("— Select to view what’s new —","— ಹೊಸದೇನಿದೆ ನೋಡಲು ಆರಿಸಿ —")+'</option>'+
-      '<option value="v14"'+(whatsNewSelVal==="v14"?' selected':'')+'>'+K("v14.2 (Latest) — Full-Kundali Private QR & New Icon","v14.2 (ಹೊಸದು) — ಪೂರ್ಣ ಕುಂಡಲಿ ಖಾಸಗಿ QR ಮತ್ತು ಹೊಸ ಐಕಾನ್")+'</option>'+
+      '<option value="v15"'+(whatsNewSelVal==="v15"?' selected':'')+'>'+K("v15.0 (Latest) — New Design, Moon Phase & Panchanga for Any Date","v15.0 (ಹೊಸದು) — ಹೊಸ ವಿನ್ಯಾಸ, ಚಂದ್ರ ಕಲೆ ಮತ್ತು ಯಾವುದೇ ದಿನಾಂಕದ ಪಂಚಾಂಗ")+'</option>'+
+      '<option value="v14"'+(whatsNewSelVal==="v14"?' selected':'')+'>'+K("v14.2 — Full-Kundali Private QR & New Icon","v14.2 — ಪೂರ್ಣ ಕುಂಡಲಿ ಖಾಸಗಿ QR ಮತ್ತು ಹೊಸ ಐಕಾನ್")+'</option>'+
     '</select>'+whatsNewDetailsHtml(whatsNewSelVal);
 
   h+='<h3>'+K("Demo of features & User guide","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ ಮತ್ತು ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+'</h3><div class="pills">'+
