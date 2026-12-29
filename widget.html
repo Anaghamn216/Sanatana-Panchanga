@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="kn" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c2784">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="application-name" content="Panchanga Widget">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panchanga">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest-widget.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>ಪಂಚಾಂಗ ವಿಜೆಟ್ · Panchanga Widget</title>
+<link rel="stylesheet" href="css/widget.css">
+</head>
+<body>
+<main class="wg" id="wg">
+  <header class="wgh">
+    <div class="wgt"><span class="wom">ॐ</span><div><b id="wPlace">—</b><small id="wDate">—</small></div></div>
+    <div class="wgc">
+      <div class="wseg" id="wLang"><button data-l="en">EN</button><button data-l="kn">ಕನ್ನಡ</button></div>
+      <button class="wbtn" id="wCfg" aria-label="Place" aria-expanded="false">⚙</button>
+    </div>
+  </header>
+  <section class="wpick" id="wPick" hidden>
+    <label for="wCity" id="wCityL">Place</label>
+    <select id="wCity"></select>
+  </section>
+  <section class="wnow" id="wNow" aria-live="polite"></section>
+  <section class="wmoon" id="wMoon"></section>
+  <section class="wfive" id="wFive"></section>
+  <section class="wsun" id="wSun"></section>
+  <section class="whours">
+    <h2 id="wHT">Hours</h2>
+    <div class="wscroll" id="wHours" role="list" tabindex="0"></div>
+    <p class="wadv" id="wAdv"></p>
+  </section>
+  <footer class="wft"><a href="index.html" id="wOpen">Open full app</a><span id="wTime"></span></footer>
+</main>
+<script src="js/engine.js"></script>
+<script src="js/names.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/panlib.js"></script>
+<script src="js/hourly.js"></script>
+<script src="js/widget.js"></script>
+</body></html>

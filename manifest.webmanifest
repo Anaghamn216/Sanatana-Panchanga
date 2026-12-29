@@ -6,9 +6,9 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#16120f",
-  "theme_color": "#7a2e12",
+  "orientation": "any",
+  "background_color": "#241f5e",
+  "theme_color": "#2c2784",
   "categories": [
     "lifestyle",
     "utilities"
@@ -72,6 +72,20 @@
       "src": "icons/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's Panchanga widget",
+      "short_name": "Widget",
+      "url": "./widget.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

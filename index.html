@@ -2,12 +2,13 @@
 <html lang="kn" data-theme="dark"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a2e12">
+<meta name="theme-color" content="#2c2784">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="application-name" content="Sanatana Panchanga">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Panchanga">
 <meta name="referrer" content="no-referrer">
@@ -30,6 +31,7 @@
     <div class="tabs" id="tabs">
       <button data-t="today" class="on" data-i="tab_today">ಪಂಚಾಂಗ</button>
       <button data-t="chart" data-i="tab_chart">ಜ್ಯೋತಿಷ್ಯ</button>
+      <button data-t="health" data-i="tab_health">Health & Finance</button>
       <button data-t="match" data-i="tab_match">ಹೊಂದಾಣಿಕೆ</button>
       <button data-t="learn" data-i="tab_learn">ಕಲಿಕೆ</button>
     </div>
@@ -106,6 +108,8 @@
 </section>
 
 <!-- MATCH -->
+<section class="panel" id="p-health"><div id="hfRoot"></div></section>
+
 <section class="panel" id="p-match">
   <div id="qrBox"></div>
   <div id="privOut"></div>
@@ -200,6 +204,7 @@
 <script src="js/jyotisha.js"></script>
 <script src="js/profiles.js"></script>
 <script src="js/today.js"></script>
+<script src="js/hourly.js"></script>
 <script src="js/matching.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/extras.js"></script>
@@ -211,6 +216,7 @@
 <script src="js/default-profile.js"></script>
 <script src="js/qr-match.js"></script>
 <script src="js/safety.js"></script>
+<script src="js/health.js"></script>
 <script src="js/init.js"></script>
 <noscript><p style="padding:16px;font-family:sans-serif">Please enable JavaScript to use Sanatana Panchanga.</p></noscript>
 

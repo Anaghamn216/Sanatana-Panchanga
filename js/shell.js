@@ -29,6 +29,7 @@ function setLang(l){
   drawProfiles();fillProfileSelects();drawLearn();drawQR();
   if(current)render(current);else showEmpty();
   if(activeTab==="today")renderToday();
+  if(activeTab==="health"&&typeof renderHealth==="function")renderHealth();
   if(lastMatch)renderMatch(lastMatch);
   if(lastPriv)showPrivate(lastPriv.tk,lastPriv.role,false);
   if(demoOn)renderDemoStep(demoStep);
@@ -244,30 +245,27 @@ function userGuideHtml(){
     return '<li><b>'+esc(it[0])+':</b> '+esc(it[1])+'</li>';
   }).join("")+'</ul></div>';
 }
-var APP_VERSION="v15.0";
+var APP_VERSION="v15.5";
 var whatsNewSelVal="";
 function whatsNewDetailsHtml(val){
   if(!val)return "";
+  if(val==="v155"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Cosmic Dark Luxury","ಕಾಸ್ಮಿಕ್ ಡಾರ್ಕ್ ಲಕ್ಸರಿ")+':</b> '+K("A glass-style dashboard look in dark mode: deep night sky, soft glowing colour, frosted cards and gold accents.","ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿ ಗ್ಲಾಸ್ ಶೈಲಿಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್: ಗಾಢ ರಾತ್ರಿ ಆಕಾಶ, ಮೃದು ಬಣ್ಣದ ಹೊಳಪು, ಫ್ರಾಸ್ಟೆಡ್ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಚಿನ್ನದ ಅಲಂಕಾರ.")+'</li>'+
+      '<li><b>'+K("Fits every screen","ಎಲ್ಲಾ ಪರದೆಗಳಿಗೆ ಹೊಂದುತ್ತದೆ")+':</b> '+K("Tuned for small phones, Galaxy Z Flip, the Z Fold cover and inner screens, Apple foldables and landscape. Screen rotation is no longer locked.","ಸಣ್ಣ ಫೋನ್, ಗ್ಯಾಲಕ್ಸಿ Z ಫ್ಲಿಪ್, Z ಫೋಲ್ಡ್ ಹೊರ ಮತ್ತು ಒಳ ಪರದೆ, ಆಪಲ್ ಫೋಲ್ಡಬಲ್ ಮತ್ತು ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್‌ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ. ಪರದೆ ತಿರುಗುವಿಕೆ ಇನ್ನು ಲಾಕ್ ಆಗಿಲ್ಲ.")+'</li>'+
+      '<li><b>'+K("Hour-by-hour timings","ಗಂಟೆಯ ಪ್ರಕಾರ ಸಮಯ")+':</b> '+K("The Panchanga tab lists all 24 hours of the chosen day, scrollable, rated Good (green), Neutral (amber) or Avoid (red).","ಪಂಚಾಂಗ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಯ್ದ ದಿನದ 24 ಗಂಟೆಗಳೂ ಸ್ಕ್ರೋಲ್ ಮಾಡಬಹುದಾದ ಪಟ್ಟಿಯಲ್ಲಿ: ಶುಭ (ಹಸಿರು), ಸಾಮಾನ್ಯ (ಹಳದಿ), ಅಶುಭ (ಕೆಂಪು).")+'</li>'+
+      '<li><b>'+K("Home-screen widget","ಹೋಮ್ ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್")+':</b> '+K("Open the widget page, then use your browser’s Add to Home Screen. It shows today’s Panchanga, Moon and hourly ratings offline.","ವಿಜೆಟ್ ಪುಟ ತೆರೆದು ಬ್ರೌಸರ್‌ನ “ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ” ಬಳಸಿ. ಇದು ಇಂದಿನ ಪಂಚಾಂಗ, ಚಂದ್ರ ಮತ್ತು ಗಂಟೆಯ ರೇಟಿಂಗ್ ಅನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.")+' <a href="widget.html">'+K("Open widget page","ವಿಜೆಟ್ ಪುಟ ತೆರೆಯಿರಿ")+'</a></li>'+
+      '<li><b>'+K("Your hours by kundali","ಕುಂಡಲಿಯ ಪ್ರಕಾರ ನಿಮ್ಮ ಗಂಟೆಗಳು")+':</b> '+K("Under “Today’s sky on your birth chart”, all 24 hours are rated Good, Neutral or Avoid for the selected profile, using the hora lord, your Moon, your lagna and the hour’s rising sign.","“ನಿಮ್ಮ ಜಾತಕದ ಮೇಲೆ ಇಂದಿನ ಆಕಾಶ” ಅಡಿಯಲ್ಲಿ, ಆಯ್ದ ಪ್ರೊಫೈಲ್‌ಗೆ ಹೋರಾ ಅಧಿಪತಿ, ನಿಮ್ಮ ಚಂದ್ರ, ಲಗ್ನ ಮತ್ತು ಆ ಗಂಟೆಯ ಉದಯ ರಾಶಿಯ ಆಧಾರದ ಮೇಲೆ 24 ಗಂಟೆಗಳೂ ಶುಭ, ಸಾಮಾನ್ಯ ಅಥವಾ ಅಶುಭ ಎಂದು ತೋರಿಸಲಾಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("One consistent colour","ಒಂದೇ ರೀತಿಯ ಬಣ್ಣ")+':</b> '+K("The welcome screen, the top bar, the phone status bar and the app icon colour now match. Dark mode is brighter, richer and easier to read.","ಸ್ವಾಗತ ಪರದೆ, ಮೇಲಿನ ಪಟ್ಟಿ, ಫೋನ್ ಸ್ಟೇಟಸ್ ಬಾರ್ ಮತ್ತು ಆಪ್ ಬಣ್ಣ ಈಗ ಒಂದೇ ರೀತಿ ಇವೆ. ಡಾರ್ಕ್ ಮೋಡ್ ಹೆಚ್ಚು ಪ್ರಕಾಶಮಾನ, ಶ್ರೀಮಂತ ಮತ್ತು ಓದಲು ಸುಲಭ.")+'</li>'+
+      '<li><b>'+K("Health & Finance tab","ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು ಟ್ಯಾಬ್")+':</b> '+K("Pick a saved profile for planetary health effects, precautions, Dhanvantari/Ayurveda remedies, and a wealth and money outlook.","ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಆರಿಸಿ: ಗ್ರಹಗಳ ಆರೋಗ್ಯ ಪ್ರಭಾವ, ಮುನ್ನೆಚ್ಚರಿಕೆ, ಧನ್ವಂತರಿ/ಆಯುರ್ವೇದ ಪರಿಹಾರ, ಸಂಪತ್ತು ಮತ್ತು ಹಣಕಾಸು ನೋಟ.")+'</li>'+
+    '</ul></div>';
+  }
   if(val==="v15"){
     return '<div class="ug-box"><ul class="ug-list">'+
       '<li><b>'+K("Panchanga for any date","ಯಾವುದೇ ದಿನಾಂಕದ ಪಂಚಾಂಗ")+':</b> '+K("Pick any date (1900–2150) and place on the Panchanga tab. Use ‹ › to move one day, add an optional time, or tap Today. Empty time means the current time for today and sunrise for other days.","ಪಂಚಾಂಗ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಯಾವುದೇ ದಿನಾಂಕ (1900–2150) ಮತ್ತು ಸ್ಥಳ ಆರಿಸಿ. ‹ › ಒತ್ತಿ ಒಂದು ದಿನ ಮುಂದೆ/ಹಿಂದೆ ಹೋಗಿ, ಬೇಕಾದರೆ ಸಮಯ ನೀಡಿ, ಅಥವಾ ಇಂದು ಒತ್ತಿ. ಸಮಯ ಖಾಲಿ ಇದ್ದರೆ ಇಂದಿಗೆ ಈಗಿನ ಸಮಯ, ಬೇರೆ ದಿನಕ್ಕೆ ಸೂರ್ಯೋದಯ.")+'</li>'+
       '<li><b>'+K("Moon of the day","ದಿನದ ಚಂದ್ರ")+':</b> '+K("A new card draws the Moon's shadow for the chosen date from the real Sun–Moon angle, with illumination, Moon age, Moon sign, nakshatra, next Full and New Moon, and a 7-day strip of phases. Tap a day to jump to it.","ಆಯ್ದ ದಿನಕ್ಕೆ ಸೂರ್ಯ–ಚಂದ್ರರ ನಿಜವಾದ ಕೋನದಿಂದ ಚಂದ್ರನ ನೆರಳನ್ನು ಬಿಡಿಸುವ ಹೊಸ ಕಾರ್ಡ್: ಪ್ರಕಾಶ, ಚಂದ್ರ ವಯಸ್ಸು, ರಾಶಿ, ನಕ್ಷತ್ರ, ಮುಂದಿನ ಹುಣ್ಣಿಮೆ ಮತ್ತು ಅಮಾವಾಸ್ಯೆ, ಮತ್ತು 7 ದಿನಗಳ ಕಲೆಗಳ ಪಟ್ಟಿ. ಒಂದು ದಿನವನ್ನು ಒತ್ತಿದರೆ ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ.")+'</li>'+
       '<li><b>'+K("New look","ಹೊಸ ವಿನ್ಯಾಸ")+':</b> '+K("A fresh design: night-sky indigo and parchment themes, gold rules, underline tabs, a colour for each Panchanga limb and a redesigned welcome screen. Your palette, font and glass choices in Settings still work.","ಹೊಸ ವಿನ್ಯಾಸ: ರಾತ್ರಿ ಆಕಾಶದ ನೀಲಿ ಮತ್ತು ಪಾರ್ಚ್‌ಮೆಂಟ್ ಥೀಮ್‌ಗಳು, ಚಿನ್ನದ ರೇಖೆಗಳು, ಅಂಡರ್‌ಲೈನ್ ಟ್ಯಾಬ್‌ಗಳು, ಪಂಚಾಂಗದ ಪ್ರತಿ ಅಂಗಕ್ಕೂ ಒಂದು ಬಣ್ಣ ಮತ್ತು ಹೊಸ ಸ್ವಾಗತ ಪರದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನ ಪ್ಯಾಲೆಟ್, ಫಾಂಟ್ ಮತ್ತು ಗ್ಲಾಸ್ ಆಯ್ಕೆಗಳು ಮೊದಲಿನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ.")+'</li>'+
       '<li><b>'+K("Fixes","ತಿದ್ದುಪಡಿಗಳು")+':</b> '+K("Headings no longer say “now” for other dates; weekday, sunrise, Rāhu kāla and the personal sky card follow the chosen date.","ಬೇರೆ ದಿನಾಂಕಕ್ಕೆ ಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ “ಈಗ” ಎಂದು ಬರುವುದಿಲ್ಲ; ವಾರ, ಸೂರ್ಯೋದಯ, ರಾಹು ಕಾಲ ಮತ್ತು ವೈಯಕ್ತಿಕ ಗೋಚಾರ ಕಾರ್ಡ್ ಆಯ್ದ ದಿನಾಂಕವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.")+'</li>'+
-    '</ul></div>';
-  }
-  if(val==="v14"){
-    return '<div class="ug-box"><ul class="ug-list">'+
-      '<li><b>'+K("Default (main) profile","ಮುಖ್ಯ (ಡೀಫಾಲ್ಟ್) ಪ್ರೊಫೈಲ್")+':</b> '+K("Your first saved profile becomes the default; tap ⌂ on any saved profile to change it. The default loads automatically when the app opens and pre-fills the Matching tab.","ಮೊದಲು ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ ಆಗುತ್ತದೆ; ಬದಲಿಸಲು ಯಾವುದೇ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ⌂ ಒತ್ತಿ. ಆಪ್ ತೆರೆದಾಗ ಅದು ತಾನಾಗಿ ಲೋಡ್ ಆಗಿ ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತುಂಬುತ್ತದೆ.")+'</li>'+
-      '<li><b>'+K("Full-Kundali private QR","ಪೂರ್ಣ ಕುಂಡಲಿ ಖಾಸಗಿ QR")+':</b> '+K("The default profile's QR now carries all 9 grahas and the Lagna, scrambled. The scanner sees only results, including new Full Kundali checks. No birth date, time or place is stored, but scrambling is not encryption. Both phones need v14.2; old QR codes still scan.","ಮುಖ್ಯ ಪ್ರೊಫೈಲ್ QR ನಲ್ಲಿ ಈಗ 9 ಗ್ರಹಗಳು ಮತ್ತು ಲಗ್ನ ಮರೆಮಾಡಿ ಇರುತ್ತದೆ. ಸ್ಕ್ಯಾನ್ ಮಾಡುವವರಿಗೆ ಹೊಸ ಪೂರ್ಣ ಕುಂಡಲಿ ಪರಿಶೀಲನೆ ಸೇರಿ ಫಲಿತಾಂಶ ಮಾತ್ರ. ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ, ಸ್ಥಳ ಇರುವುದಿಲ್ಲ; ಆದರೆ ಇದು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅಲ್ಲ. ಎರಡೂ ಫೋನ್‌ಗಳಲ್ಲಿ v14.2 ಬೇಕು; ಹಳೆಯ QR ಕೂಡ ಸ್ಕ್ಯಾನ್ ಆಗುತ್ತದೆ.")+'</li>'+
-      '<li><b>'+K("New large app icon","ಹೊಸ ದೊಡ್ಡ ಆಪ್ ಐಕಾನ್")+':</b> '+K("Bigger Om with a 12-rashi ring, in sizes up to 1024 px.","ದೊಡ್ಡ ಓಂ ಮತ್ತು 12 ರಾಶಿ ವಲಯ, 1024 px ವರೆಗೆ.")+'</li>'+
-      '<li><b>'+K("Result only — no kundali shared","ಫಲಿತಾಂಶ ಮಾತ್ರ — ಕುಂಡಲಿ ಹಂಚಿಕೆ ಇಲ್ಲ")+':</b> '+K("Only the Ashtakoota score, yogas, doshas (incl. Manglik) and precautions are shown. Neither person's Moon sign, nakshatra or lagna is displayed or saved, which protects privacy and reduces mismatches.","ಅಷ್ಟಕೂಟ ಅಂಕ, ಯೋಗಗಳು, ದೋಷಗಳು (ಕುಜ ಸಹಿತ) ಮತ್ತು ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ. ಯಾರ ಚಂದ್ರ ರಾಶಿ, ನಕ್ಷತ್ರ, ಲಗ್ನವನ್ನೂ ತೋರಿಸುವುದಿಲ್ಲ/ಉಳಿಸುವುದಿಲ್ಲ.")+'</li>'+
-      '<li><b>'+K("Charts always on top","ಕುಂಡಲಿ ಯಾವಾಗಲೂ ಮೇಲೆ")+':</b> '+K("In Jyotisha the charts stay visible; the sub-tabs below hold Grahas, Avakahada, Bhāva, Daśā, Aṣṭakavarga, Yogas and Predictions.","ಜ್ಯೋತಿಷ್ಯದಲ್ಲಿ ಕುಂಡಲಿ ಯಾವಾಗಲೂ ಕಾಣುತ್ತದೆ; ಕೆಳಗಿನ ಉಪ-ಟ್ಯಾಬ್‌ಗಳಲ್ಲಿ ಗ್ರಹ, ಅವಕಹಡ, ಭಾವ, ದಶಾ, ಅಷ್ಟಕವರ್ಗ, ಯೋಗ ಮತ್ತು ಭವಿಷ್ಯ.")+'</li>'+
-      '<li><b>'+K("Complete Learn rules","ಸಂಪೂರ್ಣ ಕಲಿಕೆ ನಿಯಮಗಳು")+':</b> '+K("Simple summary plus rules for dignity, vargas, aspects, Bhāva Chalita, Avakahada, Aṣṭakavarga, predictions and QR matching.","ಸರಳ ಸಾರಾಂಶ ಮತ್ತು ಘನತೆ, ವರ್ಗ, ದೃಷ್ಟಿ, ಭಾವ ಚಲಿತ, ಅವಕಹಡ, ಅಷ್ಟಕವರ್ಗ, ಭವಿಷ್ಯ ಹಾಗೂ QR ಹೊಂದಾಣಿಕೆ ನಿಯಮಗಳು.")+'</li>'+
-      '<li><b>'+K("Safer & smoother","ಸುರಕ್ಷಿತ ಮತ್ತು ಸುಗಮ")+':</b> '+K("Imported or shared data is validated, a crash guard keeps the app usable, the app runs from separate files under a strict script policy, and settings no longer jump.","ಆಮದು/ಹಂಚಿದ ಮಾಹಿತಿ ಪರಿಶೀಲನೆ, ಕ್ರ್ಯಾಶ್ ರಕ್ಷಣೆ, ಪ್ರತ್ಯೇಕ ಫೈಲ್‌ಗಳು ಮತ್ತು ಕಟ್ಟುನಿಟ್ಟಿನ ಸ್ಕ್ರಿಪ್ಟ್ ನೀತಿ, ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್ ಜಿಗಿಯುವುದಿಲ್ಲ.")+'</li>'+
-      '<li><b>'+K("Predictions tab","ಭವಿಷ್ಯ ಟ್ಯಾಬ್")+':</b> '+K("New Predictions sub-tab in Jyotisha: choose a year and get a category-wise reading for that year (career, money, relationship, family/home, health, caution, advice) with the running daśā–bhukti, Jupiter / Saturn transits and Sāḍe Sāti, based on the kundali.","ಜ್ಯೋತಿಷ್ಯದಲ್ಲಿ ಹೊಸ ಭವಿಷ್ಯ ಉಪ-ಟ್ಯಾಬ್: ವರ್ಷ ಆರಿಸಿದರೆ ಆ ವರ್ಷದ ದಶಾ-ಭುಕ್ತಿ, ಗುರು/ಶನಿ ಗೋಚಾರ, ಸಾಡೇಸಾತಿ ಸಹಿತ ವೃತ್ತಿ, ಹಣ, ಸಂಬಂಧ, ಕುಟುಂಬ/ಮನೆ, ಆರೋಗ್ಯ, ಎಚ್ಚರ ಮತ್ತು ಸಲಹೆ ವಿಭಾಗಗಳಲ್ಲಿ ಕುಂಡಲಿ ಆಧಾರಿತ ಫಲ ಸಿಗುತ್ತದೆ.")+'</li>'+
-      '<li><b>'+K("Privacy & DPDP Act","ಗೌಪ್ಯತೆ ಮತ್ತು DPDP ಕಾಯ್ದೆ")+':</b> '+K("First-run privacy notice and consent (English / Kannada), a Privacy & data section in Settings (export, erase, withdraw consent), developer contact, installable offline web app and mobile-fit fixes.","ಮೊದಲ ಬಳಕೆಯಲ್ಲಿ ಗೌಪ್ಯತಾ ಸೂಚನೆ ಮತ್ತು ಸಮ್ಮತಿ (ಇಂಗ್ಲಿಷ್ / ಕನ್ನಡ), ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಗೌಪ್ಯತೆ ಮತ್ತು ಮಾಹಿತಿ ವಿಭಾಗ (ರಫ್ತು, ಅಳಿಸಿ, ಸಮ್ಮತಿ ಹಿಂಪಡೆ), ಡೆವಲಪರ್ ಸಂಪರ್ಕ, ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದಾದ ಆಫ್‌ಲೈನ್ ವೆಬ್ ಆಪ್ ಮತ್ತು ಮೊಬೈಲ್ ಪರದೆ ಸರಿಪಡಿಕೆ.")+'</li>'+
-      '<li><b>'+K("Safer scans","ಸುರಕ್ಷಿತ ಸ್ಕ್ಯಾನ್")+':</b> '+K("The QR has a checksum (damaged codes are rejected) and a warning appears if the two sides used different ayanamsa settings. Set Gender on a profile so your role (groom / bride) is known.","QR ನಲ್ಲಿ ಚೆಕ್‌ಸಮ್ ಇದೆ (ಹಾಳಾದ ಕೋಡ್ ತಿರಸ್ಕರಿಸಲಾಗುತ್ತದೆ); ಇಬ್ಬರ ಅಯನಾಂಶ ಬೇರೆ ಇದ್ದರೆ ಎಚ್ಚರಿಕೆ ಬರುತ್ತದೆ. ವರ/ವಧು ಪಾತ್ರ ತಿಳಿಯಲು ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಲಿಂಗ ಆರಿಸಿ.")+'</li>'+
     '</ul></div>';
   }
   if(val==="v13"){
@@ -299,8 +297,8 @@ function drawSettings0(){
   h+='<h3>'+K("What’s new in the update","ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಹೊಸದೇನಿದೆ")+'</h3>'+
     '<select id="whatsNewSel" style="border-radius:999px;padding:8px 14px">'+
       '<option value=""'+(whatsNewSelVal===""?' selected':'')+'>'+K("— Select to view what’s new —","— ಹೊಸದೇನಿದೆ ನೋಡಲು ಆರಿಸಿ —")+'</option>'+
-      '<option value="v15"'+(whatsNewSelVal==="v15"?' selected':'')+'>'+K("v15.0 (Latest) — New Design, Moon Phase & Panchanga for Any Date","v15.0 (ಹೊಸದು) — ಹೊಸ ವಿನ್ಯಾಸ, ಚಂದ್ರ ಕಲೆ ಮತ್ತು ಯಾವುದೇ ದಿನಾಂಕದ ಪಂಚಾಂಗ")+'</option>'+
-      '<option value="v14"'+(whatsNewSelVal==="v14"?' selected':'')+'>'+K("v14.2 — Full-Kundali Private QR & New Icon","v14.2 — ಪೂರ್ಣ ಕುಂಡಲಿ ಖಾಸಗಿ QR ಮತ್ತು ಹೊಸ ಐಕಾನ್")+'</option>'+
+      '<option value="v155"'+(whatsNewSelVal==="v155"?' selected':'')+'>'+K("v15.5 (Latest) — Cosmic Dark Luxury, Foldables, Widget, Your Hours, Health & Finance","v15.5 (ಹೊಸದು) — ಕಾಸ್ಮಿಕ್ ಡಾರ್ಕ್ ಲಕ್ಸರಿ, ಫೋಲ್ಡಬಲ್, ವಿಜೆಟ್, ಗಂಟೆಯ ಸಮಯ, ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು")+'</option>'+
+      '<option value="v15"'+(whatsNewSelVal==="v15"?' selected':'')+'>'+K("v15.0 — New Design, Moon Phase & Panchanga for Any Date","v15.0 — ಹೊಸ ವಿನ್ಯಾಸ, ಚಂದ್ರ ಕಲೆ ಮತ್ತು ಯಾವುದೇ ದಿನಾಂಕದ ಪಂಚಾಂಗ")+'</option>'+
     '</select>'+whatsNewDetailsHtml(whatsNewSelVal);
 
   h+='<h3>'+K("Demo of features & User guide","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ ಮತ್ತು ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+'</h3><div class="pills">'+

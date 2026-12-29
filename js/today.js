@@ -507,8 +507,12 @@ function renderToday(){
     '<h3 class="sech" style="margin-top:16px">'+K("Graha positions ","ಗ್ರಹ ಸ್ಥಾನಗಳು ")+basisTxt+'</h3><div class="scroll"><table class="nw"><tr><th>'+t("th_graha")+'</th><th>'+t("th_rashi")+'</th><th>'+t("th_degree")+'</th><th>'+t("th_nak")+'</th><th></th></tr>'+rows+'</table></div></div>';
   /* effect on natal chart */
   var X={jd:jd,tz:tz,lat:lat,lon:lon,mode:mode,isToday:isToday&&basis==='n'};
-  h+=personalCard(c,X)+roadmapCard(c,X);
+  h+=personalCard(c,X);
+  if(typeof hourlyCard==="function")h+=hourlyCard(Y,Mo,Dd,lat,lon,tz,isToday?Date.now()/86400000+2440587.5:(hasT?jd:null),todayNatal());
+  h+=roadmapCard(c,X);
   $("#todayOut").innerHTML=h;
+  if(typeof hourlyScrollNow==="function")hourlyScrollNow();
+  try{if(localStorage.getItem("jd-consent")==="yes")localStorage.setItem("jd-wplace",JSON.stringify({n:placeLabel,lat:lat,lon:lon,tz:tz}))}catch(e){}
   $$("#todayOut .sd").forEach(function(b){b.onclick=function(){$("#t-date").value=b.dataset.d;tAuto=false;renderToday()}});
   var trs=$("#trPeriodSel");if(trs)trs.onchange=function(){trPeriodMode=this.value;store("jd-tr-mode",trPeriodMode);renderToday()};
   var tp=$("#todayProf");if(tp)tp.onchange=function(){var o=profiles()[+this.value];if(o)store("jd-active",pKey(o));updateProfBadge();renderToday()};

@@ -1,0 +1,19 @@
+{
+  "name": "Panchanga Widget — Today at a glance",
+  "short_name": "Panchanga Widget",
+  "description": "Compact home-screen view of today's panchanga, Moon phase and hour-by-hour good / avoid timings.",
+  "lang": "kn",
+  "id": "./widget.html",
+  "start_url": "./widget.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2c2784",
+  "theme_color": "#2c2784",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

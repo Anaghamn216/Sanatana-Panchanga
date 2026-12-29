@@ -27,6 +27,7 @@ $$("#tabs button").forEach(function(b){
     $$("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
     $$(".panel").forEach(function(p){p.classList.toggle("on",p.id==="p-"+activeTab)});
     if(activeTab==="today")renderToday();
+    if(activeTab==="health"&&typeof renderHealth==="function")renderHealth();
     if(activeTab!=="match")stopCam();
   };
 });

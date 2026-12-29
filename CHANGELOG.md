@@ -1,5 +1,13 @@
 # Changelog
 
+## 15.5 — Cosmic Dark Luxury, foldables, widget, kundali-based hours, Health & Finance, unified colours
+- Dark mode restyled as a glass dashboard ("Cosmic Dark Luxury"); layout tuned for small phones, Z Flip, Z Fold cover/inner and Apple foldable screens; orientation lock removed.
+- Panchanga tab: scrollable 24-hour timings rated good / neutral / avoid (green / amber / red).
+- New `widget.html`: installable home-screen widget page (today's Panchanga, Moon, current hour rating, hourly strip).
+- Hours under "Today's sky on your birth chart" are rated per profile (hora lord, Moon, lagna, hour's rising sign).
+- One colour family for splash, top bar, status bar (theme-color) and manifest; brighter, richer dark mode; What's new keeps only v15.5 and v15.0.
+- New Health & Finance tab with profile selector, planetary health effects, precautions, Dhanvantari/Ayurveda remedies and a wealth outlook.
+
 ## 15.0 design & Panchanga update
 - New visual identity (`css/theme.css`): night-sky indigo and parchment themes, gold rules, editorial underline tabs, a colour per Panchanga limb, redesigned splash and masthead. All Settings palettes, fonts and glass mode still work.
 - Panchanga: choose **any date (1900–2150) and place**; ‹ › buttons step one day, optional time, Today button. Empty time = current time for today, sunrise for other days. Vara, sunrise/Rahu kala etc. follow the chosen local date.

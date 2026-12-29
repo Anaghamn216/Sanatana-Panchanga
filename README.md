@@ -95,3 +95,5 @@ Planetary positions use compact Keplerian/Meeus-style series (Lahiri / Raman / S
 
 ## Contact
 Developer: **Anaghamn621@gmail.com** — feedback, bug reports, data-protection requests and grievances.
+
+- `widget.html`, `js/widget.js`, `css/widget.css`, `manifest-widget.webmanifest`: home-screen widget page. `js/hourly.js`, `js/panlib.js`, `js/health.js`: hourly timings, shared panchanga helpers, Health & Finance tab.
