@@ -15,7 +15,7 @@ function fnum(x){return (Math.round(x*10)/10).toString()}
 
 /* ---------- theme ---------- */
 var root=document.documentElement;
-function setTheme(th){root.setAttribute("data-theme",th);$("#themeBtn").textContent=th==="dark"?"☀":"☾";store("jd-theme",th)}
+function setTheme(th){root.setAttribute("data-theme",th);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",th==="dark"?"#1C1B2B":"#33265B");$("#themeBtn").textContent=th==="dark"?"☀":"☾";store("jd-theme",th)}
 (function(){var m=store("jd-mode");if(m==="auto"||(!m&&!store("jd-theme"))){setTheme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");store("jd-theme","");store("jd-mode","auto")}else{setTheme(store("jd-theme")||m||"dark")}})();
 $("#themeBtn").onclick=function(){var nxt=root.getAttribute("data-theme")==="dark"?"light":"dark";setTheme(nxt);store("jd-mode",nxt)};
 

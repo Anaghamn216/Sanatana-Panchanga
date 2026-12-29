@@ -1,5 +1,5 @@
 /* Sanatana Panchanga — offline service worker (cache-first, no network calls with user data) */
-const VERSION = "v15.5.3";
+const VERSION = "v15.5.4";
 const CACHE = "sanatana-panchanga-" + VERSION;
 const ASSETS = [
   "./",

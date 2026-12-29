@@ -665,3 +665,117 @@ header::after{height:1px!important;background:rgba(229,201,143,.35)!important}
 :root[data-theme="dark"] .sheet{background:rgba(8,10,22,.72)!important}
 @media print{body::before{display:none}}
 :root[data-palette="saffron"][data-theme="dark"] .btn.ghost,:root[data-palette="saffron"][data-theme="dark"] .btn.sec{background:transparent!important}
+
+
+/* =====================================================================
+   v15.5e — PREMIUM SANATANA: Royal Indigo & Antique Gold
+   One design system. Light = Sacred Ivory, Dark = Royal Midnight.
+   Tokens first, components after. Overrides all earlier v15.x colour layers.
+   ===================================================================== */
+:root[data-palette="saffron"][data-theme="light"]{
+  --app-bg:#FAF7F0;--surface:#FFFFFF;--surface-2:#F2EDE3;--surface-3:#EDE5D6;
+  --primary:#33265B;--primary-hover:#453477;--primary-soft:#EAE4F3;--on-primary:#FFFFFF;
+  --accent-c:#B88635;--accent-soft:#F5EBD6;--accent-ink:#6B4A12;
+  --text-1:#37333B;--text-2:#6D6873;--border:#E4DCCD;--border-strong:#CFC3AD;--field:#FAF7F0;--field-border:#D3C7B1;
+  --success:#477A68;--warning:#A87528;--danger:#A94F45;
+  --tab-bg:#EAE4F3;--tab-border:#D3C8E6;--tab-text:#33265B;--tab-act-bg:#33265B;--tab-act-text:#FFFFFF;--tab-act-line:#B88635;
+  --hdr:#33265B;--hdr-2:#2A1F4D;
+}
+:root[data-palette="saffron"][data-theme="dark"]{
+  --app-bg:#11111D;--surface:#1C1B2B;--surface-2:#242236;--surface-3:#29263B;
+  --primary:#D5B16C;--primary-hover:#E5C789;--primary-soft:#393047;--on-primary:#1B1405;
+  --accent-c:#E3BD72;--accent-soft:#55432A;--accent-ink:#F3E2B8;
+  --text-1:#F3EFE7;--text-2:#B8B1A6;--border:#393549;--border-strong:#4C4762;--field:#11111D;--field-border:#4C4762;
+  --success:#79B69A;--warning:#E3B66B;--danger:#E18B7D;
+  --tab-bg:#393047;--tab-border:#54476B;--tab-text:#E9D9B4;--tab-act-bg:#D5B16C;--tab-act-text:#1B1405;--tab-act-line:#F3E2B8;
+  --hdr:#1C1B2B;--hdr-2:#161524;
+}
+:root[data-palette="saffron"]{
+  --bg:var(--app-bg);--soft:var(--surface-2);--line:var(--border);--ink:var(--text-1);--muted:var(--text-2);
+  --accent:var(--primary);--accent2:var(--primary-hover);--gold:var(--accent-c);--solid-panel:var(--surface);--shadow:0 1px 2px rgba(20,14,40,.10),0 6px 16px -10px rgba(20,14,40,.25);
+  --hg:var(--success);--hn:var(--warning);--hb:var(--danger);--good:var(--success);--bad:var(--danger);--warn:var(--warning);
+  --c-sky:#6A74B0;--c-teal:var(--success);--c-gold:var(--accent-c);--c-rose:#A8708A;--c-vermil:#B77659;--c-leaf:#7C9266;--c-amber:var(--warning);
+  --h1:var(--hdr);--h2:var(--hdr-2);--h3:var(--hdr);--hink:var(--hdr);--onh:#E3BD72;
+}
+/* avoid a white flash before the theme attribute is applied */
+@media(prefers-color-scheme:dark){html:not([data-theme]){background:#11111D}}
+html{background:var(--app-bg)!important}
+body{background:transparent!important;color:var(--text-1)}
+:root[data-theme="dark"] body::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z' fill='none' stroke='%23E3BD72' stroke-opacity='.05'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z' fill='none' stroke='%23E3BD72' stroke-opacity='.03'/%3E%3Ccircle cx='28' cy='28' r='1.4' fill='%23E3BD72' fill-opacity='.10'/%3E%3C/svg%3E"),linear-gradient(180deg,#11111D,#14142A)!important}
+:root[data-theme="light"] body::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z' fill='none' stroke='%2333265B' stroke-opacity='.05'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z' fill='none' stroke='%2333265B' stroke-opacity='.03'/%3E%3Ccircle cx='28' cy='28' r='1.4' fill='%2333265B' fill-opacity='.09'/%3E%3C/svg%3E"),linear-gradient(180deg,#FAF7F0,#F6F1E6)!important}
+
+/* ---------- masthead + welcome ---------- */
+header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z' fill='none' stroke='%23E3BD72' stroke-opacity='.16'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z' fill='none' stroke='%23E3BD72' stroke-opacity='.09'/%3E%3Ccircle cx='28' cy='28' r='1.4' fill='%23E3BD72' fill-opacity='.24'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--hdr),var(--hdr-2))!important;background-size:56px 56px,100% 100%!important;color:#F3EFE7;border-bottom:1px solid rgba(227,189,114,.35)}
+header::after{display:none!important}
+header h1,header small{color:#F3EFE7}
+#welcome{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z' fill='none' stroke='%23E3BD72' stroke-opacity='.16'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z' fill='none' stroke='%23E3BD72' stroke-opacity='.09'/%3E%3Ccircle cx='28' cy='28' r='1.4' fill='%23E3BD72' fill-opacity='.24'/%3E%3C/svg%3E"),radial-gradient(700px 480px at 50% 35%,rgba(227,189,114,.10),transparent 72%),linear-gradient(180deg,var(--hdr),var(--hdr-2))!important;background-size:56px 56px,100% 100%,100% 100%!important}
+
+/* ---------- cards, tables, forms ---------- */
+.card,.panel>.card{background:var(--surface)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow)!important;color:var(--text-1)}
+.card>h2:first-child{color:var(--text-1)}
+.card>h2:first-child::before{background:var(--accent-c)!important}
+.card::before,.card::after{border-color:var(--accent-c)!important;opacity:.4!important}
+.note{background:var(--surface-2)!important;color:var(--text-2)!important;border-left-color:var(--accent-c)!important}
+.muted,small,.hint{color:var(--text-2)}
+a{color:var(--primary)}
+:root[data-theme="dark"] a{color:var(--primary-hover)}
+.fact,.hfBox{background:var(--surface-2)!important;border-color:var(--border)!important}
+.hfBox{background:color-mix(in srgb,var(--c,var(--accent-c)) 10%,var(--surface))!important}
+.hr{background:color-mix(in srgb,var(--c) 10%,var(--surface))!important}
+table{font-variant-numeric:tabular-nums}
+table th{background:var(--surface-3)!important;color:var(--text-1)!important;border-color:var(--border)!important}
+table td{border-color:var(--border)!important;color:var(--text-1)}
+table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+table tbody tr:hover td{background:var(--accent-soft)}
+input,select,textarea{background:var(--field)!important;color:var(--text-1)!important;border:1px solid var(--field-border)!important;border-radius:10px;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:var(--text-2);opacity:.85}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent-c)!important;outline-offset:2px;border-color:var(--accent-c)!important}
+select option{background:var(--surface);color:var(--text-1)}
+input[type="date"],input[type="time"]{color-scheme:light}
+:root[data-theme="dark"] input[type="date"],:root[data-theme="dark"] input[type="time"]{color-scheme:dark}
+.sheet .sp,#consent .pvbox,.ptoast,.demo-bar{background:var(--surface)!important;color:var(--text-1)!important;border:1px solid var(--border)}
+.sheet .sp .card,.sheet .sp .row,.sheet .sp section,.sheet .sp details{background:var(--surface-2)!important}
+.credit{background:linear-gradient(180deg,transparent,var(--surface) 38%)!important}
+
+/* ---------- buttons ---------- */
+.btn,button.primary,.btn.primary{background:var(--primary)!important;color:var(--on-primary)!important;border:1px solid transparent!important;border-radius:12px;box-shadow:none!important;font-weight:700;transition:background .18s,transform .12s}
+.btn:hover,button.primary:hover{background:var(--primary-hover)!important}
+.btn:active{transform:translateY(1px)}
+.btn.ghost,.btn.sec,.btn.secondary{background:var(--primary-soft)!important;color:var(--tab-text)!important;border:1px solid var(--tab-border)!important}
+.btn.ghost:hover,.btn.sec:hover{background:color-mix(in srgb,var(--primary-soft) 80%,var(--accent-c))!important}
+.btn.danger,.btn.del{background:var(--danger)!important;color:#fff!important}
+:root[data-theme="dark"] .btn.danger{color:#1B1405!important}
+
+/* ---------- navigation hierarchy ---------- */
+/* 1) main tabs: sit on the header; inactive always visible */
+.tabs{background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px!important;gap:4px!important;box-shadow:none!important}
+.tabs button{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.22)!important;color:#EFE9F8!important;box-shadow:none!important;border-radius:999px!important;font-weight:600;transition:background .18s,color .18s,border-color .18s}
+.tabs button:hover{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.tabs button.on{background:#E3BD72!important;border-color:#F3E2B8!important;color:#2A1F4D!important;box-shadow:inset 0 -3px 0 #B88635!important}
+:root[data-theme="dark"] .tabs button.on{background:#D5B16C!important;color:#1B1405!important;box-shadow:inset 0 -3px 0 #A98341!important}
+.tabs .tabind{display:none!important}
+/* 2) secondary tabs (Jyotisha sections): content area, tinted pills */
+.jtabs-wrap{background:var(--surface-3)!important;border:1px solid var(--border-strong)!important;box-shadow:var(--shadow)!important}
+.jtabs button{background:var(--tab-bg)!important;border:1px solid var(--tab-border)!important;color:var(--tab-text)!important;box-shadow:none!important;border-radius:999px!important;font-weight:600}
+.jtabs button:hover{background:color-mix(in srgb,var(--tab-bg) 78%,var(--accent-c))!important}
+.jtabs button.on{background:var(--tab-act-bg)!important;color:var(--tab-act-text)!important;border-color:var(--tab-act-bg)!important;box-shadow:inset 0 -3px 0 var(--tab-act-line)!important}
+/* 3) nested switches: segmented controls, chips, pills (square-ish, gold-tinted active) */
+.seg,.hfSeg{background:var(--surface-3)!important;border:1px solid var(--border-strong)!important;border-radius:12px!important;padding:3px!important}
+.seg button,.hfSeg button,.chip,.demo-pill{background:var(--surface-2)!important;color:var(--text-1)!important;border:1px solid var(--border)!important;border-radius:9px!important;box-shadow:none!important}
+.chip,.demo-pill{border-radius:999px!important}
+.seg button:hover,.hfSeg button:hover,.chip:hover{background:var(--accent-soft)!important}
+.seg button.on,.hfSeg button.on,.hfSeg button[data-v].on,.chip.on,.demo-pill.on{background:var(--accent-soft)!important;color:var(--accent-ink)!important;border:1px solid var(--accent-c)!important;font-weight:700;box-shadow:inset 0 -2px 0 var(--accent-c)!important}
+:root[data-theme="dark"] .hfSeg button.on,:root[data-theme="dark"] .hfSeg button[data-v="finance"].on{background:var(--accent-soft)!important;color:var(--accent-ink)!important}
+:root[data-theme="light"] .hfSeg button.on,:root[data-theme="light"] .hfSeg button[data-v="finance"].on{background:var(--accent-soft)!important;color:var(--accent-ink)!important}
+/* hours */
+.hrStrip i.good{background:var(--success)!important;color:#fff!important}.hrStrip i.neutral{background:var(--warning)!important;color:#fff!important}.hrStrip i.avoid{background:var(--danger)!important;color:#fff!important}
+:root[data-theme="dark"] .hrStrip i{color:#11111D!important}
+.hnow{background:var(--accent-c)!important}
+.moonCard{background:#1C1B2B!important;color:#F3EFE7}
+.hfMantra{background:var(--accent-soft)!important;border-color:var(--accent-c)!important;color:var(--text-1)}
+.hl{background:transparent!important}
+:root[data-palette="saffron"][data-theme="light"] .tabs button.on,:root[data-palette="saffron"][data-theme="dark"] .tabs button.on{color:#2A1F4D!important;-webkit-text-fill-color:#2A1F4D}
+:root[data-palette="saffron"][data-theme="dark"] .tabs button.on{color:#1B1405!important;-webkit-text-fill-color:#1B1405}
+:root[data-palette="saffron"][data-theme="light"] .tabs button,:root[data-palette="saffron"][data-theme="dark"] .tabs button{color:#EFE9F8!important}
+:root[data-palette="saffron"][data-theme="light"] .tabs button.on{color:#2A1F4D!important}
+:root[data-palette="saffron"][data-theme="dark"] .tabs button.on{color:#1B1405!important}
