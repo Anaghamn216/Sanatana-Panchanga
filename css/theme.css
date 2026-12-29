@@ -304,7 +304,7 @@ input[type=date],input[type=time]{color-scheme:light}
 
 /* ---------- Mobile / foldable fit ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-height:100vh;min-height:100dvh;overflow-x:hidden}
+body{min-height:100vh;min-height:100dvh}
 .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 header{padding-top:env(safe-area-inset-top)}
 body{padding-bottom:env(safe-area-inset-bottom)}
@@ -444,3 +444,67 @@ header,#welcome{--wc1:#5a48d6;--wc2:#2c2784;--wc3:#1d1a5c}
 :root[data-palette="saffron"][data-theme="dark"] a{color:#ffe08a}
 /* light mode accent follows the same indigo family as the top bar */
 :root[data-palette="saffron"][data-theme="light"]{--accent:#4538b4;--accent2:#7a3a9c;--gold:#b7791f}
+
+
+/* =====================================================================
+   v15.5b — smooth scrolling, one background everywhere, calm tab switch,
+   horizontal hour cards, tidy Health & Finance layout.
+   ===================================================================== */
+/* 1. Background: painted once on a fixed layer (no background-attachment:fixed, no orange glows at the bottom) */
+html{background:var(--bg)!important;-webkit-text-size-adjust:100%}
+body{background:transparent!important;background-image:none!important;background-attachment:scroll!important;overflow-x:visible!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background:
+    radial-gradient(640px 420px at 0% 0%,rgba(110,90,235,.20),transparent 70%),
+    radial-gradient(560px 420px at 100% 14%,rgba(220,90,160,.13),transparent 70%),
+    radial-gradient(640px 460px at 10% 100%,rgba(90,150,240,.12),transparent 70%)}
+:root[data-theme="dark"] body::before{
+  background:
+    radial-gradient(1.2px 1.2px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 63% 9%,#e8ecff,transparent),
+    radial-gradient(1.3px 1.3px at 91% 41%,#fff0c4,transparent),radial-gradient(1px 1px at 22% 63%,#fff,transparent),
+    radial-gradient(720px 520px at 0% 0%,rgba(120,100,255,.55),transparent 68%),
+    radial-gradient(660px 520px at 100% 22%,rgba(255,110,180,.34),transparent 68%),
+    radial-gradient(720px 520px at 15% 100%,rgba(255,195,90,.20),transparent 68%),
+    radial-gradient(600px 460px at 95% 100%,rgba(70,220,210,.18),transparent 68%),
+    linear-gradient(175deg,#2e2a78,#262169 55%,#3a2370)}
+:root[data-theme="light"] body::before{
+  background:
+    radial-gradient(640px 420px at 0% 0%,rgba(110,90,235,.14),transparent 70%),
+    radial-gradient(560px 420px at 100% 14%,rgba(220,90,160,.10),transparent 70%),
+    radial-gradient(640px 460px at 10% 100%,rgba(90,150,240,.10),transparent 70%)}
+/* 2. No heavy blur on scrolling content (this is what made scrolling stutter on phones) */
+.card,.fact,.hfBox,.hr,.jtabs-wrap,.sheet,.panel>.card,header,[class*="card"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-palette="saffron"][data-theme="dark"] .card,
+:root[data-palette="saffron"][data-theme="dark"] .panel>.card{background:linear-gradient(150deg,rgba(60,52,150,.92),rgba(44,38,120,.92))}
+:root[data-palette="saffron"][data-theme="dark"] .fact,
+:root[data-palette="saffron"][data-theme="dark"] .hfBox{background-color:rgba(255,255,255,.1)}
+header{animation:none!important;background-size:44px 44px,100% 100%!important}
+@media(max-width:900px){.mark::before{animation:none!important}}
+/* 3. Calm tab switch: one short fade, no per-card staggered animations */
+.panel.on{animation:tabIn .2s ease-out both!important}
+.panel.on .card,.panel.on #result>.card,.panel.on #todayOut>.card{animation:none!important}
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs button{transition:color .2s}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none!important}}
+/* 4. Hours: swipe sideways, so the page always scrolls up and down freely */
+.hrList{display:flex!important;gap:10px;overflow-x:auto;overflow-y:hidden;max-height:none!important;padding:4px 2px 12px;position:relative;
+  scroll-snap-type:x proximity;overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.hr{flex:0 0 min(74%,232px);grid-template-columns:minmax(0,1fr)!important;gap:4px;align-content:start;scroll-snap-align:start;padding:10px 12px}
+.hrt{display:flex;align-items:baseline;gap:8px}.hrt small::before{content:"– "}
+@media(min-width:700px){.hr{flex-basis:230px}}
+/* 5. Health & Finance: even, tidy layout */
+#hfRoot .card{margin-bottom:14px}
+.hfGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;align-items:start}
+.hfBox{height:auto}
+.hfBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.hfBar>div{flex:none;min-width:0}
+.hfSeg{width:auto}
+.hfSeg button{min-width:96px}
+@media(max-width:560px){.hfBar{grid-template-columns:minmax(0,1fr)}.hfSeg{display:grid;grid-template-columns:1fr 1fr;width:100%}.hfSeg button{min-width:0}}
+.hfBox h3{line-height:1.3}
+.hfBox p{margin:.35em 0}
+.hfBox ul{padding-left:18px;margin:.3em 0 0}
+.hfBox li{margin:.25em 0}
+.hfDosha{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hfMantra{font-size:clamp(15px,4.2vw,18px)}
+@media(min-width:1000px){.hfGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}

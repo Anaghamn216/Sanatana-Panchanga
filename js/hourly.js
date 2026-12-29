@@ -86,9 +86,9 @@ function hourlyCard(Y,Mo,Dd,lat,lon,tz,nowJd,N){
 function hourlyScrollNow(){
   var box=document.getElementById("hrList");if(!box)return;
   var n=box.querySelector(".hr.now");
-  if(n)box.scrollTop=Math.max(0,n.offsetTop-box.offsetTop-6);
+  if(n)box.scrollLeft=Math.max(0,n.offsetLeft-8);
   var strip=box.parentNode.querySelectorAll(".hrStrip i"),i;
   if(n){var idx=Array.prototype.indexOf.call(box.children,n);if(strip[idx])strip[idx].classList.add("now")}
   var cells=box.parentNode.querySelectorAll(".hrStrip i");
-  Array.prototype.forEach.call(cells,function(c,k){c.onclick=function(){var r=box.children[k];if(r)box.scrollTo({top:r.offsetTop-box.offsetTop-6,behavior:"smooth"})}});
+  Array.prototype.forEach.call(cells,function(c,k){c.onclick=function(){var r=box.children[k];if(r)box.scrollTo({left:Math.max(0,r.offsetLeft-8),behavior:"smooth"})}});
 }
