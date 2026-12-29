@@ -6,6 +6,7 @@
 - New `widget.html`: installable home-screen widget page (today's Panchanga, Moon, current hour rating, hourly strip).
 - Hours under "Today's sky on your birth chart" are rated per profile (hora lord, Moon, lagna, hour's rising sign).
 - One colour family for splash, top bar, status bar (theme-color) and manifest; brighter, richer dark mode; What's new keeps only v15.5 and v15.0.
+- Health & Finance: condition guide (14 conditions), possible tendencies, daily routine, season care, upcoming money periods. Settings sheet fixed in dark mode; rounded colour tabs.
 - New Health & Finance tab with profile selector, planetary health effects, precautions, Dhanvantari/Ayurveda remedies and a wealth outlook.
 
 ## 15.0 design & Panchanga update

@@ -4,7 +4,7 @@
 "use strict";
 STR.en.tab_health="Health & Finance";STR.kn.tab_health="ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು";
 
-var HF={sel:"",view:"health"};
+var HF={sel:"",view:"health",cond:"",last:null};
 var HF_KEYS=["Su","Mo","Ma","Me","Ju","Ve","Sa","Ra","Ke"];
 var HF_DASHA_KEYS=["Ke","Ve","Su","Mo","Ma","Ra","Ju","Sa","Me"];
 var HF_MAL={Su:1,Ma:1,Sa:1,Ra:1,Ke:1};
@@ -152,6 +152,8 @@ function hfHealth(c){
    hfBox("info",K("Constitution tendency (Ayurveda)","ಪ್ರಕೃತಿ ಪ್ರವೃತ್ತಿ (ಆಯುರ್ವೇದ)"),
      '<div class="hfDosha"><div><b>'+pc.V+'%</b><span>'+K("Vāta","ವಾತ")+'</span></div><div><b>'+pc.P+'%</b><span>'+K("Pitta","ಪಿತ್ತ")+'</span></div><div><b>'+pc.K+'%</b><span>'+K("Kapha","ಕಫ")+'</span></div></div><p>'+K("Leaning ","ಹೆಚ್ಚು ")+'<b>'+hfS(HF_DOSHA[dom].n)+'</b>. '+hfS(HF_DOSHA[dom].tip)+'</p>')+
    '</div></div>';
+  HF.last={c:c,watch:watch,dom:dom,ll:ll};
+  h+=hfTendCard(c,watch)+hfFinderCard()+hfRoutineCard(dom)+hfSeasonCard();
   /* planet by planet */
   var cards="";
   HF_KEYS.forEach(function(k){
@@ -247,6 +249,7 @@ function hfFinance(c){
   if(tr)per.push('<b>'+K("Jupiter transit","ಗುರು ಸಂಚಾರ")+'</b> — '+K("in the "+hfOe(tr.jupFromMoon)+" from your Moon: ","ನಿಮ್ಮ ಚಂದ್ರನಿಂದ "+tr.jupFromMoon+"ನೇ ಸ್ಥಾನದಲ್ಲಿ: ")+([2,5,7,9,11].indexOf(tr.jupFromMoon)>-1?K("traditionally favourable for gains and savings.","ಸಾಂಪ್ರದಾಯಿಕವಾಗಿ ಲಾಭ ಮತ್ತು ಉಳಿತಾಯಕ್ಕೆ ಅನುಕೂಲ."):K("neutral; avoid big risks, build slowly.","ಸಾಮಾನ್ಯ; ದೊಡ್ಡ ಅಪಾಯ ಬೇಡ, ನಿಧಾನವಾಗಿ ಬೆಳೆಸಿ.")));
   if(tr&&(tr.sade||tr.kantaka))per.push('<b>'+K("Saturn transit","ಶನಿ ಸಂಚಾರ")+'</b> — '+K("a slow phase: avoid new debt and speculation, keep an emergency fund.","ನಿಧಾನ ಹಂತ: ಹೊಸ ಸಾಲ ಮತ್ತು ಊಹಾತ್ಮಕ ಹೂಡಿಕೆ ಬೇಡ, ತುರ್ತು ನಿಧಿ ಇಡಿ."));
   h+='<div class="card"><h2>'+K("Money outlook for the running period","ಈಗಿನ ಅವಧಿಯ ಹಣಕಾಸು ನೋಟ")+'</h2>'+hfList(per)+'</div>';
+  h+=hfMoneyPeriods(c);
   /* do / avoid / remedies */
   var doL=[K("Pay yourself first: move savings on the day income arrives.","ಮೊದಲು ಉಳಿತಾಯ: ಆದಾಯ ಬಂದ ದಿನವೇ ಉಳಿತಾಯಕ್ಕೆ ಹಣ ತೆಗೆದಿಡಿ."),K("Keep 3–6 months of expenses as an emergency fund.","3–6 ತಿಂಗಳ ಖರ್ಚಿನಷ್ಟು ತುರ್ತು ನಿಧಿ ಇಡಿ."),K("Do money work in Jupiter, Venus or Mercury hora (see the hourly timings in the Panchanga tab).","ಹಣದ ಕೆಲಸಗಳನ್ನು ಗುರು, ಶುಕ್ರ ಅಥವಾ ಬುಧ ಹೋರಾದಲ್ಲಿ ಮಾಡಿ (ಪಂಚಾಂಗ ಟ್ಯಾಬ್‌ನ ಗಂಟೆಯ ಸಮಯ ನೋಡಿ)."),K("Sign, invest or start a business outside Rāhu kāla.","ಸಹಿ, ಹೂಡಿಕೆ, ವ್ಯಾಪಾರ ಆರಂಭ ರಾಹು ಕಾಲದ ಹೊರಗೆ ಮಾಡಿ.")];
   var avL=[K("Guaranteeing others' loans or lending without writing it down.","ಇತರರ ಸಾಲಕ್ಕೆ ಜಾಮೀನು ಅಥವಾ ಬರೆಯದೆ ಸಾಲ ಕೊಡುವುದು."),K("Chasing quick returns or tips; do not invest money you cannot afford to lose.","ತ್ವರಿತ ಲಾಭ ಮತ್ತು ಸಲಹೆಗಳ ಹಿಂದೆ ಓಡಬೇಡಿ; ಕಳೆದುಕೊಳ್ಳಲಾಗದ ಹಣ ಹೂಡಬೇಡಿ."),K("Big purchases in anger, in Rāhu kāla or in a hurry.","ಕೋಪದಲ್ಲಿ, ರಾಹು ಕಾಲದಲ್ಲಿ ಅಥವಾ ಆತುರದಲ್ಲಿ ದೊಡ್ಡ ಖರೀದಿ.")];
@@ -283,6 +286,186 @@ function renderHealth(){
     try{body=HF.view==="finance"?hfFinance(c):hfHealth(c)}catch(e){body='<div class="card"><p>'+esc(K("Could not read this chart.","ಈ ಜಾತಕವನ್ನು ಓದಲಾಗಲಿಲ್ಲ."))+'</p></div>'}
   }
   box.innerHTML=head+body;
+  var cs=$("#hfCond");if(cs)cs.onchange=function(){HF.cond=this.value;$("#hfCondOut").innerHTML=hfCondHtml(HF.cond)};
+  $$("#hfRoot .hfOpen").forEach(function(a){a.onclick=function(e){e.preventDefault();HF.cond=a.getAttribute("data-cond");renderHealth();var f=$("#hfFinder");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})}});
   var sel=$("#hfProf");if(sel)sel.onchange=function(){HF.sel=this.value;renderHealth()};
   $$("#hfRoot .hfSeg button").forEach(function(b){b.onclick=function(){HF.view=b.getAttribute("data-v");renderHealth()}});
+}
+
+/* =====================================================================
+   v15.5 — condition guide, possible tendencies, daily routine, season care,
+   upcoming money periods. All indicative; not a diagnosis.
+   ===================================================================== */
+var HF_CONDS=[
+ {id:"dia",n:["Diabetes / blood sugar","ಮಧುಮೇಹ / ರಕ್ತದ ಸಕ್ಕರೆ"],pl:["Ju","Ve","Mo"],hs:[6,2],
+  do:["Millets, whole grains, bitter gourd, fenugreek (methi), leafy vegetables, early light dinner.","ರಾಗಿ, ಸಿರಿಧಾನ್ಯ, ಹಾಗಲಕಾಯಿ, ಮೆಂತ್ಯ, ಸೊಪ್ಪು, ಬೇಗ ಹಗುರ ರಾತ್ರಿ ಊಟ."],
+  av:["Sugar, sweets, sweet drinks, refined flour, day sleep, long sitting.","ಸಕ್ಕರೆ, ಸಿಹಿ, ಸಿಹಿ ಪಾನೀಯ, ಮೈದಾ, ಹಗಲು ನಿದ್ರೆ, ಹೆಚ್ಚು ಕುಳಿತಿರುವುದು."],
+  herb:["Fenugreek seeds, Jamun seed, Guduchi, Gudmar (traditional; check with your doctor if on medicine)","ಮೆಂತ್ಯ, ನೇರಳೆ ಬೀಜ, ಗುಡೂಚಿ, ಗುಡ್ಮಾರ್ (ಪಾರಂಪರಿಕ; ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದರೆ ವೈದ್ಯರನ್ನು ಕೇಳಿ)"],
+  yoga:["Brisk 30-minute walk after meals, Surya Namaskar, Mandukasana, Ardha Matsyendrasana.","ಊಟದ ನಂತರ 30 ನಿಮಿಷ ವೇಗದ ನಡಿಗೆ, ಸೂರ್ಯನಮಸ್ಕಾರ, ಮಂಡೂಕಾಸನ, ಅರ್ಧಮತ್ಸ್ಯೇಂದ್ರಾಸನ."],
+  flag:["Very high thirst, frequent urination, blurred vision, unexplained weight loss, wounds that do not heal.","ಅತಿಯಾದ ಬಾಯಾರಿಕೆ, ಪದೇ ಪದೇ ಮೂತ್ರ, ಮಸುಕಾದ ದೃಷ್ಟಿ, ಕಾರಣವಿಲ್ಲದ ತೂಕ ಇಳಿಕೆ, ಗುಣವಾಗದ ಗಾಯ."]},
+ {id:"bp",n:["Blood pressure / heart","ರಕ್ತದೊತ್ತಡ / ಹೃದಯ"],pl:["Su","Mo","Ma","Sa"],hs:[4,5],
+  do:["Less salt, fruits, garlic, flaxseed, regular sleep, daily walk, calm evenings.","ಉಪ್ಪು ಕಡಿಮೆ, ಹಣ್ಣು, ಬೆಳ್ಳುಳ್ಳಿ, ಅಗಸೆ ಬೀಜ, ನಿಯಮಿತ ನಿದ್ರೆ, ದಿನವೂ ನಡಿಗೆ, ಶಾಂತ ಸಂಜೆ."],
+  av:["Pickles, papad, packaged food, fried food, smoking, anger, heavy late dinner.","ಉಪ್ಪಿನಕಾಯಿ, ಹಪ್ಪಳ, ಪ್ಯಾಕೇಜ್ ಆಹಾರ, ಕರಿದ ತಿಂಡಿ, ಧೂಮಪಾನ, ಕೋಪ, ತಡ ರಾತ್ರಿ ಭಾರೀ ಊಟ."],
+  herb:["Arjuna bark, Amla, Brahmi for stress (traditional; do not stop prescribed medicine)","ಅರ್ಜುನ ತೊಗಟೆ, ನೆಲ್ಲಿಕಾಯಿ, ಒತ್ತಡಕ್ಕೆ ಬ್ರಾಹ್ಮಿ (ಪಾರಂಪರಿಕ; ವೈದ್ಯರ ಔಷಧಿ ನಿಲ್ಲಿಸಬೇಡಿ)"],
+  yoga:["Shavasana, Nadi Shodhana, Sheetali, easy walking. Avoid breath-holding and head-down poses.","ಶವಾಸನ, ನಾಡೀಶೋಧನ, ಶೀತಲಿ, ಸುಲಭ ನಡಿಗೆ. ಉಸಿರು ಹಿಡಿಯುವುದು ಮತ್ತು ತಲೆ ಕೆಳಗಿನ ಆಸನ ಬೇಡ."],
+  flag:["Chest pain or pressure, breathlessness, fainting, sudden severe headache: seek emergency care at once.","ಎದೆ ನೋವು ಅಥವಾ ಒತ್ತಡ, ಉಸಿರಾಟದ ತೊಂದರೆ, ಮೂರ್ಛೆ, ಹಠಾತ್ ತೀವ್ರ ತಲೆನೋವು: ತಕ್ಷಣ ತುರ್ತು ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ."]},
+ {id:"thy",n:["Thyroid / hormones","ಥೈರಾಯ್ಡ್ / ಹಾರ್ಮೋನ್"],pl:["Me","Ve","Mo"],hs:[2,3],
+  do:["Regular meal times, fresh home food, enough sleep, sunlight, stress control.","ನಿಯಮಿತ ಊಟದ ಸಮಯ, ಮನೆ ಆಹಾರ, ಸಾಕಷ್ಟು ನಿದ್ರೆ, ಬಿಸಿಲು, ಒತ್ತಡ ನಿಯಂತ್ರಣ."],
+  av:["Crash diets, processed food, irregular sleep, taking thyroid pills with tea or coffee.","ಕಠಿಣ ಡಯಟ್, ಸಂಸ್ಕರಿತ ಆಹಾರ, ಅನಿಯಮಿತ ನಿದ್ರೆ, ಥೈರಾಯ್ಡ್ ಮಾತ್ರೆಯನ್ನು ಚಹಾ ಕಾಫಿಯೊಂದಿಗೆ ತೆಗೆದುಕೊಳ್ಳುವುದು."],
+  herb:["Ashwagandha, Kanchanar (traditional; ask your doctor first, especially for an overactive thyroid)","ಅಶ್ವಗಂಧ, ಕಾಂಚನಾರ (ಪಾರಂಪರಿಕ; ಮೊದಲು ವೈದ್ಯರನ್ನು ಕೇಳಿ, ವಿಶೇಷವಾಗಿ ಹೈಪರ್ ಥೈರಾಯ್ಡ್‌ಗೆ)"],
+  yoga:["Ujjayi breathing, Matsyasana, Bhujangasana, Surya Namaskar.","ಉಜ್ಜಾಯಿ ಪ್ರಾಣಾಯಾಮ, ಮತ್ಸ್ಯಾಸನ, ಭುಜಂಗಾಸನ, ಸೂರ್ಯನಮಸ್ಕಾರ."],
+  flag:["Neck swelling, racing heart, sudden weight change, extreme tiredness or cold intolerance.","ಕುತ್ತಿಗೆ ಊತ, ಹೃದಯ ಬಡಿತ ಹೆಚ್ಚಳ, ಹಠಾತ್ ತೂಕ ಬದಲಾವಣೆ, ಅತಿಯಾದ ಆಯಾಸ."]},
+ {id:"joint",n:["Joint pain / arthritis / back","ಕೀಲು ನೋವು / ಸಂಧಿವಾತ / ಬೆನ್ನು ನೋವು"],pl:["Sa","Ma","Su"],hs:[10,6,8],
+  do:["Warm cooked food, ginger, turmeric, garlic, sesame; warm sesame-oil massage; gentle daily stretching.","ಬೆಚ್ಚಗಿನ ಬೇಯಿಸಿದ ಆಹಾರ, ಶುಂಠಿ, ಅರಿಶಿನ, ಬೆಳ್ಳುಳ್ಳಿ, ಎಳ್ಳು; ಬೆಚ್ಚಗಿನ ಎಳ್ಳೆಣ್ಣೆ ಮಸಾಜ್; ದಿನವೂ ಮೃದು ಸ್ಟ್ರೆಚಿಂಗ್."],
+  av:["Cold and dry food, curd at night, fried food, sitting for hours, sudden heavy lifting.","ತಣ್ಣನೆಯ ಒಣ ಆಹಾರ, ರಾತ್ರಿ ಮೊಸರು, ಕರಿದ ತಿಂಡಿ, ಗಂಟೆಗಟ್ಟಲೆ ಕುಳಿತಿರುವುದು, ಹಠಾತ್ ಭಾರ ಎತ್ತುವುದು."],
+  herb:["Dashamoola, Nirgundi, Shallaki, Guggulu, Ashwagandha (traditional)","ದಶಮೂಲ, ನಿರ್ಗುಂಡಿ, ಶಲ್ಲಕಿ, ಗುಗ್ಗುಳ, ಅಶ್ವಗಂಧ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Tadasana, Vajrasana, Bhujangasana, Pawanmuktasana; no jerky movements.","ತಾಡಾಸನ, ವಜ್ರಾಸನ, ಭುಜಂಗಾಸನ, ಪವನಮುಕ್ತಾಸನ; ಜರ್ಕ್ ಚಲನೆ ಬೇಡ."],
+  flag:["Hot, red, swollen joint with fever, numbness, leg weakness, or pain after a fall.","ಜ್ವರದೊಂದಿಗೆ ಬಿಸಿ, ಕೆಂಪು, ಊದಿದ ಕೀಲು, ಜೋಮು, ಕಾಲಿನ ಬಲಹೀನತೆ, ಬಿದ್ದ ನಂತರದ ನೋವು."]},
+ {id:"dig",n:["Acidity / digestion","ಆಮ್ಲಪಿತ್ತ / ಜೀರ್ಣಕ್ರಿಯೆ"],pl:["Mo","Su","Ma","Me"],hs:[4,6],
+  do:["Small regular meals, cumin-coriander-fennel water, buttermilk at noon, cooked rice and moong, early dinner.","ಸಣ್ಣ ನಿಯಮಿತ ಊಟ, ಜೀರಿಗೆ ಕೊತ್ತಂಬರಿ ಸೋಂಪು ನೀರು, ಮಧ್ಯಾಹ್ನ ಮಜ್ಜಿಗೆ, ಅನ್ನ ಮತ್ತು ಹೆಸರುಕಾಳು, ಬೇಗ ರಾತ್ರಿ ಊಟ."],
+  av:["Chilli, very sour food, tea or coffee on an empty stomach, late meals, lying down right after eating.","ಖಾರ, ಹೆಚ್ಚು ಹುಳಿ, ಖಾಲಿ ಹೊಟ್ಟೆಗೆ ಚಹಾ ಕಾಫಿ, ತಡ ಊಟ, ಊಟದ ತಕ್ಷಣ ಮಲಗುವುದು."],
+  herb:["Triphala, Amla, Yashtimadhu (liquorice), Jeera (traditional)","ತ್ರಿಫಲ, ನೆಲ್ಲಿಕಾಯಿ, ಜೇಷ್ಠಮಧು, ಜೀರಿಗೆ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Vajrasana after meals, Pavanamuktasana, Sheetali.","ಊಟದ ನಂತರ ವಜ್ರಾಸನ, ಪವನಮುಕ್ತಾಸನ, ಶೀತಲಿ."],
+  flag:["Blood in vomit or stool, black stool, severe pain, repeated vomiting, weight loss, trouble swallowing.","ವಾಂತಿ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತ, ಕಪ್ಪು ಮಲ, ತೀವ್ರ ನೋವು, ಪದೇ ಪದೇ ವಾಂತಿ, ತೂಕ ಇಳಿಕೆ, ನುಂಗಲು ತೊಂದರೆ."]},
+ {id:"mig",n:["Headache / migraine","ತಲೆನೋವು / ಮೈಗ್ರೇನ್"],pl:["Su","Ma","Mo","Sa"],hs:[1],
+  do:["Regular meals and sleep, enough water, head oil massage (Brahmi oil), quiet dark room when it starts.","ನಿಯಮಿತ ಊಟ ಮತ್ತು ನಿದ್ರೆ, ಸಾಕಷ್ಟು ನೀರು, ತಲೆಗೆ ಬ್ರಾಹ್ಮಿ ಎಣ್ಣೆ ಮಸಾಜ್, ಶುರುವಾದಾಗ ಶಾಂತ ಕತ್ತಲೆ ಕೋಣೆ."],
+  av:["Skipping meals, strong sun, late nights, too much caffeine, long screen time.","ಊಟ ತಪ್ಪಿಸುವುದು, ತೀವ್ರ ಬಿಸಿಲು, ತಡರಾತ್ರಿ ಎಚ್ಚರ, ಹೆಚ್ಚು ಕಾಫಿ, ಹೆಚ್ಚು ಸ್ಕ್ರೀನ್ ಸಮಯ."],
+  herb:["Brahmi, Shankhapushpi, Jatamansi (traditional)","ಬ್ರಾಹ್ಮಿ, ಶಂಖಪುಷ್ಪಿ, ಜಟಾಮಾಂಸಿ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Nadi Shodhana, Sheetali, Balasana, Shavasana.","ನಾಡೀಶೋಧನ, ಶೀತಲಿ, ಬಾಲಾಸನ, ಶವಾಸನ."],
+  flag:["Sudden worst headache, with vomiting, vision change, weakness or confusion, or after a head injury.","ಹಠಾತ್ ತೀವ್ರ ತಲೆನೋವು, ವಾಂತಿ, ದೃಷ್ಟಿ ಬದಲಾವಣೆ, ಬಲಹೀನತೆ ಅಥವಾ ಗೊಂದಲ; ತಲೆಗೆ ಏಟಾದ ನಂತರ."]},
+ {id:"mind",n:["Stress, anxiety, sleep","ಒತ್ತಡ, ಆತಂಕ, ನಿದ್ರೆ"],pl:["Mo","Me","Sa","Ra"],hs:[4,12],
+  do:["Fixed bedtime, warm milk at night, evening walk, 10 minutes of quiet breathing or prayer, talk to someone you trust.","ನಿಶ್ಚಿತ ಮಲಗುವ ಸಮಯ, ರಾತ್ರಿ ಬೆಚ್ಚಗಿನ ಹಾಲು, ಸಂಜೆ ನಡಿಗೆ, 10 ನಿಮಿಷ ಶಾಂತ ಉಸಿರಾಟ ಅಥವಾ ಪ್ರಾರ್ಥನೆ, ನಂಬಿದವರೊಂದಿಗೆ ಮಾತನಾಡಿ."],
+  av:["Caffeine after noon, phone in bed, heavy night meals, doom-scrolling, isolation.","ಮಧ್ಯಾಹ್ನದ ನಂತರ ಕಾಫಿ, ಮಲಗುವಾಗ ಫೋನ್, ರಾತ್ರಿ ಭಾರೀ ಊಟ, ಅತಿಯಾದ ಸುದ್ದಿ ಓದು, ಏಕಾಂತ."],
+  herb:["Ashwagandha, Brahmi, Jatamansi, Tagara (traditional)","ಅಶ್ವಗಂಧ, ಬ್ರಾಹ್ಮಿ, ಜಟಾಮಾಂಸಿ, ತಗರ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Bhramari, Nadi Shodhana, Yoga Nidra, meditation.","ಭ್ರಾಮರಿ, ನಾಡೀಶೋಧನ, ಯೋಗ ನಿದ್ರೆ, ಧ್ಯಾನ."],
+  flag:["Low mood or panic that lasts more than two weeks, cannot function, or any thought of harming yourself: talk to a doctor or counsellor now, or call a local crisis helpline.","ಎರಡು ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲದ ಖಿನ್ನತೆ ಅಥವಾ ಭಯ, ದೈನಂದಿನ ಕೆಲಸ ಸಾಧ್ಯವಿಲ್ಲ, ಅಥವಾ ತನ್ನನ್ನು ಹಾನಿ ಮಾಡಿಕೊಳ್ಳುವ ಯೋಚನೆ: ಈಗಲೇ ವೈದ್ಯರು ಅಥವಾ ಸಲಹೆಗಾರರೊಂದಿಗೆ ಮಾತನಾಡಿ, ಅಥವಾ ಸ್ಥಳೀಯ ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ."]},
+ {id:"resp",n:["Asthma / cough / cold","ಆಸ್ತಮಾ / ಕೆಮ್ಮು / ಶೀತ"],pl:["Mo","Me","Sa","Ra"],hs:[3,4],
+  do:["Warm fluids, ginger-tulsi tea, turmeric milk, steam inhalation, keep the home dust-free.","ಬೆಚ್ಚಗಿನ ಪಾನೀಯ, ಶುಂಠಿ ತುಳಸಿ ಚಹಾ, ಅರಿಶಿನ ಹಾಲು, ಹಬೆ, ಮನೆ ಧೂಳು ಮುಕ್ತ."],
+  av:["Cold drinks, ice cream, curd at night, smoke, dust, sudden temperature change.","ತಣ್ಣನೆಯ ಪಾನೀಯ, ಐಸ್ ಕ್ರೀಂ, ರಾತ್ರಿ ಮೊಸರು, ಹೊಗೆ, ಧೂಳು, ಹಠಾತ್ ಉಷ್ಣಾಂಶ ಬದಲಾವಣೆ."],
+  herb:["Tulsi, Vasaka, Pippali, Sitopaladi (traditional)","ತುಳಸಿ, ಆಡುಸೋಗೆ, ಹಿಪ್ಪಲಿ, ಸಿತೋಪಲಾದಿ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Anulom Vilom, Bhujangasana, Ardha Matsyendrasana; Kapalabhati only if your doctor agrees.","ಅನುಲೋಮ ವಿಲೋಮ, ಭುಜಂಗಾಸನ, ಅರ್ಧಮತ್ಸ್ಯೇಂದ್ರಾಸನ; ಕಪಾಲಭಾತಿ ವೈದ್ಯರು ಒಪ್ಪಿದರೆ ಮಾತ್ರ."],
+  flag:["Breathlessness at rest, wheeze, blue lips, chest pain, high fever, or cough for more than 3 weeks.","ವಿಶ್ರಾಂತಿಯಲ್ಲೂ ಉಸಿರಾಟದ ತೊಂದರೆ, ಸೀಟಿ ಶಬ್ದ, ನೀಲಿ ತುಟಿ, ಎದೆ ನೋವು, ತೀವ್ರ ಜ್ವರ, ಅಥವಾ 3 ವಾರಕ್ಕಿಂತ ಹೆಚ್ಚು ಕೆಮ್ಮು."]},
+ {id:"skin",n:["Skin / allergy","ಚರ್ಮ / ಅಲರ್ಜಿ"],pl:["Me","Ra","Ve","Su"],hs:[7,6],
+  do:["Fresh simple food, plenty of water, neem leaves in the routine, cotton clothes, keep skin clean and dry.","ತಾಜಾ ಸರಳ ಆಹಾರ, ಸಾಕಷ್ಟು ನೀರು, ದಿನಚರಿಯಲ್ಲಿ ಬೇವಿನ ಎಲೆ, ಹತ್ತಿ ಬಟ್ಟೆ, ಚರ್ಮ ಸ್ವಚ್ಛ ಮತ್ತು ಒಣ."],
+  av:["Incompatible combinations (fish with milk), packaged food, excess sour or spicy food, known allergens.","ವಿರುದ್ಧ ಆಹಾರ ಸಂಯೋಜನೆ (ಮೀನು ಮತ್ತು ಹಾಲು), ಪ್ಯಾಕೇಜ್ ಆಹಾರ, ಹೆಚ್ಚು ಹುಳಿ ಖಾರ, ತಿಳಿದಿರುವ ಅಲರ್ಜಿ ಕಾರಕಗಳು."],
+  herb:["Neem, Manjistha, Haridra, Khadira (traditional)","ಬೇವು, ಮಂಜಿಷ್ಠ, ಹರಿದ್ರಾ, ಖದಿರ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Sheetali, Shitkari, Chandra Bhedana, Shavasana.","ಶೀತಲಿ, ಶೀತ್ಕಾರಿ, ಚಂದ್ರಭೇದನ, ಶವಾಸನ."],
+  flag:["Spreading rash, swelling of lips or face, breathing trouble, fever or pus.","ಹರಡುತ್ತಿರುವ ದದ್ದು, ತುಟಿ ಅಥವಾ ಮುಖದ ಊತ, ಉಸಿರಾಟದ ತೊಂದರೆ, ಜ್ವರ ಅಥವಾ ಕೀವು."]},
+ {id:"wt",n:["Weight / cholesterol","ತೂಕ / ಕೊಲೆಸ್ಟ್ರಾಲ್"],pl:["Ju","Sa","Mo","Ve"],hs:[2,6],
+  do:["Millets, vegetables, pulses, warm water, a 30–45 minute daily walk, dinner before sunset or 3 hours before sleep.","ಸಿರಿಧಾನ್ಯ, ತರಕಾರಿ, ಬೇಳೆಕಾಳು, ಬೆಚ್ಚಗಿನ ನೀರು, ದಿನವೂ 30–45 ನಿಮಿಷ ನಡಿಗೆ, ಸೂರ್ಯಾಸ್ತದ ಮೊದಲು ಅಥವಾ ಮಲಗುವ 3 ಗಂಟೆ ಮೊದಲು ಊಟ."],
+  av:["Sweets, fried snacks, late dinner, day sleep, sweet drinks, sitting for long hours.","ಸಿಹಿ, ಕರಿದ ತಿಂಡಿ, ತಡ ರಾತ್ರಿ ಊಟ, ಹಗಲು ನಿದ್ರೆ, ಸಿಹಿ ಪಾನೀಯ, ಗಂಟೆಗಟ್ಟಲೆ ಕುಳಿತಿರುವುದು."],
+  herb:["Triphala, Guggulu, Punarnava, Vidanga (traditional)","ತ್ರಿಫಲ, ಗುಗ್ಗುಳ, ಪುನರ್ನವ, ವಾಯುವಿಡಂಗ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Surya Namaskar, brisk walking, Trikonasana, Naukasana.","ಸೂರ್ಯನಮಸ್ಕಾರ, ವೇಗದ ನಡಿಗೆ, ತ್ರಿಕೋಣಾಸನ, ನೌಕಾಸನ."],
+  flag:["Swelling with breathlessness, sudden big weight change, chest tightness.","ಉಸಿರಾಟದ ತೊಂದರೆಯೊಂದಿಗೆ ಊತ, ಹಠಾತ್ ದೊಡ್ಡ ತೂಕ ಬದಲಾವಣೆ, ಎದೆ ಬಿಗಿತ."]},
+ {id:"eye",n:["Eyes / vision","ಕಣ್ಣು / ದೃಷ್ಟಿ"],pl:["Su","Mo","Ve"],hs:[2,12],
+  do:["Carrots, leafy greens, amla, ghee, enough water, the 20-20-20 rule for screens, palming.","ಕ್ಯಾರೆಟ್, ಸೊಪ್ಪು, ನೆಲ್ಲಿಕಾಯಿ, ತುಪ್ಪ, ಸಾಕಷ್ಟು ನೀರು, ಸ್ಕ್ರೀನ್‌ಗೆ 20-20-20 ನಿಯಮ, ಅಂಗೈ ಕಣ್ಣಿಗೆ ಇಡುವುದು."],
+  av:["Long screen time in the dark, rubbing eyes, smoke, very spicy food, late nights.","ಕತ್ತಲಲ್ಲಿ ಹೆಚ್ಚು ಸ್ಕ್ರೀನ್, ಕಣ್ಣು ಉಜ್ಜುವುದು, ಹೊಗೆ, ಹೆಚ್ಚು ಖಾರ, ತಡರಾತ್ರಿ ಎಚ್ಚರ."],
+  herb:["Triphala water for eye wash (cooled, strained), Amla, Saptamrita (traditional)","ಕಣ್ಣು ತೊಳೆಯಲು ತ್ರಿಫಲ ನೀರು (ತಣ್ಣಗಾದ, ಸೋಸಿದ), ನೆಲ್ಲಿಕಾಯಿ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Palming, gentle Trataka, slow blinking, Sarvangasana if suitable.","ಅಂಗೈ ಕಣ್ಣಿಗೆ ಇಡುವುದು, ಮೃದು ತ್ರಾಟಕ, ನಿಧಾನ ಕಣ್ಣು ಮಿಟುಕಿಸುವುದು."],
+  flag:["Sudden loss of vision, flashes or floaters, severe eye pain, redness with pain.","ಹಠಾತ್ ದೃಷ್ಟಿ ನಷ್ಟ, ಬೆಳಕಿನ ಹೊಳಪು, ತೀವ್ರ ಕಣ್ಣು ನೋವು, ನೋವಿನೊಂದಿಗೆ ಕೆಂಪು."]},
+ {id:"kid",n:["Kidney / urinary","ಮೂತ್ರಪಿಂಡ / ಮೂತ್ರ"],pl:["Ve","Sa","Mo"],hs:[7,8],
+  do:["Plenty of water, coconut water, barley water, ash gourd, do not hold urine.","ಸಾಕಷ್ಟು ನೀರು, ಎಳನೀರು, ಬಾರ್ಲಿ ನೀರು, ಬೂದುಗುಂಬಳ, ಮೂತ್ರ ತಡೆಹಿಡಿಯಬೇಡಿ."],
+  av:["Too much salt, painkillers without advice, dehydration, excess meat and protein powders.","ಹೆಚ್ಚು ಉಪ್ಪು, ಸಲಹೆ ಇಲ್ಲದೆ ನೋವು ಮಾತ್ರೆ, ನಿರ್ಜಲೀಕರಣ, ಹೆಚ್ಚು ಮಾಂಸ ಮತ್ತು ಪ್ರೋಟೀನ್ ಪುಡಿ."],
+  herb:["Gokshura, Punarnava, Varuna (traditional)","ಗೋಕ್ಷುರ, ಪುನರ್ನವ, ವರುಣ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Pawanmuktasana, Bhujangasana, Vajrasana, Baddha Konasana.","ಪವನಮುಕ್ತಾಸನ, ಭುಜಂಗಾಸನ, ವಜ್ರಾಸನ, ಬದ್ಧಕೋನಾಸನ."],
+  flag:["Blood in urine, flank pain, burning with fever, swelling of face or feet.","ಮೂತ್ರದಲ್ಲಿ ರಕ್ತ, ಪಕ್ಕೆ ನೋವು, ಜ್ವರದೊಂದಿಗೆ ಉರಿ, ಮುಖ ಅಥವಾ ಪಾದದ ಊತ."]},
+ {id:"wom",n:["Women's cycle / fertility","ಮಹಿಳೆಯರ ಋತುಚಕ್ರ / ಫಲವತ್ತತೆ"],pl:["Ve","Mo","Ma","Ju"],hs:[5,7,8],
+  do:["Iron-rich greens, sesame, dates, regular sleep, gentle exercise, warm food during periods.","ಕಬ್ಬಿಣಾಂಶ ಇರುವ ಸೊಪ್ಪು, ಎಳ್ಳು, ಖರ್ಜೂರ, ನಿಯಮಿತ ನಿದ್ರೆ, ಮೃದು ವ್ಯಾಯಾಮ, ಋತುಕಾಲದಲ್ಲಿ ಬೆಚ್ಚಗಿನ ಆಹಾರ."],
+  av:["Crash diets, cold food during periods, high stress, late nights.","ಕಠಿಣ ಡಯಟ್, ಋತುಕಾಲದಲ್ಲಿ ತಣ್ಣನೆಯ ಆಹಾರ, ಹೆಚ್ಚು ಒತ್ತಡ, ತಡರಾತ್ರಿ ಎಚ್ಚರ."],
+  herb:["Shatavari, Ashoka, Lodhra (traditional; consult a doctor, mainly if pregnant or trying to conceive)","ಶತಾವರಿ, ಅಶೋಕ, ಲೋಧ್ರ (ಪಾರಂಪರಿಕ; ಗರ್ಭಿಣಿ ಅಥವಾ ಗರ್ಭ ಧರಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೆ ವೈದ್ಯರನ್ನು ಕೇಳಿ)"],
+  yoga:["Baddha Konasana, Supta Baddha Konasana, Nadi Shodhana.","ಬದ್ಧಕೋನಾಸನ, ಸುಪ್ತ ಬದ್ಧಕೋನಾಸನ, ನಾಡೀಶೋಧನ."],
+  flag:["Very heavy bleeding, severe pain, missed periods with pain, any bleeding in pregnancy.","ಅತಿಯಾದ ರಕ್ತಸ್ರಾವ, ತೀವ್ರ ನೋವು, ನೋವಿನೊಂದಿಗೆ ಋತುಚಕ್ರ ತಪ್ಪುವುದು, ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಯಾವುದೇ ರಕ್ತಸ್ರಾವ."]},
+ {id:"imm",n:["Low immunity / tiredness","ಕಡಿಮೆ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ / ಆಯಾಸ"],pl:["Su","Mo","Ke","Ma"],hs:[1,6],
+  do:["Fresh sattvic food, turmeric, tulsi, amla, enough sleep, morning sunlight, light exercise.","ತಾಜಾ ಸಾತ್ವಿಕ ಆಹಾರ, ಅರಿಶಿನ, ತುಳಸಿ, ನೆಲ್ಲಿಕಾಯಿ, ಸಾಕಷ್ಟು ನಿದ್ರೆ, ಬೆಳಗಿನ ಬಿಸಿಲು, ಹಗುರ ವ್ಯಾಯಾಮ."],
+  av:["Stale or packaged food, skipping sleep, over-work, too many fasts.","ಹಳಸಿದ ಅಥವಾ ಪ್ಯಾಕೇಜ್ ಆಹಾರ, ನಿದ್ರೆ ತಪ್ಪಿಸುವುದು, ಅತಿಯಾದ ದುಡಿಮೆ, ಹೆಚ್ಚು ಉಪವಾಸ."],
+  herb:["Guduchi, Amla, Tulsi, Ashwagandha (traditional)","ಗುಡೂಚಿ, ನೆಲ್ಲಿಕಾಯಿ, ತುಳಸಿ, ಅಶ್ವಗಂಧ (ಪಾರಂಪರಿಕ)"],
+  yoga:["Surya Namaskar, Nadi Shodhana, Shavasana.","ಸೂರ್ಯನಮಸ್ಕಾರ, ನಾಡೀಶೋಧನ, ಶವಾಸನ."],
+  flag:["Fever for more than 3 days, night sweats, unexplained weight loss, repeated infections.","3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಜ್ವರ, ರಾತ್ರಿ ಬೆವರು, ಕಾರಣವಿಲ್ಲದ ತೂಕ ಇಳಿಕೆ, ಪದೇ ಪದೇ ಸೋಂಕು."]}
+];
+
+/* how strongly the chart points at a condition */
+function hfCondScore(c,cd,watch){
+  var sc=0,why=[],i;
+  cd.pl.forEach(function(p){
+    if(watch[p]){sc+=2;why.push(gn(p)+": "+watch[p][0])}
+    else{var h=prHouse(c,p);if([6,8,12].indexOf(h)>-1){sc+=1;why.push(gn(p)+K(" in house "," "+h+"ನೇ ಭಾವದಲ್ಲಿ")+(lang==="kn"?"":h))}}
+  });
+  cd.hs.forEach(function(h){
+    var lord=hfLordOf(c,h),lh=prHouse(c,lord);
+    if([6,8,12].indexOf(lh)>-1){sc+=1;why.push(K("Lord of house "+h+" ("+gn(lord)+") in house "+lh,h+"ನೇ ಭಾವಾಧಿಪತಿ ("+gn(lord)+") "+lh+"ನೇ ಭಾವದಲ್ಲಿ"))}
+    hfOccupants(c,h).forEach(function(p){if(HF_MAL[p]&&!(h===6)){sc+=1;why.push(gn(p)+K(" in house "," ")+(lang==="kn"?h+"ನೇ ಭಾವದಲ್ಲಿ":h))}});
+  });
+  return {s:sc,why:why};
+}
+function hfTendCard(c,watch){
+  var arr=HF_CONDS.map(function(cd){var r=hfCondScore(c,cd,watch);return {cd:cd,s:r.s,why:r.why}}).sort(function(a,b){return b.s-a.s});
+  var top=arr.filter(function(x){return x.s>=2}).slice(0,4),h='<div class="card"><h2>'+K("Possible health tendencies","ಸಂಭವನೀಯ ಆರೋಗ್ಯ ಪ್ರವೃತ್ತಿಗಳು")+'</h2><p class="muted" style="margin-top:0">'+K("Areas where your chart shows more strain. A tendency is not a disease: it only tells you where prevention pays most.","ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ ಹೆಚ್ಚು ಒತ್ತಡ ಕಾಣುವ ಕ್ಷೇತ್ರಗಳು. ಪ್ರವೃತ್ತಿ ಎಂದರೆ ರೋಗ ಅಲ್ಲ; ಎಲ್ಲಿ ತಡೆಗಟ್ಟುವಿಕೆ ಹೆಚ್ಚು ಉಪಯುಕ್ತ ಎಂದು ಮಾತ್ರ ತಿಳಿಸುತ್ತದೆ.")+'</p>';
+  if(!top.length)return h+'<p>'+K("No strong tendency stands out. Keep up good routines and a yearly check-up.","ಯಾವ ಬಲವಾದ ಪ್ರವೃತ್ತಿಯೂ ಕಾಣುತ್ತಿಲ್ಲ. ಒಳ್ಳೆಯ ದಿನಚರಿ ಮತ್ತು ವರ್ಷಕ್ಕೊಮ್ಮೆ ತಪಾಸಣೆ ಮುಂದುವರಿಸಿ.")+'</p></div>';
+  h+='<div class="hfGrid">';
+  top.forEach(function(x){h+=hfBox(x.s>=4?"bad":"warn",hfS(x.cd.n)+' · '+(x.s>=4?K("higher","ಹೆಚ್ಚು"):K("moderate","ಮಧ್ಯಮ")),hfList(x.why.slice(0,3))+'<p class="muted"><a href="#" data-cond="'+x.cd.id+'" class="hfOpen">'+K("Open remedies and care","ಪರಿಹಾರ ಮತ್ತು ಆರೈಕೆ ನೋಡಿ")+' ›</a></p>')});
+  return h+'</div></div>';
+}
+function hfCondHtml(id){
+  var L=HF.last;if(!L)return "";
+  var cd=null;HF_CONDS.forEach(function(x){if(x.id===id)cd=x});
+  if(!cd)return '<p class="muted">'+K("Choose a condition above to see precautions, diet, remedies and warning signs.","ಮೇಲೆ ಒಂದು ತೊಂದರೆ ಆರಿಸಿದರೆ ಮುನ್ನೆಚ್ಚರಿಕೆ, ಆಹಾರ, ಪರಿಹಾರ ಮತ್ತು ಎಚ್ಚರಿಕೆ ಲಕ್ಷಣಗಳು ಕಾಣುತ್ತವೆ.")+'</p>';
+  var r=hfCondScore(L.c,cd,L.watch),lvl=r.s>=4?["bad",K("Higher tendency in your chart","ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ ಹೆಚ್ಚಿನ ಪ್ರವೃತ್ತಿ")]:(r.s>=2?["warn",K("Moderate tendency in your chart","ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ ಮಧ್ಯಮ ಪ್ರವೃತ್ತಿ")]:["good",K("Low tendency in your chart","ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ ಕಡಿಮೆ ಪ್ರವೃತ್ತಿ")]);
+  var pk=null;cd.pl.forEach(function(p){if(!pk&&L.watch[p])pk=p});if(!pk)pk=cd.pl[0];
+  var dd=HF_DOSHA[L.dom];
+  var h='<div class="hfGrid">'+
+    hfBox(lvl[0],lvl[1],(r.why.length?hfList(r.why.slice(0,4)):'<p class="muted">'+K("No special strain on the planets and houses linked to this.","ಇದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಗ್ರಹ ಮತ್ತು ಭಾವಗಳಲ್ಲಿ ವಿಶೇಷ ಒತ್ತಡ ಕಾಣುವುದಿಲ್ಲ.")+'</p>')+'<p class="muted">'+K("Planets linked: ","ಸಂಬಂಧಿತ ಗ್ರಹಗಳು: ")+hfNames(cd.pl)+'</p>')+
+    hfBox("good",K("Eat and do","ಆಹಾರ ಮತ್ತು ಅಭ್ಯಾಸ"),'<p>'+hfS(cd.do)+'</p>')+
+    hfBox("bad",K("Avoid","ಬೇಡ"),'<p>'+hfS(cd.av)+'</p>')+
+    hfBox("info",K("Āyurvedic herbs","ಆಯುರ್ವೇದ ಗಿಡಮೂಲಿಕೆ"),'<p>'+hfS(cd.herb)+'</p><p class="muted">'+K("Use only after asking a vaidya or doctor, especially with other medicines, pregnancy, or kidney or liver problems.","ವೈದ್ಯರನ್ನು ಕೇಳಿದ ನಂತರ ಮಾತ್ರ ಬಳಸಿ, ವಿಶೇಷವಾಗಿ ಬೇರೆ ಔಷಧಿ, ಗರ್ಭಾವಸ್ಥೆ, ಮೂತ್ರಪಿಂಡ ಅಥವಾ ಯಕೃತ್ತಿನ ತೊಂದರೆ ಇದ್ದರೆ.")+'</p>')+
+    hfBox("info",K("Yoga and breathing","ಯೋಗ ಮತ್ತು ಪ್ರಾಣಾಯಾಮ"),'<p>'+hfS(cd.yoga)+'</p>')+
+    hfBox("info",K("Planet remedy","ಗ್ರಹ ಪರಿಹಾರ"),'<p>'+gn(pk)+' · '+hfS(HF_PL[pk].day)+'</p><p>'+HF_PL[pk].m+'</p><p class="muted">'+K("Chant 11 times on "+HF_PL[pk].day[0]+" morning, and also the Dhanvantari mantra below.","ಬೆಳಿಗ್ಗೆ "+HF_PL[pk].day[1]+" 11 ಬಾರಿ ಜಪಿಸಿ, ಜೊತೆಗೆ ಕೆಳಗಿನ ಧನ್ವಂತರಿ ಮಂತ್ರ.")+'</p>')+
+    (dd?hfBox("info",K("Your constitution","ನಿಮ್ಮ ಪ್ರಕೃತಿ"),'<p><b>'+hfS(dd.n)+'</b>: '+hfS(dd.tip)+'</p>'):'')+
+    hfBox("bad",K("See a doctor promptly if","ಈ ಲಕ್ಷಣಗಳಿದ್ದರೆ ಬೇಗ ವೈದ್ಯರನ್ನು ಕಾಣಿ"),'<p>'+hfS(cd.flag)+'</p>')+
+    '</div>';
+  return h;
+}
+function hfFinderCard(){
+  var o='<option value="">'+K("— choose a condition —","— ತೊಂದರೆ ಆರಿಸಿ —")+'</option>';
+  HF_CONDS.forEach(function(cd){o+='<option value="'+cd.id+'"'+(HF.cond===cd.id?' selected':'')+'>'+esc(hfS(cd.n))+'</option>'});
+  return '<div class="card" id="hfFinder"><h2>'+K("Condition guide: precautions and remedies","ತೊಂದರೆ ಮಾರ್ಗದರ್ಶಿ: ಮುನ್ನೆಚ್ಚರಿಕೆ ಮತ್ತು ಪರಿಹಾರ")+'</h2>'+
+   '<p class="muted" style="margin-top:0">'+K("If you have, or worry about, a health condition, pick it here. You get how your chart relates to it, diet, Āyurvedic herbs, yoga, a planet remedy and the warning signs.","ನಿಮಗೆ ಯಾವುದೇ ಆರೋಗ್ಯ ತೊಂದರೆ ಇದ್ದರೆ ಅಥವಾ ಚಿಂತೆ ಇದ್ದರೆ ಇಲ್ಲಿ ಆರಿಸಿ. ನಿಮ್ಮ ಜಾತಕದ ಸಂಬಂಧ, ಆಹಾರ, ಆಯುರ್ವೇದ ಗಿಡಮೂಲಿಕೆ, ಯೋಗ, ಗ್ರಹ ಪರಿಹಾರ ಮತ್ತು ಎಚ್ಚರಿಕೆ ಲಕ್ಷಣಗಳು ಸಿಗುತ್ತವೆ.")+'</p>'+
+   '<select id="hfCond" aria-label="'+K("Condition","ತೊಂದರೆ")+'">'+o+'</select><div id="hfCondOut" style="margin-top:12px">'+hfCondHtml(HF.cond||"")+'</div></div>';
+}
+
+/* daily routine by dominant dosha */
+function hfRoutineCard(dom){
+  var R={
+   V:[["Wake around sunrise, warm water, a little oil massage before bath.","ಸೂರ್ಯೋದಯದ ಸುಮಾರಿಗೆ ಏಳಿ, ಬೆಚ್ಚಗಿನ ನೀರು, ಸ್ನಾನದ ಮೊದಲು ಸ್ವಲ್ಪ ಎಣ್ಣೆ ಮಸಾಜ್."],["Gentle yoga and slow breathing, no fasting.","ಮೃದು ಯೋಗ, ನಿಧಾನ ಪ್ರಾಣಾಯಾಮ, ಉಪವಾಸ ಬೇಡ."],["Three warm meals at fixed times; main meal at noon.","ನಿಶ್ಚಿತ ಸಮಯಕ್ಕೆ ಮೂರು ಬಿಸಿ ಊಟ; ಮುಖ್ಯ ಊಟ ಮಧ್ಯಾಹ್ನ."],["Evening: a calm walk, warm milk, in bed by 10.","ಸಂಜೆ: ಶಾಂತ ನಡಿಗೆ, ಬೆಚ್ಚಗಿನ ಹಾಲು, 10ರ ಒಳಗೆ ಮಲಗಿ."]],
+   P:[["Wake before sunrise, cool water, coconut oil massage.","ಸೂರ್ಯೋದಯಕ್ಕೆ ಮೊದಲು ಏಳಿ, ತಣ್ಣೀರು, ತೆಂಗಿನೆಣ್ಣೆ ಮಸಾಜ್."],["Exercise in the morning, never in midday heat; Sheetali breathing.","ವ್ಯಾಯಾಮ ಬೆಳಿಗ್ಗೆ, ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲಲ್ಲಿ ಬೇಡ; ಶೀತಲಿ ಪ್ರಾಣಾಯಾಮ."],["Do not skip lunch; cooling foods like cucumber, coconut, gourds.","ಮಧ್ಯಾಹ್ನದ ಊಟ ತಪ್ಪಿಸಬೇಡಿ; ಸೌತೆಕಾಯಿ, ತೆಂಗಿನಕಾಯಿ, ಸೋರೆಕಾಯಿ ತಂಪು ಆಹಾರ."],["Evening: moonlight walk, no heated arguments, in bed by 10:30.","ಸಂಜೆ: ಚಂದ್ರನ ಬೆಳಕಿನಲ್ಲಿ ನಡಿಗೆ, ಬಿಸಿ ವಾದ ಬೇಡ, 10:30ರ ಒಳಗೆ ಮಲಗಿ."]],
+   K:[["Wake before sunrise, warm water with a little honey or ginger.","ಸೂರ್ಯೋದಯಕ್ಕೆ ಮೊದಲು ಏಳಿ, ಸ್ವಲ್ಪ ಜೇನು ಅಥವಾ ಶುಂಠಿಯೊಂದಿಗೆ ಬೆಚ್ಚಗಿನ ನೀರು."],["Vigorous exercise or Surya Namaskar every morning.","ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಚುರುಕಾದ ವ್ಯಾಯಾಮ ಅಥವಾ ಸೂರ್ಯನಮಸ್ಕಾರ."],["Light, warm, lightly spiced lunch; skip heavy breakfast and sweets.","ಹಗುರ, ಬಿಸಿ, ಸ್ವಲ್ಪ ಮಸಾಲೆಯ ಮಧ್ಯಾಹ್ನ ಊಟ; ಭಾರೀ ಬೆಳಗಿನ ತಿಂಡಿ, ಸಿಹಿ ಬೇಡ."],["Evening: light dinner before 7:30, no day sleep.","ಸಂಜೆ: 7:30ರ ಮೊದಲು ಹಗುರ ಊಟ, ಹಗಲು ನಿದ್ರೆ ಬೇಡ."]]
+  }[dom]||[];
+  return '<div class="card"><h2>'+K("Your daily routine (Dinacharya)","ನಿಮ್ಮ ದಿನಚರಿ")+'</h2><p class="muted" style="margin-top:0">'+K("Shaped for a ","ಇದು ")+hfS(HF_DOSHA[dom].n)+K(" leaning.","ಪ್ರವೃತ್ತಿಗೆ ಹೊಂದಿಸಿದ್ದು.")+'</p>'+hfList(R.map(function(x){return hfS(x)}))+'</div>';
+}
+/* season care (Ritucharya), by calendar date in India */
+function hfSeasonCard(){
+  var d=new Date(),m=d.getMonth()+1,dd=d.getDate(),k=m*100+dd,s;
+  if(k>=215&&k<415)s=0;else if(k>=415&&k<615)s=1;else if(k>=615&&k<815)s=2;else if(k>=815&&k<1015)s=3;else if(k>=1015&&k<1215)s=4;else s=5;
+  var S=[["Vasanta (spring)","ವಸಂತ ಋತು","Kapha melts: eat light, bitter and pungent foods, exercise well, avoid heavy sweets and curd.","ಕಫ ಕರಗುವ ಕಾಲ: ಹಗುರ, ಕಹಿ, ಖಾರ ಆಹಾರ, ಚೆನ್ನಾಗಿ ವ್ಯಾಯಾಮ, ಭಾರೀ ಸಿಹಿ ಮತ್ತು ಮೊಸರು ಬೇಡ."],
+   ["Grīṣma (summer)","ಗ್ರೀಷ್ಮ ಋತು","Pitta and dehydration: cooling drinks, buttermilk, fruit, light food, avoid the midday sun and very spicy food.","ಪಿತ್ತ ಮತ್ತು ನಿರ್ಜಲೀಕರಣ: ತಂಪು ಪಾನೀಯ, ಮಜ್ಜಿಗೆ, ಹಣ್ಣು, ಹಗುರ ಆಹಾರ, ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲು ಮತ್ತು ಹೆಚ್ಚು ಖಾರ ಬೇಡ."],
+   ["Varṣā (monsoon)","ವರ್ಷಾ ಋತು","Digestion is weak and Vata rises: warm fresh food, ginger, boiled water, avoid raw salads, street food and sleeping in damp clothes.","ಜೀರ್ಣಶಕ್ತಿ ಕಡಿಮೆ, ವಾತ ಹೆಚ್ಚು: ಬೆಚ್ಚಗಿನ ತಾಜಾ ಆಹಾರ, ಶುಂಠಿ, ಕುದಿಸಿದ ನೀರು, ಹಸಿ ಸಲಾಡ್, ರಸ್ತೆ ಆಹಾರ, ಒದ್ದೆ ಬಟ್ಟೆ ಬೇಡ."],
+   ["Śarad (autumn)","ಶರದ್ ಋತು","Pitta peaks: sweet, bitter and astringent foods, ghee, rice and moong, avoid sour, fried food and heat.","ಪಿತ್ತ ಹೆಚ್ಚು: ಸಿಹಿ, ಕಹಿ, �double ಒಗರು ಆಹಾರ, ತುಪ್ಪ, ಅನ್ನ ಹೆಸರುಕಾಳು; ಹುಳಿ, ಕರಿದ ತಿಂಡಿ, ಶಾಖ ಬೇಡ."],
+   ["Hemanta (early winter)","ಹೇಮಂತ ಋತು","Strong digestion: nourishing food, ghee, sesame, jaggery, oil massage, regular exercise.","ಜೀರ್ಣಶಕ್ತಿ ಬಲ: ಪೌಷ್ಟಿಕ ಆಹಾರ, ತುಪ್ಪ, ಎಳ್ಳು, ಬೆಲ್ಲ, ಎಣ್ಣೆ ಮಸಾಜ್, ನಿಯಮಿತ ವ್ಯಾಯಾಮ."],
+   ["Śiśira (late winter)","ಶಿಶಿರ ಋತು","Cold and dry: warm, oily, sweet and sour foods, sesame, soups; keep joints and chest warm, avoid cold drinks.","ಚಳಿ ಮತ್ತು ಒಣತನ: ಬೆಚ್ಚಗಿನ, ಸ್ನಿಗ್ಧ, ಸಿಹಿ, ಹುಳಿ ಆಹಾರ, ಎಳ್ಳು, ಸೂಪ್; ಕೀಲು ಮತ್ತು ಎದೆ ಬೆಚ್ಚಗಿಡಿ, ತಣ್ಣನೆಯ ಪಾನೀಯ ಬೇಡ."]][s];
+  S[3]=S[3];
+  return '<div class="card"><h2>'+K("This season: ","ಈ ಋತು: ")+hfS([S[0],S[1]])+'</h2><p>'+hfS([S[2],S[3]])+'</p></div>';
+}
+
+/* upcoming money periods */
+function hfMoneyPeriods(c){
+  var now=Date.now()/86400000+2440587.5,list=[],i,j;
+  for(i=0;i<c.dasha.length&&list.length<5;i++){
+    var m=c.dasha[i];if(m.end<now)continue;
+    antarList(m).forEach(function(a){if(a.end>now&&list.length<5)list.push({md:HF_DASHA_KEYS[m.idx],ad:HF_DASHA_KEYS[a.idx],s:Math.max(a.start,now),e:a.end})});
+  }
+  function val(p){var o=[2,5,9,10,11].filter(function(x){return hfLordOf(c,x)===p}).length,b=[6,8,12].filter(function(x){return hfLordOf(c,x)===p}).length,h=prHouse(c,p);return o*2-b*2+([1,2,4,5,7,9,10,11].indexOf(h)>-1?1:-1)+(PR_BEN[p]?1:0)}
+  var tz=c.inp.tz||0,rows=list.map(function(x){
+    var v=val(x.md)+val(x.ad),cls=v>=4?"good":(v>=1?"warn":"bad"),tx=v>=4?K("Supportive: good for income, saving and growth.","ಅನುಕೂಲ: ಆದಾಯ, ಉಳಿತಾಯ, ಬೆಳವಣಿಗೆಗೆ ಒಳ್ಳೆಯದು."):(v>=1?K("Mixed: steady effort; avoid big risks.","ಮಿಶ್ರ: ಸ್ಥಿರ ಪ್ರಯತ್ನ; ದೊಡ್ಡ ಅಪಾಯ ಬೇಡ."):K("Cautious: control spending and debt.","ಎಚ್ಚರಿಕೆ: ಖರ್ಚು ಮತ್ತು ಸಾಲ ನಿಯಂತ್ರಿಸಿ."));
+    return hfBox(cls,gn(x.md)+' – '+gn(x.ad),'<p class="muted">'+fdate(x.s,tz)+' → '+fdate(x.e,tz)+'</p><p>'+tx+'</p>');
+  }).join("");
+  return '<div class="card"><h2>'+K("Money outlook: next periods","ಹಣಕಾಸು ನೋಟ: ಮುಂದಿನ ಅವಧಿಗಳು")+'</h2><div class="hfGrid">'+rows+'</div></div>';
 }

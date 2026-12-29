@@ -508,3 +508,55 @@ header{animation:none!important;background-size:44px 44px,100% 100%!important}
 .hfDosha{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hfMantra{font-size:clamp(15px,4.2vw,18px)}
 @media(min-width:1000px){.hfGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* =====================================================================
+   v15.5c — solid popups (Settings sheet etc.), rounded colour tabs, hfFinder
+   ===================================================================== */
+/* popups must never be see-through: --surface is translucent in dark mode */
+:root{--solid-panel:#fffaf0}
+:root[data-theme="dark"]{--solid-panel:#2a2570}
+.sheet .sp,#consent .pvbox,.ptoast,.demo-bar,.pm-pop,.popup,dialog{background:var(--solid-panel)!important;color:var(--ink)!important;border:1px solid var(--line)}
+:root[data-theme="dark"] .sheet{background:rgba(12,8,50,.72)!important}
+:root[data-theme="dark"] #consent{background:rgba(12,8,50,.8)!important}
+:root[data-theme="dark"] .sheet .sp{border-color:rgba(255,255,255,.28);box-shadow:0 -14px 50px rgba(0,0,0,.55)}
+.sheet .sp input,.sheet .sp select,.sheet .sp textarea,#consent input,#consent select{background:color-mix(in srgb,var(--solid-panel) 80%,#fff 8%)!important;color:var(--ink)!important}
+.sheet .sp .card,.sheet .sp .row,.sheet .sp .set,.sheet .sp section,.sheet .sp details{background:color-mix(in srgb,var(--solid-panel) 88%,#fff 12%)!important}
+.sheet .sp h2,.sheet .sp h3,.sheet .sp p,.sheet .sp label,.sheet .sp li,.sheet .sp b,.sheet .sp span{color:inherit}
+.sheet .sp .muted,.sheet .sp small,.sheet .sp .hint{color:var(--muted)!important}
+select option{background:var(--solid-panel);color:var(--ink)}
+.jtabs-wrap{background:var(--solid-panel)!important}
+
+/* main tabs: rounded colour pills */
+.tabs{background:rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px!important;gap:4px!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)!important;border-top:0!important}
+.tabs .tabind{display:none!important}
+.tabs button{border-radius:999px!important;padding:9px 16px!important;font-weight:600;color:#fff!important;background:color-mix(in srgb,var(--tc,#fff) 22%,transparent)!important;border:1px solid color-mix(in srgb,var(--tc,#fff) 45%,transparent)!important;transition:background .22s,color .22s,transform .15s,box-shadow .22s!important}
+.tabs button:hover{background:color-mix(in srgb,var(--tc) 38%,transparent)!important}
+.tabs button:active{transform:scale(.96)!important}
+.tabs button.on{color:#1b1450!important;background:linear-gradient(135deg,var(--tc),var(--tc2))!important;border-color:transparent!important;box-shadow:0 6px 16px -4px color-mix(in srgb,var(--tc) 70%,transparent)!important}
+.tabs button[data-t="today"]{--tc:#ffd36a;--tc2:#ffa83a}
+.tabs button[data-t="chart"]{--tc:#b8acff;--tc2:#8a7aff}
+.tabs button[data-t="health"]{--tc:#5bf0c8;--tc2:#2fd09a}
+.tabs button[data-t="match"]{--tc:#ff9ec6;--tc2:#ff6fa0}
+.tabs button[data-t="learn"]{--tc:#86ccff;--tc2:#52a6ff}
+@media(max-width:760px){.tabs{margin-top:6px}.tabs button{padding:9px 14px!important}}
+
+/* Jyotisha (and other) sub-tabs */
+.jtabs-wrap{border-radius:999px!important;padding:6px!important}
+.jtabs{gap:6px!important}
+.jtabs button{--sc:#ffd36a;--sc2:#ffa83a;border-radius:999px!important;color:var(--ink)!important;background:color-mix(in srgb,var(--sc) 20%,transparent)!important;border:1px solid color-mix(in srgb,var(--sc) 50%,transparent)!important;transition:background .2s,transform .15s,box-shadow .2s}
+.jtabs button:nth-child(6n+1){--sc:#ffd36a;--sc2:#ffa83a}
+.jtabs button:nth-child(6n+2){--sc:#b8acff;--sc2:#8a7aff}
+.jtabs button:nth-child(6n+3){--sc:#5bf0c8;--sc2:#2fd09a}
+.jtabs button:nth-child(6n+4){--sc:#ff9ec6;--sc2:#ff6fa0}
+.jtabs button:nth-child(6n+5){--sc:#86ccff;--sc2:#52a6ff}
+.jtabs button:nth-child(6n+6){--sc:#ffb07a;--sc2:#ff8a4a}
+.jtabs button:hover{background:color-mix(in srgb,var(--sc) 36%,transparent)!important;color:var(--ink)!important}
+.jtabs button:active{transform:scale(.96)}
+.jtabs button.on{background:linear-gradient(135deg,var(--sc),var(--sc2))!important;color:#1b1450!important;border-color:transparent!important;box-shadow:0 5px 14px -4px color-mix(in srgb,var(--sc) 75%,transparent)!important}
+.hfSeg{border-radius:999px;padding:3px;gap:3px;background:var(--soft);border:0}
+.hfSeg button{border-radius:999px}
+.hfSeg button[data-v="health"].on{background:linear-gradient(135deg,#5bf0c8,#2fd09a);color:#10294a}
+.hfSeg button[data-v="finance"].on{background:linear-gradient(135deg,#ffd36a,#ffa83a);color:#3a2300}
+#hfFinder select{width:100%}
+.hfOpen{font-weight:700;text-decoration:none}
+.credit{background:linear-gradient(180deg,transparent,var(--solid-panel) 38%)!important}
