@@ -7,6 +7,7 @@
 - Hours under "Today's sky on your birth chart" are rated per profile (hora lord, Moon, lagna, hour's rising sign).
 - One colour family for splash, top bar, status bar (theme-color) and manifest; brighter, richer dark mode; What's new keeps only v15.5 and v15.0.
 - Health & Finance: condition guide (14 conditions), possible tendencies, daily routine, season care, upcoming money periods. Settings sheet fixed in dark mode; rounded colour tabs.
+- Design refined: muted palette, no glow or shine; night view with deep ink background and fine lattice pattern; readable rounded main and sub tabs in both views. What's new v15.5 lists every feature.
 - New Health & Finance tab with profile selector, planetary health effects, precautions, Dhanvantari/Ayurveda remedies and a wealth outlook.
 
 ## 15.0 design & Panchanga update
