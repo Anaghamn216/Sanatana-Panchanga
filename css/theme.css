@@ -779,3 +779,70 @@ input[type="date"],input[type="time"]{color-scheme:light}
 :root[data-palette="saffron"][data-theme="light"] .tabs button,:root[data-palette="saffron"][data-theme="dark"] .tabs button{color:#EFE9F8!important}
 :root[data-palette="saffron"][data-theme="light"] .tabs button.on{color:#2A1F4D!important}
 :root[data-palette="saffron"][data-theme="dark"] .tabs button.on{color:#1B1405!important}
+
+
+/* =====================================================================
+   v15.5f — UNIVERSAL TOKENS. Every palette x light/dark gets a complete,
+   valid token set, so no component can lose its background or text colour.
+   Saffron (default) keeps Indigo & Gold from v15.5e; the other palettes
+   derive primary / header / tabs from their own accent.
+   ===================================================================== */
+/* neutral fallbacks (lowest priority; used if no palette matches) */
+:root:where([data-theme="light"]){
+  --app-bg:#FAF7F0;--surface-2:#F2EDE3;--surface-3:#EDE5D6;--primary:#33265B;--primary-hover:#453477;--primary-soft:#EAE4F3;--on-primary:#fff;
+  --accent-c:#B88635;--accent-soft:#F5EBD6;--accent-ink:#6B4A12;--text-1:#37333B;--text-2:#6D6873;--border:#E4DCCD;--border-strong:#CFC3AD;
+  --field:#FAF7F0;--field-border:#D3C7B1;--success:#477A68;--warning:#A87528;--danger:#A94F45;
+  --tab-bg:#EAE4F3;--tab-border:#D3C8E6;--tab-text:#33265B;--tab-act-bg:#33265B;--tab-act-text:#fff;--tab-act-line:#B88635;--hdr:#33265B;--hdr-2:#2A1F4D;
+  --solid-panel:#fff;--gold:#B88635;--onh:#E3BD72;--hg:#477A68;--hn:#A87528;--hb:#A94F45;
+  --c-sky:#6A74B0;--c-teal:#477A68;--c-gold:#B88635;--c-rose:#A8708A;--c-vermil:#B77659;--c-leaf:#7C9266;--c-amber:#A87528;
+}
+:root:where([data-theme="dark"]){
+  --app-bg:#11111D;--surface-2:#242236;--surface-3:#29263B;--primary:#D5B16C;--primary-hover:#E5C789;--primary-soft:#393047;--on-primary:#1B1405;
+  --accent-c:#E3BD72;--accent-soft:#55432A;--accent-ink:#F3E2B8;--text-1:#F3EFE7;--text-2:#B8B1A6;--border:#393549;--border-strong:#4C4762;
+  --field:#11111D;--field-border:#4C4762;--success:#79B69A;--warning:#E3B66B;--danger:#E18B7D;
+  --tab-bg:#393047;--tab-border:#54476B;--tab-text:#E9D9B4;--tab-act-bg:#D5B16C;--tab-act-text:#1B1405;--tab-act-line:#F3E2B8;--hdr:#1C1B2B;--hdr-2:#161524;
+  --solid-panel:#1C1B2B;--gold:#E3BD72;--onh:#E3BD72;--hg:#79B69A;--hn:#E3B66B;--hb:#E18B7D;
+  --c-sky:#7fa6cf;--c-teal:#6fb3a8;--c-gold:#d2ae68;--c-rose:#c98aa0;--c-vermil:#cf8a6c;--c-leaf:#9dbb78;--c-amber:#d2a85a;
+}
+/* other palettes: derive from the palette's own --bg --soft --line --accent --accent2 --h2 */
+:root:not([data-palette="saffron"])[data-theme="light"]{
+  --app-bg:var(--bg);--surface-2:var(--soft);--surface-3:color-mix(in srgb,var(--soft) 78%,var(--line));
+  --primary:var(--accent2);--primary-hover:var(--accent);--primary-soft:color-mix(in srgb,var(--accent) 14%,#fff);--on-primary:#fff;
+  --accent-c:var(--accent);--accent-soft:color-mix(in srgb,var(--accent) 17%,#fff);--accent-ink:var(--accent2);
+  --text-1:var(--ink);--text-2:var(--muted);--border:var(--line);--border-strong:color-mix(in srgb,var(--line) 65%,var(--accent2));
+  --field:#fff;--field-border:color-mix(in srgb,var(--line) 65%,var(--accent2));
+  --tab-bg:color-mix(in srgb,var(--accent) 14%,#fff);--tab-border:color-mix(in srgb,var(--accent) 32%,#fff);--tab-text:var(--accent2);
+  --tab-act-bg:var(--accent2);--tab-act-text:#fff;--tab-act-line:var(--accent);
+  --hdr:var(--h2);--hdr-2:color-mix(in srgb,var(--h2) 78%,#000);--solid-panel:var(--surface);--gold:var(--accent);
+}
+:root:not([data-palette="saffron"])[data-theme="dark"]{
+  --app-bg:var(--bg);--surface-2:var(--soft);--surface-3:color-mix(in srgb,var(--soft) 86%,#fff);
+  --primary:var(--accent);--primary-hover:var(--accent2);--primary-soft:color-mix(in srgb,var(--accent) 20%,var(--surface));--on-primary:#12121A;
+  --accent-c:var(--accent);--accent-soft:color-mix(in srgb,var(--accent) 24%,var(--surface));--accent-ink:var(--accent2);
+  --text-1:var(--ink);--text-2:var(--muted);--border:var(--line);--border-strong:color-mix(in srgb,var(--line) 70%,var(--accent));
+  --field:color-mix(in srgb,var(--bg) 72%,#000);--field-border:color-mix(in srgb,var(--line) 70%,var(--accent));
+  --tab-bg:color-mix(in srgb,var(--accent) 22%,var(--surface));--tab-border:color-mix(in srgb,var(--accent) 42%,var(--surface));--tab-text:var(--accent2);
+  --tab-act-bg:var(--accent);--tab-act-text:#12121A;--tab-act-line:var(--accent2);
+  --hdr:var(--h2);--hdr-2:color-mix(in srgb,var(--h2) 70%,#000);--solid-panel:var(--surface);--gold:var(--accent);
+}
+:root:not([data-palette="saffron"]){
+  --hg:var(--good);--hn:var(--warn);--hb:var(--bad);--success:var(--good);--warning:var(--warn);--danger:var(--bad);--onh:#F3EFE7;
+}
+/* header / welcome always show light text on a dark colour, whatever the palette */
+header,#welcome{color:#F3EFE7}
+header h1,header small,header .sub,#welcome h1,#welcome p,#welcome .wk{color:#F3EFE7}
+#welcome .om,#welcome .wk b{color:var(--onh)}
+header{background-color:var(--hdr)}
+#welcome{background-color:var(--hdr)}
+/* the main tab active pill: pick the tint from the palette (gold on saffron) */
+:root:not([data-palette="saffron"]) .tabs button.on{background:var(--accent-c)!important;border-color:var(--accent-ink)!important;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--accent-c) 60%,#000)!important}
+:root:not([data-palette="saffron"])[data-theme="light"] .tabs button.on{color:#fff!important;-webkit-text-fill-color:#fff}
+:root:not([data-palette="saffron"])[data-theme="dark"] .tabs button.on{color:#12121A!important;-webkit-text-fill-color:#12121A}
+/* old saffron-only layers must not tint other palettes; link colours stay readable */
+:root:not([data-palette="saffron"]) a{color:var(--accent-ink)}
+:root:not([data-palette="saffron"])[data-theme="dark"] .moonCard{background:color-mix(in srgb,var(--surface) 80%,#000)!important}
+.hint,.sub,.note,.muted{color:var(--text-2)}
+button,.btn{font-family:inherit}
+/* safety net: text inside content areas can never inherit a header colour */
+main,.panel,.card,.sheet .sp{color:var(--text-1)}
+.badge.mid{color:var(--accent-ink)!important}

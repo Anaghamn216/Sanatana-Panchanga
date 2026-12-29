@@ -1,5 +1,9 @@
 # Changelog
 
+## v15.5.5
+- Fix: text, sub-tabs and welcome screen were invisible after switching light/dark or choosing another palette. Every palette now gets a complete colour set in both themes.
+- Header, welcome screen, tabs, sub-tabs, inputs, tables and popups verified for contrast in all 12 palettes x light/dark.
+
 ## 15.5 — Cosmic Dark Luxury, foldables, widget, kundali-based hours, Health & Finance, unified colours
 - Dark mode restyled as a glass dashboard ("Cosmic Dark Luxury"); layout tuned for small phones, Z Flip, Z Fold cover/inner and Apple foldable screens; orientation lock removed.
 - Panchanga tab: scrollable 24-hour timings rated good / neutral / avoid (green / amber / red).
