@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/features.css">
 <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/v16.css">
 </head>
 <body>
 <div id="welcome" role="dialog" aria-label="Welcome" ><div class="wc"><div class="om">ॐ</div><h1>HARE RAMA</h1><p class="wk">ಹರೇ ರಾಮ</p><div class="wt">tap to continue · ಮುಂದುವರಿಯಲು ಒತ್ತಿ</div></div></div>
@@ -31,7 +32,7 @@
     <div class="tabs" id="tabs">
       <button data-t="today" class="on" data-i="tab_today">ಪಂಚಾಂಗ</button>
       <button data-t="chart" data-i="tab_chart">ಜ್ಯೋತಿಷ್ಯ</button>
-      <button data-t="health" data-i="tab_health">Health & Finance</button>
+      <button data-t="health" data-i="tab_health" title="Purushartha / ಪುರುಷಾರ್ಥ">Purushartha</button>
       <button data-t="match" data-i="tab_match">ಹೊಂದಾಣಿಕೆ</button>
       <button data-t="learn" data-i="tab_learn">ಕಲಿಕೆ</button>
     </div>
@@ -74,8 +75,10 @@
         </div>
         <div class="row2">
           <div><label for="date" data-i="date">ದಿನಾಂಕ</label><input id="date" type="date" min="1900-01-01" max="2150-12-31" required=""></div>
-          <div><label for="time" data-i="time">ಸಮಯ (ಸ್ಥಳೀಯ)</label><input id="time" type="time" step="1" value="06:00:00" required=""></div>
+          <div><label for="time" data-i="time">ಸಮಯ (ಸ್ಥಳೀಯ)</label><input id="time" type="time" step="1"></div>
         </div>
+        <label class="chk" for="timeUnk"><input type="checkbox" id="timeUnk"> <span id="timeUnkLbl"></span></label>
+        <p class="note tuNote" id="tuNote" hidden></p>
         <label for="city" data-i="place">ಸ್ಥಳ</label>
         <select id="city"></select>
         <div class="row2">
@@ -83,7 +86,7 @@
           <div><label for="lon" data-i="lon">ರೇಖಾಂಶ (ಪೂರ್ವ +)</label><input id="lon" type="number" step="0.0001" min="-180" max="180" required=""></div>
         </div>
         <div class="row2">
-          <div><label for="tz" data-i="tz">UTC ವ್ಯತ್ಯಾಸ (ಗಂಟೆ)</label><input id="tz" type="number" step="0.25" min="-12" max="14" required=""></div>
+          <div><label for="tz" data-i="tz">UTC ವ್ಯತ್ಯಾಸ (ಗಂಟೆ)</label><input id="tz" type="number" step="0.25" min="-12" max="14" required=""><p class="note dstNote" id="dstNote" hidden></p></div>
           <div><label for="ayan" data-i="ayanamsa">ಅಯನಾಂಶ</label>
             <select id="ayan">
               <option value="lahiri" data-i="ay_lahiri">ಲಾಹಿರಿ (ಚಿತ್ರಪಕ್ಷ)</option>
@@ -108,7 +111,7 @@
 </section>
 
 <!-- MATCH -->
-<section class="panel" id="p-health"><div id="hfRoot"></div></section>
+<section class="panel" id="p-health"><div id="puRoot"></div></section>
 
 <section class="panel" id="p-match">
   <div id="qrBox"></div>
@@ -199,6 +202,7 @@
 <script src="js/engine.js"></script>
 <script src="js/names.js"></script>
 <script src="js/strings.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/core.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/jyotisha.js"></script>
@@ -217,6 +221,8 @@
 <script src="js/qr-match.js"></script>
 <script src="js/safety.js"></script>
 <script src="js/health.js"></script>
+<script src="js/pu-data.js"></script>
+<script src="js/purushartha.js"></script>
 <script src="js/init.js"></script>
 <noscript><p style="padding:16px;font-family:sans-serif">Please enable JavaScript to use Sanatana Panchanga.</p></noscript>
 

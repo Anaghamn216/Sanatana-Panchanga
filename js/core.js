@@ -13,6 +13,55 @@ function fdate(jd,tz){var d=new Date((jd-2440587.5)*86400000+(tz||0)*3600000);re
 function ftime(jd,tz){var d=new Date((jd-2440587.5)*86400000+(tz||0)*3600000);function p(n){return n<10?"0"+n:n}return p(d.getUTCHours())+":"+p(d.getUTCMinutes())}
 function fnum(x){return (Math.round(x*10)/10).toString()}
 
+/* ---------- v16: unknown / approximate birth time, daylight-saving note ---------- */
+function tuOf(o){var i=(o&&o.inp)?o.inp:o;return !!(i&&(i.tu||i.ta))}
+/* Does the Moon change sign / nakshatra during the local birth date? (so the noon value may be off) */
+function tuMoonSpan(i){
+  try{
+    var a=computeChart(jdFromLocal(i.y,i.mo,i.d,0,0,i.tz,0),i.lat,i.lon,i.ayan).g.Mo.lon,
+        b=computeChart(jdFromLocal(i.y,i.mo,i.d,0,0,i.tz,0)+1,i.lat,i.lon,i.ayan).g.Mo.lon;
+    return {sign:Math.floor(a/30)===Math.floor(norm(b)/30),nak:mnak(a).n===mnak(norm(b)).n&&mnak(a).p===mnak(norm(b)).p};
+  }catch(e){return {sign:false,nak:false}}
+}
+function tuWarnHtml(i,what){
+  var sp=tuMoonSpan(i),mo;
+  if(sp.sign&&sp.nak)mo=K("The Moon stays in the same sign and nakshatra pada all day, so Moon-based items are reliable.","ಆ ದಿನ ಪೂರ್ತಿ ಚಂದ್ರ ಅದೇ ರಾಶಿ ಮತ್ತು ನಕ್ಷತ್ರ ಪಾದದಲ್ಲಿರುತ್ತಾನೆ; ಆದ್ದರಿಂದ ಚಂದ್ರನ ಆಧಾರಿತ ಅಂಶಗಳು ವಿಶ್ವಾಸಾರ್ಹ.");
+  else if(sp.sign)mo=K("The Moon stays in the same sign all day, but its nakshatra pada may change; nakshatra and daśā are approximate.","ಆ ದಿನ ಚಂದ್ರ ಒಂದೇ ರಾಶಿಯಲ್ಲಿರುತ್ತಾನೆ, ಆದರೆ ನಕ್ಷತ್ರ ಪಾದ ಬದಲಾಗಬಹುದು; ನಕ್ಷತ್ರ ಮತ್ತು ದಶಾ ಅಂದಾಜು.");
+  else mo=K("The Moon changes sign on this date, so the Moon sign, nakshatra and daśā shown (worked out for 12:00 noon) may differ from the real birth values.","ಈ ದಿನ ಚಂದ್ರ ರಾಶಿ ಬದಲಾಯಿಸುತ್ತಾನೆ; ಆದ್ದರಿಂದ (ಮಧ್ಯಾಹ್ನ 12:00 ಕ್ಕೆ ಲೆಕ್ಕಿಸಿದ) ಚಂದ್ರ ರಾಶಿ, ನಕ್ಷತ್ರ ಮತ್ತು ದಶಾ ನಿಜವಾದ ಜನ್ಮ ಮೌಲ್ಯಗಳಿಗಿಂತ ಭಿನ್ನವಾಗಿರಬಹುದು.");
+  return '<div class="card tuCard" role="note"><h2>'+K("Birth time unknown or approximate","ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ ಅಥವಾ ಅಂದಾಜು")+'</h2><p>'+
+    K("Calculated for 12:00 noon. The Lagna, houses and everything that depends on them are hidden because they change every few minutes and would be misleading.","ಮಧ್ಯಾಹ್ನ 12:00 ಕ್ಕೆ ಲೆಕ್ಕಿಸಲಾಗಿದೆ. ಲಗ್ನ, ಭಾವಗಳು ಮತ್ತು ಅವುಗಳ ಮೇಲೆ ಅವಲಂಬಿತ ಫಲಿತಾಂಶಗಳನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ; ಅವು ಕೆಲವೇ ನಿಮಿಷಗಳಲ್ಲಿ ಬದಲಾಗುತ್ತವೆ ಮತ್ತು ತಪ್ಪುದಾರಿಗೆಳೆಯಬಹುದು.")+
+    '</p><p class="muted">'+mo+'</p>'+(what?'<p class="muted">'+what+'</p>':'')+
+    '<p class="muted">'+K("Add the birth time in the Jyotisha tab (Birth details) to see them.","ಜ್ಯೋತಿಷ್ಯ ಟ್ಯಾಬ್‌ನ ಜನ್ಮ ವಿವರಗಳಲ್ಲಿ ಜನ್ಮ ಸಮಯ ಸೇರಿಸಿ.")+'</p></div>';
+}
+function tuSync(){
+  var tm=$("#time"),ck=$("#timeUnk"),n=$("#tuNote");if(!tm||!ck||!n)return;
+  var on=ck.checked||!tm.value;
+  n.hidden=!on;
+  n.textContent=on?K("Birth time unknown: the chart is worked out for 12:00 noon; the Lagna, houses and house-based results will be hidden.","ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ: ಜಾತಕವನ್ನು ಮಧ್ಯಾಹ್ನ 12:00 ಕ್ಕೆ ಲೆಕ್ಕಿಸಲಾಗುತ್ತದೆ; ಲಗ್ನ, ಭಾವಗಳು ಮತ್ತು ಭಾವ ಆಧಾರಿತ ಫಲಿತಾಂಶಗಳು ಮರೆಯಾಗುತ್ತವೆ."):"";
+}
+function v16Static(){
+  if(typeof v16Icons==="function")v16Icons();
+  var l=$("#timeUnkLbl");if(l)l.textContent=K("Birth time unknown / approximate","ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ / ಅಂದಾಜು");
+  tuSync();
+  ["","t-","g-","b-"].forEach(function(p){if(typeof dstUpd==="function")dstUpd(p)});
+}
+var _dst={};
+function dstUpd(p){
+  var d=_dst[p];if(!d)return;var cs=$("#"+p+"city");
+  var custom=cs&&(+cs.value===CITIES.length-1);
+  d.note.hidden=!(d.manual||custom);
+  d.note.textContent=K("Daylight saving: enter the UTC offset that was actually in force at the birth moment, including summer time (for example UTC−4 for New York in July, not −5). Some places used a different local time in older years. If unsure, check the birth record.","ಬೇಸಿಗೆ ಸಮಯ (DST): ಜನ್ಮ ಕ್ಷಣದಲ್ಲಿ ಜಾರಿಯಲ್ಲಿದ್ದ UTC ವ್ಯತ್ಯಾಸವನ್ನೇ ನಮೂದಿಸಿ, ಬೇಸಿಗೆ ಸಮಯ ಸೇರಿದಂತೆ (ಉದಾ: ಜುಲೈನಲ್ಲಿ ನ್ಯೂಯಾರ್ಕ್‌ಗೆ UTC−4, −5 ಅಲ್ಲ). ಕೆಲವು ಸ್ಥಳಗಳು ಹಳೆಯ ವರ್ಷಗಳಲ್ಲಿ ಬೇರೆ ಸ್ಥಳೀಯ ಸಮಯ ಬಳಸಿದ್ದವು. ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ ಜನ್ಮ ದಾಖಲೆ ನೋಡಿ.");
+}
+function dstWire(p){
+  var tz=$("#"+p+"tz"),cs=$("#"+p+"city");if(!tz||!cs)return;
+  var note=$("#"+p+"dstNote");
+  if(!note){note=document.createElement("p");note.className="note dstNote";note.id=p+"dstNote";note.hidden=true;tz.parentNode.insertBefore(note,tz.nextSibling)}
+  var d=_dst[p]={note:note,manual:false};
+  tz.addEventListener("input",function(){d.manual=true;dstUpd(p)});
+  cs.addEventListener("change",function(){d.manual=false;dstUpd(p)});
+  dstUpd(p);
+}
+
 /* ---------- theme ---------- */
 var root=document.documentElement;
 function setTheme(th){root.setAttribute("data-theme",th);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",th==="dark"?"#1C1B2B":"#33265B");$("#themeBtn").textContent=th==="dark"?"☀":"☾";store("jd-theme",th)}
@@ -27,7 +76,7 @@ $$("#tabs button").forEach(function(b){
     $$("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
     $$(".panel").forEach(function(p){p.classList.toggle("on",p.id==="p-"+activeTab)});
     if(activeTab==="today")renderToday();
-    if(activeTab==="health"&&typeof renderHealth==="function")renderHealth();
+    if(activeTab==="health"&&typeof renderPurushartha==="function")renderPurushartha();
     if(activeTab!=="match")stopCam();
   };
 });
@@ -89,13 +138,13 @@ function wireCity(p){
   ["lat","lon","tz"].forEach(function(id){$("#"+p+id).addEventListener("input",function(){syncCity(p)})});
 }
 fillCities($("#city"));
-$("#city").value=0;wireCity("");applyCityTo("");
+$("#city").value=0;wireCity("");applyCityTo("");dstWire("");
 fillCities($("#t-city"));
 (function(){
   var saved=store("jd-today-city");
   var idx=(saved!==null&&saved!==""&&CITIES[+saved])?+saved:0;
   $("#t-city").value=idx;
-  wireCity("t-");
+  wireCity("t-");dstWire("t-");
   if(idx===CITIES.length-1){
     var sc=null;try{sc=JSON.parse(store("jd-today-custom")||"null")}catch(e){}
     if(sc){$("#t-lat").value=sc.lat;$("#t-lon").value=sc.lon;$("#t-tz").value=sc.tz}
@@ -124,6 +173,7 @@ fillCities($("#t-city"));
   });
 })();
 $("#date").value="1990-01-01";
+(function(){var tm=$("#time"),ck=$("#timeUnk");if(tm&&ck){tm.addEventListener("input",tuSync);ck.addEventListener("change",tuSync)}tuSync()})();
 
 /* ---------- build matching form ---------- */
 function personBox(p,titleKey){
@@ -139,7 +189,7 @@ function personBox(p,titleKey){
    '<label data-i="gotra"></label><select id="'+p+'gotra"></select></div>';
 }
 $("#pairBox").innerHTML=personBox("g-","groom")+personBox("b-","bride");
-["g-","b-"].forEach(function(p){fillCities($("#"+p+"city"));$("#"+p+"city").value=0;wireCity(p);applyCityTo(p)});
+["g-","b-"].forEach(function(p){fillCities($("#"+p+"city"));$("#"+p+"city").value=0;wireCity(p);applyCityTo(p);dstWire(p)});
 $("#g-date").value="1994-03-12";$("#g-time").value="08:30";
 $("#b-date").value="1996-08-25";$("#b-time").value="05:45";
 

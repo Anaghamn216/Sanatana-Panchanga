@@ -20,7 +20,8 @@ function panLines(c){
 }
 function grahaTable(c){
   var as=signOf(c.asc),bc=computeBhavaChalita(c),jm=jaiminiInfo(c),rows="";
-  var all=[["As",{lon:c.asc,retro:false}]].concat(ORDER.map(function(k){return [k,c.g[k]]}));
+  var tu=tuOf(c);
+  var all=(tu?[]:[["As",{lon:c.asc,retro:false}]]).concat(ORDER.map(function(k){return [k,c.g[k]]}));
   all.forEach(function(e){
     var k=e[0],g=e[1],s=signOf(g.lon),nk=nakOf(g.lon),nm=k==="As"?t("lagna_name"):gn(k)+(lang==="en"?" ("+k+")":"");
     var rt=(k==="Ra"||k==="Ke")?'<span class="muted">R</span>':(g.retro?'<span class="retro">R</span>':"");
@@ -31,8 +32,10 @@ function grahaTable(c){
     var d60Str=rn(d60.sign)+' · <span class="'+(d60.good?'tg':'tb')+'">'+d60.name+'</span> (#'+d60.num+')';
     var kTag=(jm.map[k])?'<span class="karaka-tag">'+K(jm.map[k].en,jm.map[k].kn).split(" (")[1].replace(")","")+'</span>':'';
     var dTags=planetStatus(c,k).map(function(tg){return '<span class="dig-tag '+tg.cls+'">'+tg.tx+'</span>'}).join("");
-    rows+='<tr><td>'+nm+kTag+dTags+'</td><td>'+rn(s)+'</td><td>'+dms(g.lon-s*30)+'</td><td>'+nn(nk.n)+' '+nk.p+'</td><td>'+bhStr+'</td><td>'+d9s+'</td><td>'+d10s+'</td><td>'+d60Str+'</td><td>'+rt+'</td></tr>';
+    rows+=tu?('<tr><td>'+nm+kTag+dTags+'</td><td>'+rn(s)+'</td><td>'+dms(g.lon-s*30)+'</td><td>'+nn(nk.n)+' '+nk.p+'</td><td>'+rt+'</td></tr>'):('<tr><td>'+nm+kTag+dTags+'</td><td>'+rn(s)+'</td><td>'+dms(g.lon-s*30)+'</td><td>'+nn(nk.n)+' '+nk.p+'</td><td>'+bhStr+'</td><td>'+d9s+'</td><td>'+d10s+'</td><td>'+d60Str+'</td><td>'+rt+'</td></tr>');
   });
+  if(tu)return '<div class="scroll"><table class="nw"><tr><th>'+t("th_graha")+'</th><th>'+t("th_rashi")+'</th><th>'+t("th_degree")+'</th><th>'+t("th_nak")+'</th><th></th></tr>'+rows+'</table></div>'+
+    '<p class="note">'+K("Lagna, houses and the time-sensitive columns (Bhāva, D9, D10, D60) are hidden until the birth time is known. The Moon row is for 12:00 noon.","ಜನ್ಮ ಸಮಯ ತಿಳಿಯುವವರೆಗೆ ಲಗ್ನ, ಭಾವಗಳು ಮತ್ತು ಸಮಯ-ಸೂಕ್ಷ್ಮ ಕಾಲಮ್‌ಗಳು (ಭಾವ, D9, D10, D60) ಮರೆಯಾಗಿವೆ. ಚಂದ್ರನ ಸಾಲು ಮಧ್ಯಾಹ್ನ 12:00 ಕ್ಕೆ.")+'</p>';
   return '<div class="scroll"><table class="nw"><tr><th>'+t("th_graha")+'</th><th>'+t("th_rashi")+'</th><th>'+t("th_degree")+'</th><th>'+t("th_nak")+'</th><th>'+K("Bhāva (D1→Chalita)","ಭಾವ (D1→ಚಲಿತ)")+'</th><th>D9</th><th>D10</th><th>'+K("D60 (Ṣaṣṭiaṁśa)","D60 (ಷಷ್ಟಿಯಾಂಶ)")+'</th><th></th></tr>'+rows+'</table></div>'+
     '<p class="note">'+K("Bhāva (D1→Chalita) shows the whole-sign house and, if shifted in Śrīpati Bhāva Chalita, the exact cusp house. D60 shows the Shashtiamsha sign, classical deity (benefic in green, malefic in red), and division (1–60).","ಭಾವ (D1→ಚಲಿತ) ರಾಶಿ ಭಾವ ಮತ್ತು ಶ್ರೀಪತಿ ಭಾವ ಚಲಿತದಲ್ಲಿ ಬದಲಾದರೆ ನಿಖರ ಭಾವವನ್ನು ತೋರಿಸುತ್ತದೆ. D60 ಷಷ್ಟಿಯಾಂಶ ರಾಶಿ, ದೇವತೆ (ಶುಭ ಹಸಿರು, ಅಶುಭ ಕೆಂಪು) ಮತ್ತು ಭಾಗ (1–60) ತೋರಿಸುತ್ತದೆ.")+'</p>';
 }
@@ -210,13 +213,13 @@ var jSubTab=store("jd-jsub")||"charts";
 function render(c){
   current=c;updateProfBadge();
   var i=c.inp,g=c.g,mo=g.Mo.lon,nk=nakOf(mo),pl=panLines(c),cd=currentDasha(c);
-  var as=signOf(c.asc),title=i.name||t("horoscope");
+  var as=signOf(c.asc),title=i.name||t("horoscope"),tstr=tuOf(c)?K("time unknown (12:00 used)","ಸಮಯ ಗೊತ್ತಿಲ್ಲ (12:00 ಬಳಕೆ)"):(ftime(c.jd,i.tz)+(i.ss?':'+(i.ss<10?'0'+i.ss:i.ss):'')),TU=tuOf(c);
   if(dashaSel===null){dashaSel=cd.m;antarSel=null;var _al=antarList(c.dasha[cd.m]),_n=Date.now()/86400000+2440587.5;_al.forEach(function(a,j){if(_n>=a.start&&_n<a.end)antarSel=cd.m+"-"+j})}
-  var phdr='<div class="print-hdr"><h1>'+esc(t("title"))+' — '+esc(title)+'</h1><small>'+fdate(c.jd,i.tz)+', '+(ftime(c.jd,i.tz)+(i.ss?':'+(i.ss<10?'0'+i.ss:i.ss):''))+' (UTC'+(i.tz>=0?"+":"")+i.tz+') · '+i.lat.toFixed(2)+'°, '+i.lon.toFixed(2)+'° · '+t("ayan_word")+' '+dms(c.ayanamsa)+'</small></div>';
-  var h=phdr+'<div class="card"><h2>'+esc(title)+'</h2><p class="muted">'+fdate(c.jd,i.tz)+', '+(ftime(c.jd,i.tz)+(i.ss?':'+(i.ss<10?'0'+i.ss:i.ss):''))+' (UTC'+(i.tz>=0?"+":"")+i.tz+') · '+i.lat.toFixed(2)+'°, '+i.lon.toFixed(2)+'° · '+t("ayan_word")+' '+dms(c.ayanamsa)+'</p>';
+  var phdr='<div class="print-hdr"><h1>'+esc(t("title"))+' — '+esc(title)+'</h1><small>'+fdate(c.jd,i.tz)+', '+tstr+' (UTC'+(i.tz>=0?"+":"")+i.tz+') · '+i.lat.toFixed(2)+'°, '+i.lon.toFixed(2)+'° · '+t("ayan_word")+' '+dms(c.ayanamsa)+'</small></div>';
+  var h=phdr+'<div class="card"><h2>'+esc(title)+'</h2><p class="muted">'+fdate(c.jd,i.tz)+', '+tstr+' (UTC'+(i.tz>=0?"+":"")+i.tz+') · '+i.lat.toFixed(2)+'°, '+i.lon.toFixed(2)+'° · '+t("ayan_word")+' '+dms(c.ayanamsa)+'</p>';
   h+='<div class="facts">'+
     (i.gender?'<div class="fact"><span>'+t("gender")+'</span><b>'+genderName(i.gender)+'</b></div>':'')+
-    '<div class="fact"><span>'+t("lagna")+'</span><b>'+rn(as)+' '+dms(c.asc-as*30)+'</b></div>'+
+    (tuOf(c)?'':'<div class="fact"><span>'+t("lagna")+'</span><b>'+rn(as)+' '+dms(c.asc-as*30)+'</b></div>')+
     '<div class="fact"><span>'+t("moon_sign")+'</span><b>'+rn(signOf(mo))+'</b></div>'+
     '<div class="fact"><span>'+t("birth_nak")+'</span><b>'+nn(nk.n)+' · '+nk.p+'</b></div>'+
     '<div class="fact"><span>'+t("vara")+'</span><b>'+pl.vara+'</b></div>'+
@@ -228,20 +231,22 @@ function render(c){
       var jm=jaiminiInfo(c),ak=jm.list[0],amk=jm.list[1];
       return '<div class="fact"><span>'+K("Ātmakāraka (AK)","ಆತ್ಮಕಾರಕ (AK)")+'</span><b>'+gn(ak.k)+' ('+dms(ak.deg)+')</b></div>'+
         '<div class="fact"><span>'+K("Amātyakāraka (AmK)","ಅಮಾತ್ಯಕಾರಕ (AmK)")+'</span><b>'+gn(amk.k)+'</b></div>'+
-        '<div class="fact"><span>'+K("Ārūḍha Lagna (AL)","ಆರೂಢ ಲಗ್ನ (AL)")+'</span><b>'+rn(jm.al)+'</b></div>'+
-        '<div class="fact"><span>'+K("Upapada Lagna (UL)","ಉಪಪದ ಲಗ್ನ (UL)")+'</span><b>'+rn(jm.ul)+'</b></div>';
+        (tuOf(c)?'':'<div class="fact"><span>'+K("Ārūḍha Lagna (AL)","ಆರೂಢ ಲಗ್ನ (AL)")+'</span><b>'+rn(jm.al)+'</b></div>'+
+        '<div class="fact"><span>'+K("Upapada Lagna (UL)","ಉಪಪದ ಲಗ್ನ (UL)")+'</span><b>'+rn(jm.ul)+'</b></div>');
     })()+'</div>';
-  h+='<div class="btns noprint"><button class="btn ghost sm" data-print="1">'+t("print")+'</button>'+
-    '<button class="btn ghost sm" data-nudge="-60" title="'+K("Subtract 1 minute","1 ನಿಮಿಷ ಹಿಂದಕ್ಕೆ")+'">−1m</button>'+
+  h+='<div class="btns noprint"><button class="btn ghost sm" data-print="1">'+ico("print")+"<span class=\"lb\">"+t("print")+"</span>"+'</button>'+
+    (tuOf(c)?'':'<button class="btn ghost sm" data-nudge="-60" title="'+K("Subtract 1 minute","1 ನಿಮಿಷ ಹಿಂದಕ್ಕೆ")+'">−1m</button>'+
     '<button class="btn ghost sm" data-nudge="-10" title="'+K("Subtract 10 seconds","10 ಸೆಕೆಂಡ್ ಹಿಂದಕ್ಕೆ")+'">−10s</button>'+
     '<button class="btn ghost sm" data-nudge="10" title="'+K("Add 10 seconds","10 ಸೆಕೆಂಡ್ ಮುಂದಕ್ಕೆ")+'">+10s</button>'+
-    '<button class="btn ghost sm" data-nudge="60" title="'+K("Add 1 minute","1 ನಿಮಿಷ ಮುಂದಕ್ಕೆ")+'">+1m</button></div></div>';
+    '<button class="btn ghost sm" data-nudge="60" title="'+K("Add 1 minute","1 ನಿಮಿಷ ಮುಂದಕ್ಕೆ")+'">+1m</button>')+'</div></div>';
 
+  if(TU)h+=tuWarnHtml(i);else{
   h+='<div class="charts-perm" data-jsec="charts">';
   h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h2 style="margin:0">'+t("charts")+'</h2><div class="seg noprint" id="styleSeg"><button data-s="north"'+(chartStyle==="north"?' class="on"':'')+'>'+t("north")+'</button><button data-s="south"'+(chartStyle==="south"?' class="on"':'')+'>'+t("south")+'</button></div></div>';
   h+='<div id="chartsBox">'+chartsHtml(c)+'</div><div id="drishtiBox">'+drishtiHtml(c)+'</div>';
   h+='<p class="note">'+t("chart_note")+'</p></div></div>';
 
+  }
   /* Left-to-right selectable feature tabs for Jyotisha */
   var JSECS=[
     ["grahas",t("graha_positions")],
@@ -253,12 +258,13 @@ function render(c){
     ["predict",K("Predictions","ಭವಿಷ್ಯ")],
     ["all",K("All (Full View)","ಎಲ್ಲವೂ (ಪೂರ್ಣ)")]
   ];
+  if(TU)JSECS=JSECS.filter(function(x){return ["bhava","ashtakavarga","yogas","predict"].indexOf(x[0])<0});
   var validKeys=JSECS.map(function(x){return x[0]});
   if(validKeys.indexOf(jSubTab)<0)jSubTab="grahas";
 
   h+='<div class="jtabs-wrap noprint"><div class="jtabs" id="jSubTabs" role="tablist">';
   JSECS.forEach(function(s){
-    h+='<button type="button" role="tab" data-jt="'+s[0]+'" class="'+(jSubTab===s[0]?'on':'')+'">'+esc(s[1])+'</button>';
+    h+='<button type="button" role="tab" data-jt="'+s[0]+'" class="'+(jSubTab===s[0]?'on':'')+'">'+ico(s[0])+'<span class="lb">'+esc(s[1])+'</span></button>';
   });
   h+='</div></div>';
 
@@ -269,15 +275,15 @@ function render(c){
 
   h+='<div class="jsec'+secOpen("avakahada")+'" data-jsec="avakahada">'+avakahadaCard(c)+'</div>';
 
-  h+='<div class="jsec'+secOpen("bhava")+'" data-jsec="bhava">'+bhavaCuspCard(c)+'</div>';
+  if(!TU)h+='<div class="jsec'+secOpen("bhava")+'" data-jsec="bhava">'+bhavaCuspCard(c)+'</div>';
 
   h+='<div class="jsec'+secOpen("dasha")+'" data-jsec="dasha">';
   h+='<div class="card"><h2>'+t("dasha_title")+'</h2><div id="dashaBox">'+dashaHtml(c,dashaSel)+'</div><p class="note">'+t("dasha_note")+'</p></div></div>';
 
-  h+='<div class="jsec'+secOpen("ashtakavarga")+'" data-jsec="ashtakavarga">'+ashtakavargaCard(c)+'</div>';
+  if(!TU)h+='<div class="jsec'+secOpen("ashtakavarga")+'" data-jsec="ashtakavarga">'+ashtakavargaCard(c)+'</div>';
 
-  h+='<div class="jsec'+secOpen("yogas")+'" data-jsec="yogas">'+yogaDoshaCard(c)+'</div>';
-  h+='<div class="jsec'+secOpen("predict")+'" data-jsec="predict">'+predictCard(c)+'</div>';
+  if(!TU)h+='<div class="jsec'+secOpen("yogas")+'" data-jsec="yogas">'+yogaDoshaCard(c)+'</div>';
+  if(!TU)h+='<div class="jsec'+secOpen("predict")+'" data-jsec="predict">'+predictCard(c)+'</div>';
 
   $("#result").innerHTML=h;bindPredict();
 

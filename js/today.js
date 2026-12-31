@@ -169,6 +169,7 @@ function personalCard(c,X){
   if(!N){
     return h+'<p class="muted">'+K("Calculate a horoscope or pick a saved profile to see how today's planets affect it.","ಇಂದಿನ ಗ್ರಹಗಳ ಪ್ರಭಾವ ನೋಡಲು ಜಾತಕ ಲೆಕ್ಕಿಸಿ ಅಥವಾ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ.")+'</p><button class="btn sm" id="goChart">'+K("Go to Jyotisha","ಜ್ಯೋತಿಷ್ಯಕ್ಕೆ ಹೋಗಿ")+'</button></div>';
   }
+  if(tuOf(N))return h+'<p class="muted">'+esc(N.inp.name||t("horoscope"))+' · '+K("birth time unknown","ಜನ್ಮ ಸಮಯ ಗೊತ್ತಿಲ್ಲ")+'</p><p>'+K("The personal reading and the personal hours need the Lagna, which needs the birth time. Add the time in the Jyotisha tab (Birth details) to see it. The panchanga and the hour-by-hour timings above/below are general and still apply.","ವೈಯಕ್ತಿಕ ಫಲ ಮತ್ತು ವೈಯಕ್ತಿಕ ಗಂಟೆಗಳಿಗೆ ಲಗ್ನ ಬೇಕು, ಅದಕ್ಕೆ ಜನ್ಮ ಸಮಯ ಬೇಕು. ಜ್ಯೋತಿಷ್ಯ ಟ್ಯಾಬ್‌ನ ಜನ್ಮ ವಿವರಗಳಲ್ಲಿ ಸಮಯ ಸೇರಿಸಿ. ಪಂಚಾಂಗ ಮತ್ತು ಗಂಟೆ ಗಂಟೆಯ ಸಾಮಾನ್ಯ ಸಮಯಗಳು ಈಗಲೂ ಅನ್ವಯಿಸುತ್ತವೆ.")+'</p></div>';
   var asN=signOf(N.asc),moN=signOf(N.g.Mo.lon),info={},good=0;
   ORDER.forEach(function(k){
     var s=signOf(c.g[k].lon),hm=((s-moN+12)%12)+1,hl=((s-asN+12)%12)+1,ok=GOOD_MOON[k].indexOf(hm)>-1;
@@ -508,7 +509,7 @@ function renderToday(){
   /* effect on natal chart */
   var X={jd:jd,tz:tz,lat:lat,lon:lon,mode:mode,isToday:isToday&&basis==='n'};
   h+=personalCard(c,X);
-  if(typeof hourlyCard==="function")h+=hourlyCard(Y,Mo,Dd,lat,lon,tz,isToday?Date.now()/86400000+2440587.5:(hasT?jd:null),todayNatal());
+  if(typeof hourlyCard==="function")h+=hourlyCard(Y,Mo,Dd,lat,lon,tz,isToday?Date.now()/86400000+2440587.5:(hasT?jd:null),tuOf(todayNatal())?null:todayNatal());
   h+=roadmapCard(c,X);
   $("#todayOut").innerHTML=h;
   if(typeof hourlyScrollNow==="function")hourlyScrollNow();

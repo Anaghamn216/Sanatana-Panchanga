@@ -1,0 +1,112 @@
+/* Sanatana Panchanga v16.0 — unknown birth time, DST note, print fixes, icons, Purushartha.
+   Loaded after theme.css; uses only the tokens defined there. */
+
+/* ---------- birth-time / DST notes ---------- */
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;font-weight:600;cursor:pointer}
+label.chk input[type="checkbox"]{width:22px;height:22px;flex:none;accent-color:var(--accent-c,var(--accent));margin:0}
+.tuNote,.dstNote{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--warning,#a87528);background:var(--surface-2,var(--soft));border-radius:8px;font-size:13px;line-height:1.45;color:var(--text-2,var(--muted))}
+.tuNote[hidden],.dstNote[hidden]{display:none}
+.tuCard{border-left:4px solid var(--warning,#a87528)!important}
+.tuCard p{margin:.4em 0}
+
+/* ---------- print: never print overlays, popups, toasts or the privacy notice ---------- */
+@media print{
+  #consent,#welcome,.ptoast,#pmUndoToast,.demo-bar,.sheet,.tuNote.noprint,.dstNote,.pvbox,.pr-det{display:none!important}
+  body.pp-mode>*:not(#purPrint){display:none!important}
+}
+
+/* ---------- round inline SVG icon set ---------- */
+.ico{width:20px;height:20px;flex:none;vertical-align:-4px;stroke:currentColor;fill:none;pointer-events:none}
+.tabs button,.jtabs button,.puPillars button,.hfSeg button,.btn,.hbtn,.langsw button,.seg button,#tPrev,#tNext{min-height:44px;min-width:44px;touch-action:manipulation}
+.tabs button,.jtabs button,.puPillars button,.hfSeg button,.btn.sm,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tabs button .ico{width:18px;height:18px}
+.lb{min-width:0}
+.hbtn,.langsw button,#tPrev,#tNext{display:inline-flex;align-items:center;justify-content:center}
+/* clear active state: ring + underline marker, not colour alone */
+.tabs button.on,.jtabs button.on,.puPillars button.on,.hfSeg button.on{font-weight:700;box-shadow:inset 0 -3px 0 var(--tab-act-line,var(--accent))}
+.tabs button:focus-visible,.jtabs button:focus-visible,.puPillars button:focus-visible,.hfSeg button:focus-visible,.btn:focus-visible{outline:3px solid var(--accent-c,var(--accent));outline-offset:2px}
+/* narrow phones: tabs scroll inside their own row, the page never scrolls sideways */
+@media(max-width:480px){
+  .tabs button{flex:1 1 0;flex-direction:column;gap:2px;padding:6px 2px;font-size:11.5px;min-height:48px}
+  .tabs button .lb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .tabs button .ico{width:20px;height:20px}
+  .jtabs button,.puPillars button{padding:8px 12px}
+}
+html,body{max-width:100%;overflow-x:hidden}
+.jtabs-wrap{max-width:100%}
+
+/* ---------- Purushartha ---------- */
+.puPillars{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 8px;margin:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.puPillars::-webkit-scrollbar{display:none}
+.puPillars button{flex:none;border:1px solid var(--tab-border,var(--border));background:var(--tab-bg,var(--surface-2));color:var(--tab-text,var(--text-1));border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.puPillars button.on{background:var(--tab-act-bg,var(--primary));color:var(--tab-act-text,var(--on-primary));border-color:transparent}
+.hfSeg{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+.hfSeg button{border:0;background:transparent;color:var(--text-1);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.hfSeg button.on{background:var(--tab-act-bg,var(--primary));color:var(--tab-act-text,var(--on-primary))}
+.puCard{margin-top:12px;border-left:4px solid var(--accent-c,var(--accent))}
+.puCard h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.puCard ul{margin:.3em 0 .6em;padding-left:1.2em}
+.puCard li{margin:.25em 0;line-height:1.5;overflow-wrap:anywhere}
+.puTag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent-soft,var(--surface-2));color:var(--accent-ink,var(--text-1));border:1px solid var(--border)}
+.puRem{margin:8px 0;padding:8px 12px;border:1px dashed var(--border-strong,var(--border));border-radius:10px;background:var(--surface-2)}
+.puRem summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.puWhy{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-2);color:var(--text-2,var(--muted));font-size:13px;line-height:1.5}
+.hfDisc{font-size:12.5px;line-height:1.5;color:var(--text-2,var(--muted));margin:8px 0 0}
+.puCard table,.puCard .tw{max-width:100%}
+.puCard,.card{overflow-wrap:anywhere}
+
+/* ---------- print: Purushartha (A4, light, no cut cards) ---------- */
+#purPrint{display:none}
+@page purpage{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important;color:#111!important}
+  #purPrint{display:block;page:purpage;color:#111;background:#fff;font-size:11pt;line-height:1.45}
+  #purPrint *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+  #purPrint .card,#purPrint .puCard{break-inside:avoid;page-break-inside:avoid;border:1px solid #bbb!important;border-radius:6px;margin:0 0 8px;padding:8px 10px}
+  #purPrint .puPrintHdr{border-bottom:2px solid #333;margin-bottom:10px;padding-bottom:6px}
+  #purPrint .puPrintHdr h1{font-size:17pt;margin:0 0 4px}
+  #purPrint .puPrintH2{font-size:14pt;margin:14px 0 6px;break-before:page;page-break-before:always;break-after:avoid}
+  #purPrint .puPrintPillar:first-of-type .puPrintH2{break-before:auto;page-break-before:auto}
+  #purPrint .puPrintH3{font-size:12pt;margin:10px 0 4px;break-after:avoid;border-bottom:1px solid #999}
+  #purPrint details{display:block}#purPrint details>*{display:block}
+  #purPrint .noprint,#purPrint .btns,#purPrint button{display:none!important}
+  #purPrint h2,#purPrint h3{break-after:avoid}
+  #purPrint .hfGrid{display:block}
+  #purPrint .puPrintDisc{font-size:9.5pt}
+}
+
+/* ---------- phone tab bar: icon over label, whole label visible (overrides earlier circular pills) ---------- */
+@media(max-width:560px){
+  #tabs.tabs{gap:3px!important;padding:4px!important;overflow-x:visible!important}
+  #tabs.tabs button{flex:1 1 0!important;min-width:0!important;border-radius:16px!important;flex-direction:column!important;gap:2px!important;padding:6px 1px 5px!important;min-height:52px!important;font-size:10.5px!important;line-height:1.15!important;letter-spacing:0!important}
+  #tabs.tabs button .lb{display:block;max-width:100%;overflow:visible;text-overflow:clip;white-space:nowrap}
+  #tabs.tabs button .ico{width:20px;height:20px}
+}
+@media(max-width:400px){#tabs.tabs button{font-size:10px!important}}
+@media(max-width:340px){#tabs.tabs button{font-size:9px!important}}
+.puMore{margin:8px 0}.puMore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent-ink,var(--text-1))}
+@media print{.puMore{display:none!important}#purPrint .hfGrid{display:block!important}#purPrint .hfBox,#purPrint .hfGrid>*{break-inside:avoid;margin:0 0 5px}}
+@media print{
+  #purPrint{font-size:9.5pt;line-height:1.35}
+  #purPrint .hfGrid{display:grid!important;grid-template-columns:1fr 1fr;gap:5px}
+  #purPrint .hfGrid>*:nth-child(n+5){display:none!important}
+  #purPrint .puCard{padding:6px 8px}
+  #purPrint .puCard h2{font-size:12pt;margin:0 0 3px}
+  #purPrint .puCard p{margin:2px 0}
+  #purPrint .puRem,#purPrint .puWhy{margin:4px 0;padding:4px 6px}
+}
+.avatar{min-width:44px;min-height:44px}
+.langsw button{min-height:44px!important;min-width:44px}
+
+/* ---------- Moon of the day: always a night-sky card with light text, in light AND dark themes ---------- */
+html:root[data-theme] .card.moonCard{
+  background:#1C1B2B!important;color:#F3EFE7!important;border:1px solid #3a3860!important;
+  --text-1:#F3EFE7;--text-2:#C9C3D8;--ink:#F3EFE7;--muted:#C9C3D8;--border:#3d3a58;--line:#3d3a58;
+  --surface:#242236;--surface-2:#242236;--soft:#242236;--field:#11111D;--accent:#E3BD72;--accent-c:#E3BD72;--accent-ink:#F3E2B8;
+}
+html:root[data-theme] .moonCard h2,html:root[data-theme] .moonCard h3,html:root[data-theme] .moonCard b,html:root[data-theme] .moonCard .mnPhase{color:#FFF3D6!important;-webkit-text-fill-color:currentColor}
+html:root[data-theme] .moonCard .sech{color:#FFCF70!important}
+html:root[data-theme] .moonCard .muted,html:root[data-theme] .moonCard small,html:root[data-theme] .moonCard .sub{color:#C9C3D8!important}
+html:root[data-theme] .moonCard .fact{background:#242236!important;border:1px solid #3d3a58!important}
+html:root[data-theme] .moonCard .fact span{color:#B8B1D8!important}
+html:root[data-theme] .moonCard .fact b{color:#FFFFFF!important}

@@ -1,5 +1,19 @@
 # Changelog
 
+## v16.0 — Purushartha, unknown birth time, round icons, A4 print
+- New **Purushartha / ಪುರುಷಾರ್ಥ** tab (replaces the Health & Finance tab; Health & Finance is kept unchanged inside it). Dharma, Artha, Kama and Moksha, each with four sub-tabs including a Timeline. Readings show chart factors, dasha and transit periods, positives, challenges, precautions, practical guidance, optional free or low-cost remedies and why the reading appears. Marriage matching stays in the Matching tab (a link is provided).
+- **Print / Save as PDF** for the whole Purushartha tab: A4, light background, birth details, ayanamsa, date and disclaimer.
+- Fix: the birth time is no longer pre-filled with 06:00 (also on Reset). New "unknown / approximate" option; time-dependent results (Lagna, houses, divisional charts, predictions, Purushartha) are hidden with a notice; QR creation is blocked for an unknown-time default profile.
+- Fix: a manual UTC offset now shows a daylight-saving reminder.
+- Fix: printing with the privacy notice open no longer repeats the notice on every page; pop-ups and toasts are not printed.
+- Fix: "Erase all my data" and "Withdraw consent" now also clear the saved widget place.
+- Fix: the "Moon of the day" card had pale text on a light background in the light theme (phase name, illumination, moon age, sign, nakshatra and week strip were almost invisible). It is now a night-sky card with light text in every theme and palette.
+- One round inline SVG icon set on main tabs, sub-tabs and main buttons; labels kept; 44 px touch targets; icon-only buttons have aria-labels.
+- Privacy notice v1.2 (in-app and `privacy.html`, English and Kannada) now mentions the unknown-time choice, the widget place and on-device Purushartha. No new data is collected and nothing is sent anywhere, so users are not asked for consent again.
+- Added `tests/` (calculations and end-to-end flows) and the `.github/workflows/pages.yml` deploy workflow runs the calculation tests.
+- Service worker v16.0.0 caches the new files (`css/v16.css`, `js/icons.js`, `js/pu-data.js`, `js/purushartha.js`). What's new keeps v16.0 and v15.5.
+- Not changed: all calculations. Proposed safe-wording changes for the existing Health & Finance text are waiting for approval (see `WORDING-CHANGES-PROPOSED.md`).
+
 ## v15.5.5
 - Fix: text, sub-tabs and welcome screen were invisible after switching light/dark or choosing another palette. Every palette now gets a complete colour set in both themes.
 - Header, welcome screen, tabs, sub-tabs, inputs, tables and popups verified for contrast in all 12 palettes x light/dark.

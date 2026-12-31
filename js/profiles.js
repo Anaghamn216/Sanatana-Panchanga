@@ -2,11 +2,14 @@
 "use strict";
 /* ---------- forms ---------- */
 function readFields(p,ayanId){
-  var d=$("#"+p+"date").value.split("-"),tm=$("#"+p+"time").value.split(":");
-  if(d.length<3||tm.length<2)throw new Error(t("err_dt"));
+  var d=$("#"+p+"date").value.split("-"),tv=$("#"+p+"time").value,tm=tv.split(":");
+  var ck=$("#"+p+"timeUnk"),noTime=!tv&&!!ck;           /* only the main form may leave the time empty */
+  if(d.length<3||(!noTime&&tm.length<2))throw new Error(t("err_dt"));
+  if(noTime)tm=["12","00","00"];                         /* unknown time: calculated for 12:00 noon, Lagna/houses hidden */
   var o={name:$("#"+p+"name").value.trim(),y:+d[0],mo:+d[1],d:+d[2],hh:+tm[0],mm:+tm[1],ss:tm[2]?+tm[2]:0,
     lat:parseFloat($("#"+p+"lat").value),lon:parseFloat($("#"+p+"lon").value),tz:parseFloat($("#"+p+"tz").value),ayan:$("#"+ayanId).value,
     gender:($("#"+p+"gender")||{value:""}).value,cat:($("#"+p+"pcat")||{value:"family"}).value};
+  if(ck){if(noTime)o.tu=1;else if(ck.checked)o.ta=1}
   if([o.lat,o.lon,o.tz].some(isNaN))throw new Error(t("err_coords"));
   if(o.y<1900||o.y>2150)throw new Error(t("err_year"));
   if(Math.abs(o.lat)>66)throw new Error(t("err_lat"));
@@ -16,7 +19,14 @@ function fillFields(p,o){
   function z(n){return n<10?"0"+n:n}
   $("#"+p+"name").value=o.name||"";
   $("#"+p+"date").value=o.y+"-"+z(o.mo)+"-"+z(o.d);
-  $("#"+p+"time").value=z(o.hh)+":"+z(o.mm)+(o.ss?":"+z(o.ss):"");
+  $("#"+p+"time").value=o.tu?"":z(o.hh)+":"+z(o.mm)+(o.ss?":"+z(o.ss):"");
+  var ck=$("#"+p+"timeUnk");if(ck){ck.checked=!!(o.tu||o.ta);tuSync()}
+  if(!ck&&$("#"+p+"time")){
+    var tn=$("#"+p+"tuNote2"),row=$("#"+p+"time").closest(".row2");
+    if(!tn&&row){tn=document.createElement("p");tn.id=p+"tuNote2";tn.className="note tuNote";row.parentNode.insertBefore(tn,row.nextSibling)}
+    if(o.tu||o.ta){$("#"+p+"time").value="12:00"}
+    if(tn){tn.hidden=!(o.tu||o.ta);tn.textContent=(o.tu||o.ta)?K("This profile has no reliable birth time: 12:00 noon is used. Moon-based points (the 36 guṇas) are usually fine, but Lagna-based checks such as Manglik from Lagna are approximate.","ಈ ಪ್ರೊಫೈಲ್‌ಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಜನ್ಮ ಸಮಯ ಇಲ್ಲ: ಮಧ್ಯಾಹ್ನ 12:00 ಬಳಸಲಾಗಿದೆ. ಚಂದ್ರ ಆಧಾರಿತ ಅಂಶಗಳು (36 ಗುಣ) ಸಾಮಾನ್ಯವಾಗಿ ಸರಿ; ಆದರೆ ಲಗ್ನದಿಂದ ಮಂಗಳ ದೋಷದಂತಹ ಲಗ್ನ ಆಧಾರಿತ ಪರಿಶೀಲನೆಗಳು ಅಂದಾಜು."):""}
+  }
   $("#"+p+"lat").value=o.lat;$("#"+p+"lon").value=o.lon;$("#"+p+"tz").value=o.tz;
   var ge=$("#"+p+"gender");if(ge)ge.value=o.gender||"";
   var ct=$("#"+p+"pcat");if(ct)ct.value=o.cat||"family";
@@ -142,7 +152,7 @@ function drawProfiles(){
       if(!p.meta)enrichProfile(p);
       var m=p.meta,ini=firstGlyph(p.name||"?").toUpperCase();
       var z=function(n){return n<10?"0"+n:n};
-      var dtStr=z(p.d)+"-"+z(p.mo)+"-"+p.y+" · "+z(p.hh)+":"+z(p.mm);
+      var dtStr=z(p.d)+"-"+z(p.mo)+"-"+p.y+" · "+(p.tu?K("time unknown","ಸಮಯ ಗೊತ್ತಿಲ್ಲ"):z(p.hh)+":"+z(p.mm)+(p.ta?K(" (approx.)"," (ಅಂದಾಜು)"):""));
       var plName=K(p.placeEn||"",p.placeKn||"");
       var isDef=!!(p.uid&&p.uid===store("jd-default"));
       var badges=(isDef?'<span class="pbadge dflt">⌂ '+t("is_default")+'</span>':'')+'<span class="pbadge cat">'+esc(catLabel(p.cat||"family"))+'</span>';

@@ -3,7 +3,7 @@
 /* ---------- matching reset ---------- */
 if($("#mResetBtn"))$("#mResetBtn").onclick=function(){
   ["g-","b-"].forEach(function(p){
-    $("#"+p+"load").value="";$("#"+p+"name").value="";$("#"+p+"date").value="";$("#"+p+"time").value="06:00";
+    $("#"+p+"load").value="";$("#"+p+"name").value="";$("#"+p+"date").value="";$("#"+p+"time").value="";
     $("#"+p+"city").value=0;applyCityTo(p);$("#"+p+"gotra").value="";
   });
   $("#m-ayan").value="lahiri";$("#merr").textContent="";$("#matchOut").innerHTML="";lastMatch=null;

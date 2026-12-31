@@ -5,7 +5,7 @@
 /* ---------- gender / reset ---------- */
 function genderName(g){return g==="m"?t("g_male"):(g==="f"?t("g_female"):(g==="o"?t("g_other"):""))}
 if($("#resetBtn"))$("#resetBtn").onclick=function(){
-  $("#name").value="";$("#date").value="";$("#time").value="06:00:00";
+  $("#name").value="";$("#date").value="";$("#time").value="";if($("#timeUnk"))$("#timeUnk").checked=false;tuSync();
   $("#city").value=0;applyCityTo("");$("#ayan").value="lahiri";$("#gender").value="";
   if($("#pcat"))$("#pcat").value="family";
   $("#err").textContent="";

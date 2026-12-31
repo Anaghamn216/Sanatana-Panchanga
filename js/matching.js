@@ -30,7 +30,7 @@ function renderMatch(M){
   var h='<div class="card"><div class="score"><span class="muted">'+t("total")+'</span><big>'+fnum(R.total)+'<small style="font-size:22px;color:var(--muted)"> / 36</small></big><div class="lvl '+lvl+'">'+t("lvl_"+lvl)+'</div>';
   if(R.effective!==R.total)h+='<p class="muted" style="margin:8px 0 0">'+t("eff_score")+': <b>'+fnum(R.effective)+' / 36</b> — '+t("lvl_"+effLvl)+'</p>';
   h+='</div><div class="facts" style="margin-top:8px">'+personSummary(t("groom"),M.G,R,true)+personSummary(t("bride"),M.B,R,false)+'</div>';
-  h+='<div class="btns noprint"><button class="btn ghost sm" data-print="1">'+t("print")+'</button></div></div>';
+  h+='<div class="btns noprint"><button class="btn ghost sm" data-print="1">'+ico("print")+"<span class=\"lb\">"+t("print")+"</span>"+'</button></div></div>';
   /* koota table */
   h+='<div class="card"><h2>'+t("match_title")+'</h2><div class="scroll"><table><tr><th>'+t("th_koota")+'</th><th>'+t("th_score")+'</th><th></th><th>'+t("th_reason")+'</th></tr>';
   KEYS.forEach(function(k){

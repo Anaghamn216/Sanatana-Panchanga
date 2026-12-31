@@ -275,12 +275,13 @@ function renderHealth(){
   if(HF.sel===""){l.forEach(function(p,i){if(pKey(p)===k0)ai=i})}else ai=+HF.sel;
   if(HF.sel===""&&ai<0&&N)opts+='<option value="" selected>'+esc(N.inp.name||t("horoscope"))+' · '+K("current chart","ಪ್ರಸ್ತುತ ಜಾತಕ")+'</option>';
   l.forEach(function(p,i){opts+='<option value="'+i+'"'+(i===ai?' selected':'')+'>'+esc(p.name||t("unnamed"))+' ('+p.d+'-'+p.mo+'-'+p.y+')</option>'});
-  var head='<div class="card"><h2>'+K("Health & Finance","ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು")+'</h2><div class="hfBar"><div><label for="hfProf">'+K("Profile","ಪ್ರೊಫೈಲ್")+'</label><select id="hfProf"'+(opts?'':' disabled')+'>'+(opts||'<option>'+K("No profile yet","ಪ್ರೊಫೈಲ್ ಇಲ್ಲ")+'</option>')+'</select></div>'+
-    '<div class="hfSeg" role="tablist"><button type="button" data-v="health" class="'+(HF.view==="health"?"on":"")+'">'+K("Health","ಆರೋಗ್ಯ")+'</button><button type="button" data-v="finance" class="'+(HF.view==="finance"?"on":"")+'">'+K("Finance","ಹಣಕಾಸು")+'</button></div></div>'+
+  var head='<div class="card"><h2>'+K("Health & Finance","ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು")+'</h2><div class="hfBar">'+(HF.hosted?'':'<div><label for="hfProf">'+K("Profile","ಪ್ರೊಫೈಲ್")+'</label><select id="hfProf"'+(opts?'':' disabled')+'>'+(opts||'<option>'+K("No profile yet","ಪ್ರೊಫೈಲ್ ಇಲ್ಲ")+'</option>')+'</select></div>')+
+    '<div class="hfSeg" role="tablist"><button type="button" data-v="health" class="'+(HF.view==="health"?"on":"")+'">'+ico("health")+'<span class="lb">'+K("Health","ಆರೋಗ್ಯ")+'</span></button><button type="button" data-v="finance" class="'+(HF.view==="finance"?"on":"")+'">'+ico("finance")+'<span class="lb">'+K("Finance","ಹಣಕಾಸು")+'</span></button></div></div>'+
     '<p class="hfDisc">'+K("Traditional Jyotisha and Āyurvedic lifestyle guidance for reflection. It is not medical, legal or financial advice. For any health concern please consult a qualified doctor or vaidya, and a licensed adviser for money decisions.","ಇದು ಸಾಂಪ್ರದಾಯಿಕ ಜ್ಯೋತಿಷ್ಯ ಮತ್ತು ಆಯುರ್ವೇದ ಜೀವನಶೈಲಿ ಮಾರ್ಗದರ್ಶನ, ಚಿಂತನೆಗಾಗಿ ಮಾತ್ರ. ಇದು ವೈದ್ಯಕೀಯ, ಕಾನೂನು ಅಥವಾ ಹಣಕಾಸು ಸಲಹೆ ಅಲ್ಲ. ಆರೋಗ್ಯ ಸಮಸ್ಯೆಗೆ ಅರ್ಹ ವೈದ್ಯರನ್ನು ಅಥವಾ ವೈದ್ಯರನ್ನು, ಹಣದ ನಿರ್ಧಾರಕ್ಕೆ ಪರವಾನಗಿ ಪಡೆದ ಸಲಹೆಗಾರರನ್ನು ಕಾಣಿ.")+'</p></div>';
   var c=null,body="";
   try{c=hfChart()}catch(e){c=null}
-  if(!c){
+  if(c&&tuOf(c)){body=tuWarnHtml(c.inp)}
+  else if(!c){
     body='<div class="card"><p>'+K("Calculate a horoscope in the Jyotisha tab or save a profile, then come back here.","ಜ್ಯೋತಿಷ್ಯ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಜಾತಕ ಲೆಕ್ಕಿಸಿ ಅಥವಾ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ, ನಂತರ ಇಲ್ಲಿಗೆ ಬನ್ನಿ.")+'</p></div>';
   }else{
     try{body=HF.view==="finance"?hfFinance(c):hfHealth(c)}catch(e){body='<div class="card"><p>'+esc(K("Could not read this chart.","ಈ ಜಾತಕವನ್ನು ಓದಲಾಗಲಿಲ್ಲ."))+'</p></div>'}

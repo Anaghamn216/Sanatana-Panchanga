@@ -25,11 +25,11 @@ function applyStatic(){
 function setLang(l){
   lang=l;store("jd-lang",l);var _pt=document.getElementById("pmUndoToast");if(_pt)_pt.classList.remove("on");document.title=K("Sanatana Panchanga – Our Panchanga · Our Jyotisha","ಸನಾತನ ಪಂಚಾಂಗ – ನಮ್ಮ ಪಂಚಾಂಗ · ನಮ್ಮ ಜ್ಯೋತಿಷ್ಯ");
   ["","t-","g-","b-"].forEach(function(p){fillCities($("#"+p+"city"))});
-  fillGotra();applyStatic();
+  fillGotra();applyStatic();v16Static();
   drawProfiles();fillProfileSelects();drawLearn();drawQR();
   if(current)render(current);else showEmpty();
   if(activeTab==="today")renderToday();
-  if(activeTab==="health"&&typeof renderHealth==="function")renderHealth();
+  if(activeTab==="health"&&typeof renderPurushartha==="function")renderPurushartha();
   if(lastMatch)renderMatch(lastMatch);
   if(lastPriv)showPrivate(lastPriv.tk,lastPriv.role,false);
   if(demoOn)renderDemoStep(demoStep);
@@ -239,16 +239,28 @@ function userGuideHtml(){
     [K("5. Private QR Matching & Default Profile","5. ಖಾಸಗಿ QR ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಮುಖ್ಯ ಪ್ರೊಫೈಲ್"),K("Mark one profile ⌂ Default. Its QR carries the full Kundali, scrambled; the scanner sees only the match results.","ಒಂದು ಪ್ರೊಫೈಲ್ ಅನ್ನು ⌂ ಮುಖ್ಯ ಮಾಡಿ. ಅದರ QR ನಲ್ಲಿ ಪೂರ್ಣ ಕುಂಡಲಿ ಮರೆಮಾಡಿ ಇರುತ್ತದೆ; ಸ್ಕ್ಯಾನ್ ಮಾಡುವವರಿಗೆ ಹೊಂದಾಣಿಕೆ ಫಲಿತಾಂಶ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.")],
     [K("6. Year Predictions","6. ವರ್ಷ ಭವಿಷ್ಯ"),K("Jyotisha → Predictions: choose a year for a reading based on your Daśā and transits.","ಜ್ಯೋತಿಷ್ಯ → ಭವಿಷ್ಯ: ವರ್ಷ ಆರಿಸಿ; ನಿಮ್ಮ ದಶೆ ಮತ್ತು ಗೋಚಾರದ ಆಧಾರದ ಭವಿಷ್ಯ ಓದಿ.")],
     [K("7. Privacy & Contact","7. ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ"),K("Bottom of Settings: export, erase or withdraw consent, read the privacy notice, and contact the developer.","ಸೆಟ್ಟಿಂಗ್ಸ್ ಕೆಳಗೆ: ರಫ್ತು, ಅಳಿಸಿ, ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ, ಗೌಪ್ಯತಾ ಸೂಚನೆ ಓದಿ ಮತ್ತು ಡೆವಲಪರ್ ಸಂಪರ್ಕಿಸಿ.")],
+    [K("9. Purushartha","9. ಪುರುಷಾರ್ಥ"),K("Purushartha tab: pick a saved profile, then Dharma, Artha, Kama, Moksha or Health & Finance. Each reading shows the chart factors, dasha and transit periods, positives, challenges, precautions and guidance. Use Print / Save as PDF for the full tab. Birth time unknown? Leave it empty; time-dependent results stay hidden.","ಪುರುಷಾರ್ಥ ಟ್ಯಾಬ್: ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಆರಿಸಿ, ನಂತರ ಧರ್ಮ, ಅರ್ಥ, ಕಾಮ, ಮೋಕ್ಷ ಅಥವಾ ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು. ಪ್ರತಿ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಜಾತಕ ಅಂಶಗಳು, ದಶಾ ಮತ್ತು ಸಂಚಾರ ಅವಧಿಗಳು, ಧನಾತ್ಮಕ, ಸವಾಲು, ಮುನ್ನೆಚ್ಚರಿಕೆ ಮತ್ತು ಸಲಹೆ ಇರುತ್ತವೆ. ಪೂರ್ಣ ಟ್ಯಾಬ್‌ಗೆ ಮುದ್ರಿಸಿ / PDF ಬಳಸಿ. ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲವೇ? ಖಾಲಿ ಬಿಡಿ; ಸಮಯ ಆಧಾರಿತ ಫಲಿತಾಂಶಗಳು ಮರೆಯಾಗಿರುತ್ತವೆ.")],
     [K("8. Appearance & Offline Backup","8. ವಿನ್ಯಾಸ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್"),K("Customize Light/Dark mode, Blur & Solid glass opacity, Elastic Stretch motion, 12 color themes, and export/share profiles offline via JSON or URL link.","ಹಗಲು/ರಾತ್ರಿ ಮೋಡ್, ಮಸುಕು ಮತ್ತು ಘನತೆ (Blur & Solid), ಸ್ಟ್ರೆಚ್ ಪರಿಣಾಮ, 12 ಬಣ್ಣದ ಥೀಮ್‌ಗಳನ್ನು ಬದಲಿಸಿ ಮತ್ತು JSON ಅಥವಾ ಲಿಂಕ್ ಮೂಲಕ ಪ್ರೊಫೈಲ್ ಬ್ಯಾಕಪ್ ಮಾಡಿ.")]
   ];
   return '<div class="ug-box"><ul class="ug-list">'+items.map(function(it){
     return '<li><b>'+esc(it[0])+':</b> '+esc(it[1])+'</li>';
   }).join("")+'</ul></div>';
 }
-var APP_VERSION="v15.5";
+var APP_VERSION="v16.0";
 var whatsNewSelVal="";
 function whatsNewDetailsHtml(val){
   if(!val)return "";
+  if(val==="v160"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Purushartha tab","ಪುರುಷಾರ್ಥ ಟ್ಯಾಬ್")+':</b> '+K("The Health & Finance tab is now Purushartha with Dharma (education, exams, mentors), Artha (career, jobs, income), Kama (relationship, marriage, family) and Moksha (inclination, sadhana, pilgrimage), each with a Timeline. Health & Finance sits inside it, unchanged. Every reading lists the chart factors used, dasha and transit periods, positives, challenges, precautions, practical guidance, optional free remedies and why it appears. For matching, it links to the Matching tab.","ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು ಟ್ಯಾಬ್ ಈಗ ಪುರುಷಾರ್ಥ: ಧರ್ಮ (ವಿದ್ಯೆ, ಪರೀಕ್ಷೆ, ಗುರುಗಳು), ಅರ್ಥ (ವೃತ್ತಿ, ಉದ್ಯೋಗ, ಆದಾಯ), ಕಾಮ (ಸಂಬಂಧ, ವಿವಾಹ, ಕುಟುಂಬ) ಮತ್ತು ಮೋಕ್ಷ (ಒಲವು, ಸಾಧನೆ, ತೀರ್ಥಯಾತ್ರೆ), ಪ್ರತಿಯೊಂದಕ್ಕೂ ಕಾಲರೇಖೆ. ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು ಇದರೊಳಗೇ ಬದಲಾಗದೆ ಇದೆ. ಪ್ರತಿ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಬಳಸಿದ ಜಾತಕ ಅಂಶಗಳು, ದಶಾ ಮತ್ತು ಸಂಚಾರ ಅವಧಿಗಳು, ಧನಾತ್ಮಕ, ಸವಾಲು, ಮುನ್ನೆಚ್ಚರಿಕೆ, ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ, ಐಚ್ಛಿಕ ಉಚಿತ ಪರಿಹಾರ ಮತ್ತು ಕಾರಣ ಇರುತ್ತವೆ. ಹೊಂದಾಣಿಕೆಗೆ ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ಗೆ ಲಿಂಕ್ ಇದೆ.")+'</li>'+
+      '<li><b>'+K("Print / Save as PDF","ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ")+':</b> '+K("The whole Purushartha tab prints on A4 with birth details, ayanamsa, date and disclaimer.","ಪೂರ್ಣ ಪುರುಷಾರ್ಥ ಟ್ಯಾಬ್ ಜನ್ಮ ವಿವರ, ಅಯನಾಂಶ, ದಿನಾಂಕ ಮತ್ತು ಹಕ್ಕುತ್ಯಾಗದೊಂದಿಗೆ A4 ನಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Unknown birth time","ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ")+':</b> '+K("The time is no longer pre-filled. Leave it empty or tick “unknown / approximate”; results that need the exact time (Lagna, houses, divisional charts, predictions) are hidden with a clear note.","ಸಮಯ ಇನ್ನು ಮೊದಲೇ ತುಂಬಿರುವುದಿಲ್ಲ. ಖಾಲಿ ಬಿಡಿ ಅಥವಾ “ತಿಳಿದಿಲ್ಲ / ಅಂದಾಜು” ಗುರುತಿಸಿ; ನಿಖರ ಸಮಯ ಬೇಕಾದ ಫಲಿತಾಂಶಗಳು (ಲಗ್ನ, ಭಾವ, ವರ್ಗ ಕುಂಡಲಿ, ಭವಿಷ್ಯ) ಸ್ಪಷ್ಟ ಟಿಪ್ಪಣಿಯೊಂದಿಗೆ ಮರೆಯಾಗುತ್ತವೆ.")+'</li>'+
+      '<li><b>'+K("Daylight-saving note","ಹಗಲು ಉಳಿತಾಯ ಟಿಪ್ಪಣಿ")+':</b> '+K("Entering a UTC offset by hand now shows a reminder to use the offset in force at birth, including summer time.","UTC ಆಫ್‌ಸೆಟ್ ಕೈಯಾರೆ ನಮೂದಿಸಿದಾಗ ಜನನ ಸಮಯದಲ್ಲಿ ಜಾರಿಯಲ್ಲಿದ್ದ (ಬೇಸಿಗೆ ಸಮಯ ಸೇರಿ) ಆಫ್‌ಸೆಟ್ ಬಳಸಲು ಜ್ಞಾಪನೆ ಬರುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Printing fix","ಮುದ್ರಣ ತಿದ್ದುಪಡಿ")+':</b> '+K("The privacy notice and pop-ups no longer print on every page.","ಗೌಪ್ಯತಾ ಸೂಚನೆ ಮತ್ತು ಪಾಪ್‌ಅಪ್‌ಗಳು ಇನ್ನು ಪ್ರತಿ ಪುಟದಲ್ಲಿ ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ.")+'</li>'+
+      '<li><b>'+K("Round icons","ದುಂಡನೆಯ ಐಕಾನ್‌ಗಳು")+':</b> '+K("One icon set on tabs, sub-tabs and main buttons, with labels kept, a clear active state and 44 px touch targets.","ಟ್ಯಾಬ್, ಉಪ-ಟ್ಯಾಬ್ ಮತ್ತು ಮುಖ್ಯ ಬಟನ್‌ಗಳಲ್ಲಿ ಒಂದೇ ಐಕಾನ್ ಸೆಟ್; ಹೆಸರುಗಳು ಉಳಿದಿವೆ, ಸ್ಪಷ್ಟ ಸಕ್ರಿಯ ಸ್ಥಿತಿ ಮತ್ತು 44 px ಸ್ಪರ್ಶ ಗಾತ್ರ.")+'</li>'+
+      '<li><b>'+K("Privacy notice v1.2","ಗೌಪ್ಯತಾ ಸೂಚನೆ v1.2")+':</b> '+K("Now also mentions the unknown-time choice and the widget place; Erase and Withdraw now clear the widget place too.","ಈಗ ತಿಳಿದಿಲ್ಲದ ಸಮಯದ ಆಯ್ಕೆ ಮತ್ತು ವಿಜೆಟ್ ಸ್ಥಳವನ್ನೂ ತಿಳಿಸುತ್ತದೆ; ಅಳಿಸಿ ಮತ್ತು ಹಿಂಪಡೆಯಿರಿ ವಿಜೆಟ್ ಸ್ಥಳವನ್ನೂ ತೆರವುಗೊಳಿಸುತ್ತವೆ.")+'</li>'+
+    '</ul></div>';
+  }
   if(val==="v155"){
     return '<div class="ug-box"><ul class="ug-list">'+
       '<li><b>'+K("Refined design: calm night and light views","ಸುಧಾರಿತ ವಿನ್ಯಾಸ: ಶಾಂತ ರಾತ್ರಿ ಮತ್ತು ಹಗಲು ನೋಟ")+':</b> '+K("New “Royal Indigo & Antique Gold” design system: Sacred Ivory for light view and Royal Midnight for night view, one colour identity, no glow or shine, fine Vedic lattice pattern, solid cards, higher text contrast.","ಹೊಸ “ರಾಯಲ್ ಇಂಡಿಗೋ ಮತ್ತು ಪ್ರಾಚೀನ ಚಿನ್ನ” ವಿನ್ಯಾಸ: ಹಗಲಿಗೆ ಸ್ಯಾಕ್ರೆಡ್ ಐವರಿ, ರಾತ್ರಿಗೆ ರಾಯಲ್ ಮಿಡ್‌ನೈಟ್, ಒಂದೇ ಬಣ್ಣ ಗುರುತು, ಹೊಳಪು ಇಲ್ಲ, ಸೂಕ್ಷ್ಮ ವೈದಿಕ ಜಾಲರಿ, ಘನ ಕಾರ್ಡ್‌ಗಳು, ಹೆಚ್ಚಿನ ಅಕ್ಷರ ಸ್ಪಷ್ಟತೆ.")+'</li>'+
@@ -300,8 +312,8 @@ function drawSettings0(){
   h+='<h3>'+K("What’s new in the update","ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಹೊಸದೇನಿದೆ")+'</h3>'+
     '<select id="whatsNewSel" style="border-radius:999px;padding:8px 14px">'+
       '<option value=""'+(whatsNewSelVal===""?' selected':'')+'>'+K("— Select to view what’s new —","— ಹೊಸದೇನಿದೆ ನೋಡಲು ಆರಿಸಿ —")+'</option>'+
-      '<option value="v155"'+(whatsNewSelVal==="v155"?' selected':'')+'>'+K("v15.5 (Latest) — Refined Design, Foldables, Widget, Your Hours, Health & Finance, Condition Guide","v15.5 (ಹೊಸದು) — ಸುಧಾರಿತ ವಿನ್ಯಾಸ, ಫೋಲ್ಡಬಲ್, ವಿಜೆಟ್, ನಿಮ್ಮ ಗಂಟೆಗಳು, ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು, ತೊಂದರೆ ಮಾರ್ಗದರ್ಶಿ")+'</option>'+
-      '<option value="v15"'+(whatsNewSelVal==="v15"?' selected':'')+'>'+K("v15.0 — New Design, Moon Phase & Panchanga for Any Date","v15.0 — ಹೊಸ ವಿನ್ಯಾಸ, ಚಂದ್ರ ಕಲೆ ಮತ್ತು ಯಾವುದೇ ದಿನಾಂಕದ ಪಂಚಾಂಗ")+'</option>'+
+      '<option value="v160"'+(whatsNewSelVal==="v160"?' selected':'')+'>'+K("v16.0 (Latest) — Purushartha, Unknown Birth Time, Round Icons, A4 Print","v16.0 (ಹೊಸದು) — ಪುರುಷಾರ್ಥ, ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ, ದುಂಡನೆಯ ಐಕಾನ್, A4 ಮುದ್ರಣ")+'</option>'+
+      '<option value="v155"'+(whatsNewSelVal==="v155"?' selected':'')+'>'+K("v15.5 — Refined Design, Foldables, Widget, Your Hours, Health & Finance, Condition Guide","v15.5 — ಸುಧಾರಿತ ವಿನ್ಯಾಸ, ಫೋಲ್ಡಬಲ್, ವಿಜೆಟ್, ನಿಮ್ಮ ಗಂಟೆಗಳು, ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು, ತೊಂದರೆ ಮಾರ್ಗದರ್ಶಿ")+'</option>'+
     '</select>'+whatsNewDetailsHtml(whatsNewSelVal);
 
   h+='<h3>'+K("Demo of features & User guide","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ ಮತ್ತು ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+'</h3><div class="pills">'+
@@ -381,7 +393,7 @@ function drawSettings0(){
           '<div class="pav" data-shopen="'+i+'">'+esc(ini)+'</div>'+
           '<div class="pinfo" data-shopen="'+i+'">'+
             '<div class="pname">'+(isAct?'✔ ':'')+(p.pin?'<span style="color:var(--accent)">★ </span>':'')+esc(p.name||t("unnamed"))+'</div>'+
-            '<div class="pmeta">'+z(p.d)+"-"+z(p.mo)+"-"+p.y+' · '+z(p.hh)+":"+z(p.mm)+'</div>'+
+            '<div class="pmeta">'+z(p.d)+"-"+z(p.mo)+"-"+p.y+' · '+(p.tu?K("time unknown","ಸಮಯ ಗೊತ್ತಿಲ್ಲ"):z(p.hh)+":"+z(p.mm)+(p.ta?K(" (approx.)"," (ಅಂದಾಜು)"):""))+'</div>'+
             '<div class="pbadges">'+badges+'</div>'+
           '</div>'+
           '<div class="pacts">'+

@@ -141,8 +141,10 @@ function drawQR(){
   var d=getDefault(),h="",tk="";
   h+='<div class="card noprint"><h2>'+t("q_title")+' <span class="badge mid">BETA</span></h2><p class="muted" style="margin:0">'+t("q_intro")+'</p></div>';
   h+='<div class="card noprint"><h2>'+t("q_mine")+'</h2>';
-  if(d){try{tk=tokenOf(compute(d),roleOf(d),shareName)}catch(e){tk=""}}
-  if(!d||!tk){
+  if(d&&!tuOf(d)){try{tk=tokenOf(compute(d),roleOf(d),shareName)}catch(e){tk=""}}
+  if(d&&tuOf(d)){
+    h+='<p class="err">'+K("The default profile has no reliable birth time. The match QR carries the Lagna, so it cannot be made until the time is added.","ಡೀಫಾಲ್ಟ್ ಪ್ರೊಫೈಲ್‌ಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಜನ್ಮ ಸಮಯವಿಲ್ಲ. ಹೊಂದಾಣಿಕೆ QR ನಲ್ಲಿ ಲಗ್ನ ಇರುತ್ತದೆ; ಸಮಯ ಸೇರಿಸುವವರೆಗೆ ಅದನ್ನು ಮಾಡಲಾಗುವುದಿಲ್ಲ.")+'</p><div class="btns"><button class="btn sm" id="qrGo">'+t("q_goprofile")+'</button></div>';
+  }else if(!d||!tk){
     h+='<p class="muted">'+t("q_nodefault")+'</p><div class="btns"><button class="btn sm" id="qrGo">'+t("q_goprofile")+'</button></div>';
   }else{
     h+='<div class="qrwrap"><canvas id="qrCanvas" class="qrcanvas" role="img" aria-label="QR"></canvas><div>'+
@@ -265,7 +267,7 @@ function privateHtml(R,tk,d,flagged,checks){
   if(tk.ay!==d.ayan)h+='<p class="err">'+t("ay_warn")+'</p>';
   h+='<div class="score"><span class="muted">'+t("total")+'</span><big>'+fnum(R.total)+'<small style="font-size:22px;color:var(--muted)"> / 36</small></big><div class="lvl '+lvl+'">'+t("lvl_"+lvl)+'</div>';
   if(R.effective!==R.total)h+='<p class="muted" style="margin:8px 0 0">'+t("eff_score")+': <b>'+fnum(R.effective)+' / 36</b> — '+t("lvl_"+effLvl)+'</p>';
-  h+='</div><div class="btns noprint"><button class="btn ghost sm" data-print="1">'+t("print")+'</button></div></div>';
+  h+='</div><div class="btns noprint"><button class="btn ghost sm" data-print="1">'+ico("print")+"<span class=\"lb\">"+t("print")+"</span>"+'</button></div></div>';
   /* ashtakoota score */
   h+='<div class="card priv"><h2>'+t("r_koota")+'</h2><div class="scroll"><table><tr><th>'+t("th_koota")+'</th><th>'+t("th_score")+'</th><th></th></tr>';
   KEYS.forEach(function(k){
