@@ -90,9 +90,9 @@ for(const [w,h] of [[360,740],[1100,800]])for(const lang of ["en","kn"])for(cons
 /* 8. fresh install works offline */
 {const ctx=await b.newContext({viewport:{width:900,height:900}});const p=await ctx.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(e.message));
  await p.goto(URL);await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await p.waitForTimeout(1500);
- const keys=await p.evaluate(()=>caches.keys());ok("service worker cache created: "+keys.join(","),keys.some(k=>k==="sanatana-panchanga-v16.0.0"),keys.join());
- const assets=await p.evaluate(async()=>{const c=await caches.open("sanatana-panchanga-v16.0.0");return (await c.keys()).map(r=>new URL(r.url).pathname)});
- ok("new v16 files are cached",["/css/v16.css","/js/icons.js","/js/pu-data.js","/js/purushartha.js"].every(f=>assets.includes(f)),assets.length+"");
+ const keys=await p.evaluate(()=>caches.keys());ok("service worker cache created: "+keys.join(","),keys.some(k=>k==="sanatana-panchanga-v16.1.0"),keys.join());
+ const assets=await p.evaluate(async()=>{const c=await caches.open("sanatana-panchanga-v16.1.0");return (await c.keys()).map(r=>new URL(r.url).pathname)});
+ ok("new v16 files are cached",["/css/v16.css","/js/icons.js","/js/pu-data.js","/js/purushartha.js","/js/home-settings.js"].every(f=>assets.includes(f)),assets.length+"");
  await ctx.setOffline(true);await p.reload();await p.waitForTimeout(800);
  ok("app loads offline",await p.evaluate(()=>!!document.getElementById("tabs")));
  await p.click("#welcome").catch(()=>{});await p.waitForTimeout(1000);
@@ -111,12 +111,50 @@ if(process.env.OLD_DIR&&fs.existsSync(process.env.OLD_DIR)){
  ok("v15.5 installed first: "+oldv.join(","),oldv.some(k=>/v15\.5/.test(k)),oldv.join());await ctx.close();
  ROOT=NEW;ctx=await pw.chromium.launchPersistentContext(ud,{viewport:{width:900,height:900}});p=ctx.pages()[0]||await ctx.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(e.message));
  await p.goto(URL);await p.waitForTimeout(2500);await p.reload();await p.waitForTimeout(1200);
- const nk=await p.evaluate(()=>caches.keys());ok("after update the v16.0.0 cache is active and the old one removed: "+nk.join(","),nk.length===1&&nk[0]==="sanatana-panchanga-v16.0.0",nk.join());
+ const nk=await p.evaluate(()=>caches.keys());ok("after update the v16.1.0 cache is active and the old one removed: "+nk.join(","),nk.length===1&&nk[0]==="sanatana-panchanga-v16.1.0",nk.join());
  await p.click("#welcome").catch(()=>{});await p.waitForTimeout(900);
  ok("saved profile survives the update",await p.evaluate(()=>{try{return JSON.parse(localStorage.getItem("jd-profiles"))[0].name==="Old Profile"}catch(e){return false}}));
  await p.click("#langsw button[data-l=en]");await p.click('#tabs button[data-t="health"]');await p.waitForTimeout(500);
  ok("Purushartha lists the old profile and renders",await p.evaluate(()=>/Old Profile/.test(document.querySelector("#puProf")?.innerText||""))&&!!await p.$("#puBody"));
  ok("no JS errors after update",p.errs.length===0,p.errs.join("|"));await ctx.close();fs.rmSync(ud,{recursive:true,force:true});
 }else skip.push("update-from-v15.5 test skipped (set OLD_DIR to a v15.5 tree)");
+/* 10. v16.1: planet display, widget switch, add to home screen, demo */
+for(const lang of ["en","kn"]){
+ const {ctx,p}=await boot(b,{viewport:{width:390,height:844}});await open(p,URL,lang,false);await calc(p,"1990-05-15","08:30");
+ await p.click("#profBtn");await p.waitForTimeout(500);
+ ok("Settings has planet display options ("+lang+")",(await p.$$("[data-pm]")).length===3);
+ for(const m of ["full","abbr","image"]){await p.click(`[data-pm="${m}"]`);await p.waitForTimeout(250);
+  ok(`planet mode ${m} saved (${lang})`,await p.evaluate(x=>localStorage.getItem("jd-planet")===x&&PLANET_MODE===x,m))}
+ await p.click('[data-pm="image"]');await p.click("#shClose");await p.click('#tabs button[data-t="chart"]');await p.waitForTimeout(400);
+ const nImg=await p.$$eval("#chartsBox svg.chart .pimg",a=>a.length);
+ ok(`image mode draws planet images in the chart (${lang})`,nImg>=9,nImg);
+ ok("image mode: gradients defined inside each chart",await p.$$eval("#chartsBox svg.chart",a=>a.every(x=>x.querySelector("radialGradient"))));
+ await p.click('#chartsBox .pimg[data-p="Ju"]');ok("tapping a planet image selects it",await p.evaluate(()=>selP==="Ju"));
+ ok("no horizontal scroll in image mode",!await overflow(p));
+ await p.click("#profBtn");await p.click('[data-pm="full"]');await p.click("#shClose");await p.waitForTimeout(300);
+ ok("full-name mode shows full names",await p.$$eval("#chartsBox svg.chart text.pfull",a=>a.length>0&&a.some(t=>t.textContent.length>3)));
+ ok("no horizontal scroll in full-name mode",!await overflow(p));
+ await p.click("#profBtn");await p.click('[data-pm="abbr"]');
+ ok("widget switch and Add buttons exist",!!await p.$('[data-wg="on"]')&&!!await p.$('[data-a2="app"]')&&!!await p.$('[data-a2="widget"]'));
+ await p.click('[data-wg="off"]');await p.waitForTimeout(300);
+ ok("widget off: stored and Add widget disabled",await p.evaluate(()=>localStorage.getItem("jd-widget")==="off")&&!await p.$('[data-a2="widget"]')&&!!await p.$(".a2btns button[disabled]"));
+ ok("Add app shows steps when no install prompt",await (async()=>{await p.click('[data-a2="app"]');await p.waitForTimeout(400);return p.$eval("#a2Det",e=>e.open)})());
+ const wp=await ctx.newPage();await wp.goto(URL.replace("index.html","widget.html"));await wp.waitForTimeout(500);
+ await wp.evaluate(()=>localStorage.setItem("jd-lang","en"));await wp.reload();await wp.waitForTimeout(500);
+ ok(`widget page shows the off note when switched off (${lang})`,!!await wp.$(".wff")&&!await wp.$("#wNow *"));
+ await p.click('[data-wg="on"]');await p.waitForTimeout(300);await wp.reload();await wp.waitForTimeout(800);
+ ok("widget page renders when switched on",!!await wp.$("#wNow *")&&!await wp.$(".wff"));
+ await wp.goto(URL.replace("index.html","widget.html")+"?add=1");await wp.waitForTimeout(600);
+ ok("widget page shows add-to-home-screen steps with ?add=1",!!await wp.$(".wadd li"));
+ ok("Add-now button stays hidden when the browser offers no install prompt",await wp.$eval("#wAddBtn",e=>getComputedStyle(e).display==="none"));
+ ok(`no JS errors (v16.1 settings, ${lang})`,p.errs.length===0&&(wp.errs||[]).length===0,p.errs.join("|"));await ctx.close()}
+{const {ctx,p}=await boot(b,{viewport:{width:390,height:844}});await open(p,URL,"en",false);
+ await p.click("#profBtn");await p.click('[data-demo="on"]');let steps=0,bad=0;
+ const total=await p.evaluate(()=>DEMO_STEPS.length);
+ for(let i=0;i<total;i++){await p.evaluate(i=>renderDemoStep(i),i);await p.waitForTimeout(400);
+  const t=await p.$eval(".demo-title",e=>e.textContent).catch(()=>"");if(t)steps++;else bad++}
+ ok(`demo: all ${total} steps render (14 expected)`,total===14&&bad===0&&steps===total,total+" "+bad);
+ ok("demo mentions Purushartha, planet display and widget/home screen",await p.evaluate(()=>DEMO_STEPS.map(s=>s.en.join(" ")).join(" ")).then(t=>/Purushartha/.test(t)&&/Planet Display/.test(t)&&/Add to Home Screen/.test(t)));
+ ok("no JS errors (demo)",p.errs.length===0,p.errs.join("|"));await ctx.close()}
 await b.close();srv.close();
 console.log(`\n${pass} passed, ${fail} failed`);skip.forEach(s=>console.log("SKIPPED:",s));process.exit(fail?1:0)})();

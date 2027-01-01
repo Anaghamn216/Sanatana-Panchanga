@@ -1,5 +1,12 @@
 # Changelog
 
+## v16.1 — Settings: planet display, widget switch, add to home screen
+- Settings → **Planets in the Kundali**: abbreviations (default), full names or realistic planet images (inline SVG, offline). Applies to every chart (D1–D60, Bhāva Chalita), the graha table and the aspect chips; tapping a planet still shows its Dṛṣṭi in every mode. Saved on the device as a preference.
+- Settings → **Widgets & home screen**: widget On/Off (the widget page shows a "turned off" note when off), **Add app** and **Add widget** buttons with steps for iPhone, Android and computers. Browsers cannot create native phone widgets; "Add widget" puts the compact widget page on the home screen as its own icon.
+- Feature demo now has 14 steps and covers Moon of the day, Purushartha, unknown birth time, planet display, widget switch and Add to Home Screen. What's New keeps v16.1 and v16.0; user guide updated.
+- Privacy notice v1.3 lists the new preferences (chart style, planet display, widget on/off). They are not personal data; no re-consent is needed.
+- Service worker v16.1.0 caches `js/home-settings.js`.
+
 ## v16.0 — Purushartha, unknown birth time, round icons, A4 print
 - New **Purushartha / ಪುರುಷಾರ್ಥ** tab (replaces the Health & Finance tab; Health & Finance is kept unchanged inside it). Dharma, Artha, Kama and Moksha, each with four sub-tabs including a Timeline. Readings show chart factors, dasha and transit periods, positives, challenges, precautions, practical guidance, optional free or low-cost remedies and why the reading appears. Marriage matching stays in the Matching tab (a link is provided).
 - **Print / Save as PDF** for the whole Purushartha tab: A4, light background, birth details, ayanamsa, date and disclaimer.

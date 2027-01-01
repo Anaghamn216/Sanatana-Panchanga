@@ -44,7 +44,9 @@ var ICONS={
   info:'<circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4M12 7.6h.01"/>',
   remedy:'<path d="M12 3.6c1.6 3 5.4 4.2 5.4 8.6a5.4 5.4 0 0 1-10.8 0C6.6 9.6 8 8.8 8.8 7c1 .8 1.4 1.8 1.4 2.8 1-1.4 1.4-3.6 1.8-6.2Z"/>',
   clock:'<circle cx="12" cy="12" r="9.2"/><path d="M12 6.4V12l3.8 2.4"/>',
-  calendar:'<rect x="3.8" y="5" width="16.4" height="15.2" rx="3"/><path d="M3.8 10h16.4M8.4 3.2v3.6M15.6 3.2v3.6"/>'
+  calendar:'<rect x="3.8" y="5" width="16.4" height="15.2" rx="3"/><path d="M3.8 10h16.4M8.4 3.2v3.6M15.6 3.2v3.6"/>',
+  install:'<rect x="6.2" y="2.8" width="11.6" height="18.4" rx="3"/><path d="M12 8v6M9.2 11.4 12 14.2l2.8-2.8M10.4 18h3.2"/>',
+  widget:'<rect x="3.6" y="3.6" width="7.4" height="7.4" rx="2.2"/><rect x="13" y="3.6" width="7.4" height="7.4" rx="2.2"/><rect x="3.6" y="13" width="7.4" height="7.4" rx="2.2"/><path d="M16.7 13.6v6.2M13.6 16.7h6.2"/>'
 };
 function ico(name,cls){
   var p=ICONS[name];if(!p)return "";
@@ -70,4 +72,48 @@ function v16Icons(){
   if(pv)pv.setAttribute("aria-label",K("Previous day","ಹಿಂದಿನ ದಿನ"));
   if(nx)nx.setAttribute("aria-label",K("Next day","ಮುಂದಿನ ದಿನ"));
   var pb=$("#profBtn");if(pb)pb.setAttribute("aria-label",K("Profile and settings","ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್"));
+}
+
+/* ---------- v16.1: realistic planet images (inline SVG, no files, works offline) ----------
+   Every image is drawn in a 22x22 box centred on 0,0. Gradient ids are made unique per drawing (uid) so that
+   a chart inside a hidden tab never breaks another chart's gradients. */
+var _pgN=0;
+function planetUid(){_pgN=(_pgN+1)%100000;return "pg"+_pgN}
+function planetDefs(u){
+  function rg(id,cx,cy,r,st){return '<radialGradient id="'+u+id+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'">'+st.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'"'+(s[2]!==undefined?' stop-opacity="'+s[2]+'"':'')+'/>'}).join("")+'</radialGradient>'}
+  function lg(id,st){return '<linearGradient id="'+u+id+'" x1="0" y1="0" x2="0" y2="1">'+st.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'"/>'}).join("")+'</linearGradient>'}
+  return '<defs>'+
+    rg("Su",".5",".5",".5",[[0,"#fffbd0"],[.5,"#ffc21a"],[1,"#f26a00"]])+
+    rg("Sg",".5",".5",".5",[[.55,"#ffb000",.6],[1,"#ffb000",0]])+
+    rg("Mo",".38",".34",".8",[[0,"#fbfaf4"],[.6,"#cfcec6"],[1,"#8e8d88"]])+
+    rg("Ma",".38",".34",".8",[[0,"#f39a70"],[.55,"#bb4b2c"],[1,"#6a2412"]])+
+    rg("Me",".38",".34",".8",[[0,"#dedbd3"],[.55,"#9d988f"],[1,"#5f5b55"]])+
+    rg("Ve",".38",".34",".8",[[0,"#fff4d2"],[.55,"#e8c57e"],[1,"#b08a45"]])+
+    lg("Ju",[[0,"#e9d5b6"],[.14,"#d2a877"],[.26,"#f2e4cb"],[.4,"#c98b55"],[.52,"#ecd9bb"],[.66,"#b9794a"],[.8,"#ead2aa"],[1,"#c7a17a"]])+
+    lg("Sa",[[0,"#efe0b0"],[.3,"#d9bf82"],[.5,"#f0e3b9"],[.75,"#c9a864"],[1,"#b08f4e"]])+
+    rg("Ra",".38",".32",".8",[[0,"#7a58ad"],[.55,"#34205f"],[1,"#0e0820"]])+
+    rg("Ke",".38",".32",".8",[[0,"#a8977f"],[.55,"#54402f"],[1,"#1a120d"]])+
+    rg("sh",".35",".3",".85",[[0,"#ffffff",.38],[.45,"#000000",0],[1,"#000000",.6]])+
+  '</defs>';
+}
+function planetArt(k,u){
+  var sh=function(r){return '<circle r="'+r+'" fill="url(#'+u+'sh)"/>'};
+  var crat=function(a){return a.map(function(c){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#3a3a36" opacity=".28"/>'}).join("")};
+  switch(k){
+    case "Su":return '<circle r="10.5" fill="url(#'+u+'Sg)"/><circle r="7.6" fill="url(#'+u+'Su)"/>';
+    case "Mo":return '<circle r="9" fill="url(#'+u+'Mo)"/>'+crat([[-3,-2.2,1.7],[2.6,1.6,2.1],[-1,4.4,1.2],[4.4,-3.6,1.2],[-4.6,2.6,1]])+sh(9);
+    case "Ma":return '<circle r="8.6" fill="url(#'+u+'Ma)"/><ellipse cy="-7" rx="3" ry="1.2" fill="#fff" opacity=".8"/><ellipse cx="-2.4" cy="1.2" rx="3.6" ry="1.7" fill="#5a1c0a" opacity=".35"/><ellipse cx="3.2" cy="3.4" rx="2.2" ry="1.1" fill="#5a1c0a" opacity=".25"/>'+sh(8.6);
+    case "Me":return '<circle r="7.2" fill="url(#'+u+'Me)"/>'+crat([[-2.4,-1.8,1.4],[2.4,1.4,1.7],[-0.8,3.6,1],[3.4,-3,.9]])+sh(7.2);
+    case "Ju":return '<clipPath id="'+u+'cJ"><circle r="9.6"/></clipPath><g clip-path="url(#'+u+'cJ)"><rect x="-10" y="-10" width="20" height="20" fill="url(#'+u+'Ju)"/><ellipse cx="3.2" cy="3.4" rx="2.3" ry="1.3" fill="#b5432a" opacity=".85"/></g>'+sh(9.6);
+    case "Ve":return '<circle r="8.6" fill="url(#'+u+'Ve)"/><path d="M-6.5-2Q-2-5.4 2-2T7-1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><path d="M-7 2.6Q-2.5 0 1.5 3T7.4 3" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/>'+sh(8.6);
+    case "Sa":return '<g transform="rotate(-20)"><ellipse rx="10.6" ry="3.2" fill="none" stroke="#b39657" stroke-width="1.5"/></g><clipPath id="'+u+'cS"><circle r="6.4"/></clipPath><g clip-path="url(#'+u+'cS)"><rect x="-7" y="-7" width="14" height="14" fill="url(#'+u+'Sa)"/></g>'+sh(6.4)+'<g transform="rotate(-20)"><path d="M-10.6 0A10.6 3.2 0 0 0 10.6 0" fill="none" stroke="#e6cf94" stroke-width="1.6"/></g>';
+    case "Ra":return '<circle r="8.6" fill="url(#'+u+'Ra)"/>'+sh(8.6)+'<g fill="none" stroke="#f3eaff" stroke-width="1.3" stroke-linecap="round"><path d="M-3.4 2.4V-.4A3.4 3.4 0 0 1 3.4-.4V2.4"/></g><circle cx="-3.4" cy="3.5" r="1.1" fill="#f3eaff"/><circle cx="3.4" cy="3.5" r="1.1" fill="#f3eaff"/>';
+    case "Ke":return '<circle r="8.6" fill="url(#'+u+'Ke)"/>'+sh(8.6)+'<g fill="none" stroke="#f7ecd9" stroke-width="1.3" stroke-linecap="round"><path d="M-3.4-2.4V.4A3.4 3.4 0 0 0 3.4.4V-2.4"/></g><circle cx="-3.4" cy="-3.5" r="1.1" fill="#f7ecd9"/><circle cx="3.4" cy="-3.5" r="1.1" fill="#f7ecd9"/>';
+  }
+  return "";
+}
+/* standalone inline icon (tables, chips, Settings preview) */
+function planetIcon(k,px,label){
+  var u=planetUid();px=px||22;
+  return '<svg class="pico" width="'+px+'" height="'+px+'" viewBox="-11 -11 22 22" role="img" aria-label="'+(label||k)+'" focusable="false">'+planetDefs(u)+planetArt(k,u)+'</svg>';
 }

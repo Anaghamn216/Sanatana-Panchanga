@@ -2,12 +2,13 @@
 
 Offline Vedic astrology and panchanga web app in **English and Kannada** — a small static site (HTML + CSS + JavaScript files, no build step) that runs entirely in your browser. No server, no account, no tracking.
 
-**Version 16.0** · Installable (PWA) · Works offline · MIT licensed
+**Version 16.1** · Installable (PWA) · Works offline · MIT licensed
 
 ## Features
 - **Panchanga** — today's vara, tithi, nakshatra, yoga, karana, sunrise/sunset, transits, personal day reading on your birth chart.
 - **Jyotisha** — horoscope with North/South charts, grahas, Avakahada, Bhāva Chalita, Vimshottari daśā, Aṣṭakavarga, yogas & doshas, **Predictions** (pick a year → daśā–bhukti, Jupiter/Saturn/Rahu transits, Sāḍe Sāti and a category-wise reading).
 - **Purushartha** — Dharma (education, exams & skills, mentors & duties), Artha (career, jobs & business, income & wealth), Kama (relationship, marriage, family) and Moksha (inclination, sadhana, pilgrimage), each with a Timeline, plus **Health & Finance**. Every reading lists the chart factors used, dasha and transit periods, positives, challenges, precautions, practical guidance, optional free remedies and why it appears. Marriage matching stays in the Matching tab. **Print / Save as PDF** prints the whole tab on A4.
+- **Settings** — planet display in the Kundali (abbreviations, full names or realistic planet images), widget on/off, and Add to Home Screen (app and widget) with steps for iPhone, Android and computers.
 - **Unknown birth time** — leave the time empty or tick "unknown / approximate"; results that need the exact time are hidden with a note.
 - **Matching** — 36-guṇa Ashtakoota, Manglik, 7th-house / D9 / Upapada insights, and **private QR matching** (below).
 - **Profiles** — save many; the first one is your **default (main) profile** (⌂ to change). It auto-loads and pre-fills Matching.
@@ -92,7 +93,8 @@ js/safety.js          input validation, crash guard, print handler
 js/panlib.js          shared panchanga helpers (hourly, widget)
 js/hourly.js          24-hour timings
 js/health.js          Health & Finance (shown inside Purushartha)
-js/icons.js           one round inline SVG icon set
+js/icons.js           one round inline SVG icon set and planet images
+js/home-settings.js   Settings: planet display, widget on/off, add to home screen
 js/pu-data.js         Purushartha text and rules data (English, Kannada)
 js/purushartha.js     Purushartha tab, readings, timelines and print
 js/widget.js          home-screen widget page script

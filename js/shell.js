@@ -161,9 +161,34 @@ var DEMO_STEPS=[
     kn:["8. ವರ್ಷ ಭವಿಷ್ಯ","ಜ್ಯೋತಿಷ್ಯ → ಭವಿಷ್ಯ ತೆರೆಯಿರಿ, ಯಾವುದೇ ವರ್ಷ ಆರಿಸಿ. ನಿಮ್ಮ ಕುಂಡಲಿಯ ಆಧಾರದ ಮೇಲೆ ದಶೆ, ವೃತ್ತಿ, ಹಣ, ಸಂಬಂಧ, ಕುಟುಂಬ, ಆರೋಗ್ಯ, ಎಚ್ಚರ, ಸಲಹೆ ಮತ್ತು ಸಿದ್ಧತೆ ಓದಿ."]
   },
   {
+    tab:"today",sel:".moonCard",
+    en:["9. Moon of the Day & Your Hours","The Moon card shows the phase, illumination, age, sign, nakshatra and the next full and new Moon. Below it, hour-by-hour timings mark good, neutral and avoid hours for your chart."],
+    kn:["9. ದಿನದ ಚಂದ್ರ ಮತ್ತು ನಿಮ್ಮ ಗಂಟೆಗಳು","ಚಂದ್ರ ಕಾರ್ಡ್ ಹಂತ, ಪ್ರಕಾಶ, ವಯಸ್ಸು, ರಾಶಿ, ನಕ್ಷತ್ರ ಮತ್ತು ಮುಂದಿನ ಪೂರ್ಣ ಹಾಗೂ ಅಮಾವಾಸ್ಯೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಕೆಳಗೆ ನಿಮ್ಮ ಜಾತಕಕ್ಕೆ ಶುಭ, ಸಾಮಾನ್ಯ ಮತ್ತು ತಪ್ಪಿಸಬೇಕಾದ ಗಂಟೆಗಳ ಸಮಯವಿದೆ."]
+  },
+  {
+    tab:"health",sel:"#puRoot",
+    en:["10. Purushartha","Dharma, Artha, Kama and Moksha readings, each with a Timeline, plus Health & Finance. Every reading lists the chart factors, dasha and transit periods, positives, challenges, precautions and practical guidance. Use Print / Save as PDF for the whole tab."],
+    kn:["10. ಪುರುಷಾರ್ಥ","ಧರ್ಮ, ಅರ್ಥ, ಕಾಮ ಮತ್ತು ಮೋಕ್ಷ ವಿಶ್ಲೇಷಣೆ, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಕಾಲರೇಖೆ, ಜೊತೆಗೆ ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು. ಪ್ರತಿ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಜಾತಕ ಅಂಶಗಳು, ದಶಾ ಮತ್ತು ಸಂಚಾರ ಅವಧಿಗಳು, ಧನಾತ್ಮಕ, ಸವಾಲು, ಮುನ್ನೆಚ್ಚರಿಕೆ ಮತ್ತು ಸಲಹೆ ಇರುತ್ತವೆ. ಪೂರ್ಣ ಟ್ಯಾಬ್‌ಗೆ ಮುದ್ರಿಸಿ / PDF ಬಳಸಿ."]
+  },
+  {
+    tab:"chart",jsub:"charts",sel:'label[for="timeUnk"]',
+    en:["11. Unknown Birth Time","The birth time is no longer pre-filled. Leave it empty or tick “unknown / approximate”; results that need the exact time (Lagna, houses, divisional charts, predictions) stay hidden with a clear note."],
+    kn:["11. ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ","ಜನ್ಮ ಸಮಯ ಇನ್ನು ಮೊದಲೇ ತುಂಬಿರುವುದಿಲ್ಲ. ಖಾಲಿ ಬಿಡಿ ಅಥವಾ “ತಿಳಿದಿಲ್ಲ / ಅಂದಾಜು” ಗುರುತಿಸಿ; ನಿಖರ ಸಮಯ ಬೇಕಾದ ಫಲಿತಾಂಶಗಳು (ಲಗ್ನ, ಭಾವ, ವರ್ಗ ಕುಂಡಲಿ, ಭವಿಷ್ಯ) ಸ್ಪಷ್ಟ ಟಿಪ್ಪಣಿಯೊಂದಿಗೆ ಮರೆಯಾಗಿರುತ್ತವೆ."]
+  },
+  {
+    tab:"chart",jsub:"charts",sel:"#chartsBox",
+    en:["12. Planet Display in the Kundali","Settings → Planets in the Kundali: show planets as abbreviations, full names or realistic planet images. It applies to every chart, the graha table and the aspect chips."],
+    kn:["12. ಕುಂಡಲಿಯಲ್ಲಿ ಗ್ರಹ ಪ್ರದರ್ಶನ","ಸೆಟ್ಟಿಂಗ್ಸ್ → ಕುಂಡಲಿಯಲ್ಲಿ ಗ್ರಹಗಳು: ಗ್ರಹಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತ ರೂಪ, ಪೂರ್ಣ ಹೆಸರು ಅಥವಾ ನೈಜ ಗ್ರಹ ಚಿತ್ರಗಳಾಗಿ ತೋರಿಸಿ. ಎಲ್ಲ ಚಕ್ರಗಳು, ಗ್ರಹ ಕೋಷ್ಟಕ ಮತ್ತು ದೃಷ್ಟಿ ಚಿಪ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ."]
+  },
+  {
+    tab:"today",sel:"#profBtn",
+    en:["13. Widget On/Off & Add to Home Screen","Open Settings (top-right avatar) → Widgets & home screen. Switch the Today widget on or off, and use Add app or Add widget with steps for iPhone, Android and computers."],
+    kn:["13. ವಿಜೆಟ್ ಆನ್/ಆಫ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ","ಸೆಟ್ಟಿಂಗ್ಸ್ (ಮೇಲಿನ ಬಲದ ಅವತಾರ) → ವಿಜೆಟ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್ ತೆರೆಯಿರಿ. ಇಂದಿನ ವಿಜೆಟ್ ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ; iPhone, Android ಮತ್ತು ಕಂಪ್ಯೂಟರ್ ಹಂತಗಳೊಂದಿಗೆ ಆಪ್ ಅಥವಾ ವಿಜೆಟ್ ಸೇರಿಸಿ."]
+  },
+  {
     tab:"today",sel:"#pvLink",
-    en:["9. Privacy, Install & Offline","Everything stays on your device (DPDP Act 2023). Export, erase or withdraw consent in Settings → Privacy & data, contact the developer there, and install the app to use it fully offline."],
-    kn:["9. ಗೌಪ್ಯತೆ, ಇನ್‌ಸ್ಟಾಲ್ ಮತ್ತು ಆಫ್‌ಲೈನ್","ಎಲ್ಲಾ ಮಾಹಿತಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ (DPDP ಕಾಯ್ದೆ 2023). ಸೆಟ್ಟಿಂಗ್ಸ್ → ಗೌಪ್ಯತೆ ಮತ್ತು ಮಾಹಿತಿಯಲ್ಲಿ ರಫ್ತು, ಅಳಿಸುವಿಕೆ ಅಥವಾ ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ; ಅಲ್ಲೇ ಡೆವಲಪರ್ ಸಂಪರ್ಕ; ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಆಫ್‌ಲೈನ್ ಬಳಸಿ."]
+    en:["14. Privacy, Install & Offline","Everything stays on your device (DPDP Act 2023). Export, erase or withdraw consent in Settings → Privacy & data, contact the developer there, and install the app to use it fully offline."],
+    kn:["14. ಗೌಪ್ಯತೆ, ಇನ್‌ಸ್ಟಾಲ್ ಮತ್ತು ಆಫ್‌ಲೈನ್","ಎಲ್ಲಾ ಮಾಹಿತಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ (DPDP ಕಾಯ್ದೆ 2023). ಸೆಟ್ಟಿಂಗ್ಸ್ → ಗೌಪ್ಯತೆ ಮತ್ತು ಮಾಹಿತಿಯಲ್ಲಿ ರಫ್ತು, ಅಳಿಸುವಿಕೆ ಅಥವಾ ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ; ಅಲ್ಲೇ ಡೆವಲಪರ್ ಸಂಪರ್ಕ; ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಆಫ್‌ಲೈನ್ ಬಳಸಿ."]
   }
 ];
 function clearDemoHl(){
@@ -177,10 +202,10 @@ function renderDemoStep(idx){
   var tb=$('#tabs button[data-t="'+st.tab+'"]');
   if(tb&&activeTab!==st.tab)tb.click();
   /* Ensure sample chart is calculated if Jyotisha tab has no active chart yet */
-  if(st.tab==="chart"&&!current){
+  if((st.tab==="chart"||st.tab==="health")&&!current){
     try{
       var sample={name:K("Demo Chart (Bengaluru)","ಡೆಮೊ ಜಾತಕ (ಬೆಂಗಳೂರು)"),y:1995,mo:5,d:14,hh:8,mm:30,ss:0,lat:12.9716,lon:77.5946,tz:5.5,ayan:$("#ayan").value||"lahiri",gender:"m",cat:"self"};
-      fillFields("",sample);render(compute(sample));
+      fillFields("",sample);render(compute(sample));if(st.tab==="health"&&typeof renderPurushartha==="function")renderPurushartha();
     }catch(e){}
   }
   if(st.tab==="chart"&&st.jsub&&current){
@@ -240,16 +265,25 @@ function userGuideHtml(){
     [K("6. Year Predictions","6. ವರ್ಷ ಭವಿಷ್ಯ"),K("Jyotisha → Predictions: choose a year for a reading based on your Daśā and transits.","ಜ್ಯೋತಿಷ್ಯ → ಭವಿಷ್ಯ: ವರ್ಷ ಆರಿಸಿ; ನಿಮ್ಮ ದಶೆ ಮತ್ತು ಗೋಚಾರದ ಆಧಾರದ ಭವಿಷ್ಯ ಓದಿ.")],
     [K("7. Privacy & Contact","7. ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ"),K("Bottom of Settings: export, erase or withdraw consent, read the privacy notice, and contact the developer.","ಸೆಟ್ಟಿಂಗ್ಸ್ ಕೆಳಗೆ: ರಫ್ತು, ಅಳಿಸಿ, ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಿರಿ, ಗೌಪ್ಯತಾ ಸೂಚನೆ ಓದಿ ಮತ್ತು ಡೆವಲಪರ್ ಸಂಪರ್ಕಿಸಿ.")],
     [K("9. Purushartha","9. ಪುರುಷಾರ್ಥ"),K("Purushartha tab: pick a saved profile, then Dharma, Artha, Kama, Moksha or Health & Finance. Each reading shows the chart factors, dasha and transit periods, positives, challenges, precautions and guidance. Use Print / Save as PDF for the full tab. Birth time unknown? Leave it empty; time-dependent results stay hidden.","ಪುರುಷಾರ್ಥ ಟ್ಯಾಬ್: ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಆರಿಸಿ, ನಂತರ ಧರ್ಮ, ಅರ್ಥ, ಕಾಮ, ಮೋಕ್ಷ ಅಥವಾ ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು. ಪ್ರತಿ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಜಾತಕ ಅಂಶಗಳು, ದಶಾ ಮತ್ತು ಸಂಚಾರ ಅವಧಿಗಳು, ಧನಾತ್ಮಕ, ಸವಾಲು, ಮುನ್ನೆಚ್ಚರಿಕೆ ಮತ್ತು ಸಲಹೆ ಇರುತ್ತವೆ. ಪೂರ್ಣ ಟ್ಯಾಬ್‌ಗೆ ಮುದ್ರಿಸಿ / PDF ಬಳಸಿ. ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲವೇ? ಖಾಲಿ ಬಿಡಿ; ಸಮಯ ಆಧಾರಿತ ಫಲಿತಾಂಶಗಳು ಮರೆಯಾಗಿರುತ್ತವೆ.")],
+    [K("10. Planets, Widget & Home Screen","10. ಗ್ರಹಗಳು, ವಿಜೆಟ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್"),K("Settings → Planets in the Kundali: choose abbreviations, full names or planet images. Settings → Widgets & home screen: switch the Today widget on or off, and use Add app or Add widget to place them on your home screen (steps are shown for iPhone, Android and computers).","ಸೆಟ್ಟಿಂಗ್ಸ್ → ಕುಂಡಲಿಯಲ್ಲಿ ಗ್ರಹಗಳು: ಸಂಕ್ಷಿಪ್ತ ರೂಪ, ಪೂರ್ಣ ಹೆಸರು ಅಥವಾ ಗ್ರಹ ಚಿತ್ರಗಳನ್ನು ಆರಿಸಿ. ಸೆಟ್ಟಿಂಗ್ಸ್ → ವಿಜೆಟ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್: ಇಂದಿನ ವಿಜೆಟ್ ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ; ಆಪ್ ಅಥವಾ ವಿಜೆಟ್ ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಲು “ಆಪ್ ಸೇರಿಸಿ” ಅಥವಾ “ವಿಜೆಟ್ ಸೇರಿಸಿ” ಬಳಸಿ (iPhone, Android ಮತ್ತು ಕಂಪ್ಯೂಟರ್‌ಗೆ ಹಂತಗಳಿವೆ).")],
     [K("8. Appearance & Offline Backup","8. ವಿನ್ಯಾಸ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್"),K("Customize Light/Dark mode, Blur & Solid glass opacity, Elastic Stretch motion, 12 color themes, and export/share profiles offline via JSON or URL link.","ಹಗಲು/ರಾತ್ರಿ ಮೋಡ್, ಮಸುಕು ಮತ್ತು ಘನತೆ (Blur & Solid), ಸ್ಟ್ರೆಚ್ ಪರಿಣಾಮ, 12 ಬಣ್ಣದ ಥೀಮ್‌ಗಳನ್ನು ಬದಲಿಸಿ ಮತ್ತು JSON ಅಥವಾ ಲಿಂಕ್ ಮೂಲಕ ಪ್ರೊಫೈಲ್ ಬ್ಯಾಕಪ್ ಮಾಡಿ.")]
   ];
   return '<div class="ug-box"><ul class="ug-list">'+items.map(function(it){
     return '<li><b>'+esc(it[0])+':</b> '+esc(it[1])+'</li>';
   }).join("")+'</ul></div>';
 }
-var APP_VERSION="v16.0";
+var APP_VERSION="v16.1";
 var whatsNewSelVal="";
 function whatsNewDetailsHtml(val){
   if(!val)return "";
+  if(val==="v161"){
+    return '<div class="ug-box"><ul class="ug-list">'+
+      '<li><b>'+K("Planets in the Kundali","ಕುಂಡಲಿಯಲ್ಲಿ ಗ್ರಹಗಳು")+':</b> '+K("Settings → Planets in the Kundali: show planets as abbreviations (default), full names, or realistic planet images. It applies to every chart (D1–D60, Bhāva Chalita), the graha table and the aspect chips. Tap a planet in any mode to see its Dṛṣṭi.","ಸೆಟ್ಟಿಂಗ್ಸ್ → ಕುಂಡಲಿಯಲ್ಲಿ ಗ್ರಹಗಳು: ಗ್ರಹಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತ ರೂಪ (ಡೀಫಾಲ್ಟ್), ಪೂರ್ಣ ಹೆಸರು ಅಥವಾ ನೈಜ ಗ್ರಹ ಚಿತ್ರಗಳಾಗಿ ತೋರಿಸಿ. ಎಲ್ಲ ಚಕ್ರಗಳು (D1–D60, ಭಾವ ಚಲಿತ), ಗ್ರಹ ಕೋಷ್ಟಕ ಮತ್ತು ದೃಷ್ಟಿ ಚಿಪ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ. ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ ಗ್ರಹ ಒತ್ತಿ ಅದರ ದೃಷ್ಟಿ ನೋಡಿ.")+'</li>'+
+      '<li><b>'+K("Widget on / off","ವಿಜೆಟ್ ಆನ್ / ಆಫ್")+':</b> '+K("Settings → Widgets & home screen: switch the Today widget on or off. When it is off, the widget page only shows a “turned off” note.","ಸೆಟ್ಟಿಂಗ್ಸ್ → ವಿಜೆಟ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್: ಇಂದಿನ ವಿಜೆಟ್ ಅನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ. ಆಫ್ ಇದ್ದಾಗ ವಿಜೆಟ್ ಪುಟ “ಆಫ್ ಆಗಿದೆ” ಎಂಬ ಟಿಪ್ಪಣಿ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Add to Home Screen","ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ")+':</b> '+K("Settings has “Add app” and “Add widget” buttons, with steps for iPhone, Android and computers. Browsers cannot create the native widgets of the phone widget screen; “Add widget” puts the widget page on your home screen as its own icon.","ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ “ಆಪ್ ಸೇರಿಸಿ” ಮತ್ತು “ವಿಜೆಟ್ ಸೇರಿಸಿ” ಬಟನ್‌ಗಳು, iPhone, Android ಮತ್ತು ಕಂಪ್ಯೂಟರ್‌ಗಳ ಹಂತಗಳೊಂದಿಗೆ ಇವೆ. ಫೋನ್ ವಿಜೆಟ್ ಪರದೆಯ ನೇಟಿವ್ ವಿಜೆಟ್‌ಗಳನ್ನು ಬ್ರೌಸರ್ ರಚಿಸಲಾಗದು; “ವಿಜೆಟ್ ಸೇರಿಸಿ” ವಿಜೆಟ್ ಪುಟವನ್ನು ಪ್ರತ್ಯೇಕ ಐಕಾನ್ ಆಗಿ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಹಾಕುತ್ತದೆ.")+'</li>'+
+      '<li><b>'+K("Demo updated","ಡೆಮೊ ನವೀಕರಣ")+':</b> '+K("The feature demo now also covers Purushartha, the unknown-birth-time option, planet display, the widget switch and Add to Home Screen.","ವೈಶಿಷ್ಟ್ಯ ಡೆಮೊ ಈಗ ಪುರುಷಾರ್ಥ, ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ ಆಯ್ಕೆ, ಗ್ರಹ ಪ್ರದರ್ಶನ, ವಿಜೆಟ್ ಸ್ವಿಚ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸುವುದನ್ನೂ ತೋರಿಸುತ್ತದೆ.")+'</li>'+
+    '</ul></div>';
+  }
   if(val==="v160"){
     return '<div class="ug-box"><ul class="ug-list">'+
       '<li><b>'+K("Purushartha tab","ಪುರುಷಾರ್ಥ ಟ್ಯಾಬ್")+':</b> '+K("The Health & Finance tab is now Purushartha with Dharma (education, exams, mentors), Artha (career, jobs, income), Kama (relationship, marriage, family) and Moksha (inclination, sadhana, pilgrimage), each with a Timeline. Health & Finance sits inside it, unchanged. Every reading lists the chart factors used, dasha and transit periods, positives, challenges, precautions, practical guidance, optional free remedies and why it appears. For matching, it links to the Matching tab.","ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು ಟ್ಯಾಬ್ ಈಗ ಪುರುಷಾರ್ಥ: ಧರ್ಮ (ವಿದ್ಯೆ, ಪರೀಕ್ಷೆ, ಗುರುಗಳು), ಅರ್ಥ (ವೃತ್ತಿ, ಉದ್ಯೋಗ, ಆದಾಯ), ಕಾಮ (ಸಂಬಂಧ, ವಿವಾಹ, ಕುಟುಂಬ) ಮತ್ತು ಮೋಕ್ಷ (ಒಲವು, ಸಾಧನೆ, ತೀರ್ಥಯಾತ್ರೆ), ಪ್ರತಿಯೊಂದಕ್ಕೂ ಕಾಲರೇಖೆ. ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು ಇದರೊಳಗೇ ಬದಲಾಗದೆ ಇದೆ. ಪ್ರತಿ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಬಳಸಿದ ಜಾತಕ ಅಂಶಗಳು, ದಶಾ ಮತ್ತು ಸಂಚಾರ ಅವಧಿಗಳು, ಧನಾತ್ಮಕ, ಸವಾಲು, ಮುನ್ನೆಚ್ಚರಿಕೆ, ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ, ಐಚ್ಛಿಕ ಉಚಿತ ಪರಿಹಾರ ಮತ್ತು ಕಾರಣ ಇರುತ್ತವೆ. ಹೊಂದಾಣಿಕೆಗೆ ಹೊಂದಾಣಿಕೆ ಟ್ಯಾಬ್‌ಗೆ ಲಿಂಕ್ ಇದೆ.")+'</li>'+
@@ -312,8 +346,8 @@ function drawSettings0(){
   h+='<h3>'+K("What’s new in the update","ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಹೊಸದೇನಿದೆ")+'</h3>'+
     '<select id="whatsNewSel" style="border-radius:999px;padding:8px 14px">'+
       '<option value=""'+(whatsNewSelVal===""?' selected':'')+'>'+K("— Select to view what’s new —","— ಹೊಸದೇನಿದೆ ನೋಡಲು ಆರಿಸಿ —")+'</option>'+
-      '<option value="v160"'+(whatsNewSelVal==="v160"?' selected':'')+'>'+K("v16.0 (Latest) — Purushartha, Unknown Birth Time, Round Icons, A4 Print","v16.0 (ಹೊಸದು) — ಪುರುಷಾರ್ಥ, ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ, ದುಂಡನೆಯ ಐಕಾನ್, A4 ಮುದ್ರಣ")+'</option>'+
-      '<option value="v155"'+(whatsNewSelVal==="v155"?' selected':'')+'>'+K("v15.5 — Refined Design, Foldables, Widget, Your Hours, Health & Finance, Condition Guide","v15.5 — ಸುಧಾರಿತ ವಿನ್ಯಾಸ, ಫೋಲ್ಡಬಲ್, ವಿಜೆಟ್, ನಿಮ್ಮ ಗಂಟೆಗಳು, ಆರೋಗ್ಯ ಮತ್ತು ಹಣಕಾಸು, ತೊಂದರೆ ಮಾರ್ಗದರ್ಶಿ")+'</option>'+
+      '<option value="v161"'+(whatsNewSelVal==="v161"?' selected':'')+'>'+K("v16.1 (Latest) — Planet Display, Widget Switch, Add to Home Screen","v16.1 (ಹೊಸದು) — ಗ್ರಹ ಪ್ರದರ್ಶನ, ವಿಜೆಟ್ ಸ್ವಿಚ್, ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ")+'</option>'+
+      '<option value="v160"'+(whatsNewSelVal==="v160"?' selected':'')+'>'+K("v16.0 — Purushartha, Unknown Birth Time, Round Icons, A4 Print","v16.0 — ಪುರುಷಾರ್ಥ, ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ, ದುಂಡನೆಯ ಐಕಾನ್, A4 ಮುದ್ರಣ")+'</option>'+
     '</select>'+whatsNewDetailsHtml(whatsNewSelVal);
 
   h+='<h3>'+K("Demo of features & User guide","ವೈಶಿಷ್ಟ್ಯಗಳ ಡೆಮೊ ಮತ್ತು ಬಳಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ")+'</h3><div class="pills">'+
@@ -350,6 +384,8 @@ function drawSettings0(){
   h+='<h3>'+K("Font style","ಅಕ್ಷರ ಶೈಲಿ")+'</h3><div class="pills">'+FONTS.map(function(fn){return '<button data-fn="'+fn[0]+'" class="'+(fnt===fn[0]?'on':'')+'">'+K(fn[1],fn[2])+'</button>'}).join("")+'</div>';
   h+='<h3>'+K("Text size","ಅಕ್ಷರ ಗಾತ್ರ")+'</h3><div class="pills">'+FS.map(function(f){return '<button data-fs="'+f[0]+'" class="'+(fs===f[0]?'on':'')+'">'+f[1]+'</button>'}).join("")+'</div>';
   h+='<h3>'+K("Chart style","ಕುಂಡಲಿ ಶೈಲಿ")+'</h3><div class="pills"><button data-cs="north" class="'+(chartStyle==="north"?'on':'')+'">'+t("north")+'</button><button data-cs="south" class="'+(chartStyle==="south"?'on':'')+'">'+t("south")+'</button></div>';
+  h+=planetSettingsHtml();
+  h+=homeSettingsHtml();
   h+='<div class="set-sec">'+K("Privacy & contact","ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂಪರ್ಕ")+'</div>';
   h+=privacySettingsHtml();
   h+='<div class="credit">'+K('✦ This app was designed by <b>Anagha M N</b> with the help of <b>Claude</b>.','✦ ಈ ಆ್ಯಪ್ ಅನ್ನು <b>ಅನಘ ಎಂ. ಎನ್.</b> ಅವರು <b>Claude</b> ಸಹಾಯದಿಂದ ವಿನ್ಯಾಸಗೊಳಿಸಿದ್ದಾರೆ.')+'</div></div>';
@@ -529,6 +565,7 @@ function drawSettings0(){
   $$("[data-fn]",sheetEl).forEach(function(b){b.onclick=function(){setFont(b.dataset.fn);drawSettings()}});
   $$("[data-fs]",sheetEl).forEach(function(b){b.onclick=function(){setFs(b.dataset.fs);drawSettings()}});
   $$("[data-cs]",sheetEl).forEach(function(b){b.onclick=function(){chartStyle=b.dataset.cs;store("jd-style",chartStyle);if(current)render(current);if(activeTab==="today")renderToday();drawSettings()}});
+  bindHomeSettings();
 }
 function openSettings(){drawSettings();sheetEl.classList.add("open");document.body.classList.add("noscroll")}
 function closeSettings(){sheetEl.classList.remove("open");document.body.classList.remove("noscroll")}

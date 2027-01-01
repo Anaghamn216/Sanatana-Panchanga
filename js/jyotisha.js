@@ -23,7 +23,7 @@ function grahaTable(c){
   var tu=tuOf(c);
   var all=(tu?[]:[["As",{lon:c.asc,retro:false}]]).concat(ORDER.map(function(k){return [k,c.g[k]]}));
   all.forEach(function(e){
-    var k=e[0],g=e[1],s=signOf(g.lon),nk=nakOf(g.lon),nm=k==="As"?t("lagna_name"):gn(k)+(lang==="en"?" ("+k+")":"");
+    var k=e[0],g=e[1],s=signOf(g.lon),nk=nakOf(g.lon),nm=k==="As"?t("lagna_name"):(planetMode()==="image"?planetIcon(k,20,gn(k)):"")+gn(k)+(lang==="en"?" ("+k+")":"");
     var rt=(k==="Ra"||k==="Ke")?'<span class="muted">R</span>':(g.retro?'<span class="retro">R</span>':"");
     var rHouse=((s-as+12)%12)+1;
     var bHouse=k==="As"?1:bc.planets[k].bhava;

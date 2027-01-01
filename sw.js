@@ -1,5 +1,5 @@
 /* Sanatana Panchanga — offline service worker (cache-first, no network calls with user data) */
-const VERSION = "v16.0.0";
+const VERSION = "v16.1.0";
 const CACHE = "sanatana-panchanga-" + VERSION;
 const ASSETS = [
   "./",
@@ -23,6 +23,7 @@ const ASSETS = [
   "./js/icons.js",
   "./js/pu-data.js",
   "./js/purushartha.js",
+  "./js/home-settings.js",
   "./js/widget.js",
   "./js/vendor/qrcode-generator.js",
   "./js/vendor/jsqr.js",

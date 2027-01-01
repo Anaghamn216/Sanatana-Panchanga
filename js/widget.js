@@ -92,8 +92,32 @@ function sel(h,plan,center){
   if(center){var el=box.children[h];if(el)box.scrollLeft=Math.max(0,el.offsetLeft-box.offsetLeft-box.clientWidth/2+el.offsetWidth/2)}
 }
 function setLang(l){lang=l;try{localStorage.setItem("jd-lang",l)}catch(e){}fillCities();render()}
+var _wBip=null;
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();_wBip=e;var bt=$("#wAddBtn");if(bt)bt.hidden=false});
+function wOff(){
+  var g=$("#wg");if(!g)return;
+  g.innerHTML='<section class="wff" role="status"><h2>'+K("Widget is turned off","ವಿಜೆಟ್ ಆಫ್ ಆಗಿದೆ")+'</h2><p>'+K("Turn it on in the app: Settings → Widgets & home screen. Nothing is shown here until then.","ಆಪ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ: ಸೆಟ್ಟಿಂಗ್ಸ್ → ವಿಜೆಟ್ ಮತ್ತು ಹೋಮ್ ಸ್ಕ್ರೀನ್. ಅಲ್ಲಿಯವರೆಗೆ ಇಲ್ಲಿ ಏನೂ ತೋರಿಸುವುದಿಲ್ಲ.")+'</p>'+
+    '<a href="index.html">'+K("Open the app","ಆಪ್ ತೆರೆಯಿರಿ")+'</a><button type="button" id="wOnBtn" class="alt">'+K("Turn on here","ಇಲ್ಲಿ ಆನ್ ಮಾಡಿ")+'</button></section>';
+  var b=$("#wOnBtn");if(b)b.onclick=function(){ss_("jd-widget","on");location.reload()};
+}
+function wAddBanner(){
+  var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+  var rows=[[ios,K("iPhone / iPad (Safari)","iPhone / iPad (Safari)"),K("Tap Share, then “Add to Home Screen”.","Share ಒತ್ತಿ, ನಂತರ “Add to Home Screen”.")],
+    [and,K("Android (Chrome)","Android (Chrome)"),K("Tap ⋮, then “Install app” or “Add to Home screen”.","⋮ ಒತ್ತಿ, ನಂತರ “Install app” ಅಥವಾ “Add to Home screen”.")],
+    [!ios&&!and,K("Computer (Chrome / Edge)","ಕಂಪ್ಯೂಟರ್ (Chrome / Edge)"),K("Use the install icon in the address bar.","ವಿಳಾಸ ಪಟ್ಟಿಯ ಇನ್‌ಸ್ಟಾಲ್ ಐಕಾನ್ ಬಳಸಿ.")]];
+  rows.sort(function(a,b){return (b[0]?1:0)-(a[0]?1:0)});
+  var d=document.createElement("section");d.className="wadd";
+  d.innerHTML='<b>'+K("Add this widget to your home screen","ಈ ವಿಜೆಟ್ ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ")+'</b><button type="button" id="wAddBtn" hidden>'+K("Add now","ಈಗ ಸೇರಿಸಿ")+'</button><ul>'+
+    rows.map(function(r){return '<li'+(r[0]?' class="me"':'')+'>'+r[1]+': '+r[2]+'</li>'}).join("")+'</ul>';
+  var g=$("#wg");g.insertBefore(d,g.firstChild.nextSibling);
+  var bt=$("#wAddBtn");bt.hidden=!_wBip;
+  bt.onclick=function(){if(_wBip){var p=_wBip;_wBip=null;p.prompt();bt.hidden=true}};
+}
+addEventListener("storage",function(e){if(e.key==="jd-widget")location.reload()});
 document.addEventListener("DOMContentLoaded",function(){
+  if(sv("jd-widget")==="off"){wOff();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});return}
   loadPlace();fillCities();
+  if(/[?&]add=1/.test(location.search))wAddBanner();
   $("#wLang").onclick=function(e){var l=e.target.getAttribute&&e.target.getAttribute("data-l");if(l)setLang(l)};
   $("#wCfg").onclick=function(){var p=$("#wPick");p.hidden=!p.hidden;this.setAttribute("aria-expanded",String(!p.hidden))};
   $("#wCity").onchange=function(){

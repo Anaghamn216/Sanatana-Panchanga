@@ -1,14 +1,42 @@
 /* Sanatana Panchanga — SVG charts, Shodashavarga, Bhava Chalita */
 "use strict";
 /* ---------- SVG charts ---------- */
-function planetLabel(k,g){return ab(k)+(g.retro&&k!=="Ra"&&k!=="Ke"?"ʳ":"")}
-function textBlock(cx,cy,num,items){
-  var rows=[],i;
+/* v16.1: planet display mode chosen in Settings: "abbr" (default), "full" or "image" */
+var PLANET_MODE=(function(){var m=store("jd-planet");return m==="full"||m==="image"?m:"abbr"})();
+function planetMode(){return PLANET_MODE}
+function planetLabel(k,g){return (PLANET_MODE==="full"?gn(k):ab(k))+(g.retro&&k!=="Ra"&&k!=="Ke"?"ʳ":"")}
+var _pgChart="";
+function imgBlock(cx,cy,num,items){
+  var u=_pgChart,rows=[],i,s="";
   for(i=0;i<items.length;i+=3)rows.push(items.slice(i,i+3));
+  var total=14+rows.length*22,y0=cy-total/2+8;
+  s+='<text class="sn" x="'+cx+'" y="'+y0+'" text-anchor="middle">'+esc(num)+'</text>';
+  rows.forEach(function(r,j){
+    var yy=y0+14+j*22,x0=cx-(r.length-1)*12.5;
+    r.forEach(function(it,m){
+      var x=x0+m*25;
+      if(typeof it==="string"){s+='<text class="pl" x="'+x+'" y="'+(yy+4)+'" text-anchor="middle">'+esc(it)+'</text>';return}
+      var retro=it.s.indexOf("ʳ")>-1,shift=it.s.indexOf("*")>-1,nm=gn(it.k)+(retro?" ("+K("retrograde","ವಕ್ರಿ")+")":"");
+      s+='<g class="tp pimg'+(it.k===selP?' sel':'')+'" data-p="'+it.k+'" transform="translate('+x.toFixed(1)+' '+yy.toFixed(1)+')"><title>'+esc(nm)+'</title>'+
+        '<circle class="ring" r="12.5" fill="transparent"/>'+planetArt(it.k,u)+
+        (retro||shift?'<text class="rmk" x="8" y="10" text-anchor="middle">'+(retro?"R":"")+(shift?"*":"")+'</text>':'')+'</g>';
+    });
+  });
+  return s;
+}
+function textBlock(cx,cy,num,items){
+  if(PLANET_MODE==="image")return imgBlock(cx,cy,num,items);
+  var rows=[],i,per=PLANET_MODE==="full"?2:3;
+  if(PLANET_MODE==="full"){
+    /* pack names into rows that stay inside the house (about 13 characters a row) */
+    var cur=[],len=0;
+    items.forEach(function(it){var l=(typeof it==="string"?it:it.s).length;if(cur.length&&len+1+l>13){rows.push(cur);cur=[];len=0}cur.push(it);len+=(len?1:0)+l});
+    if(cur.length)rows.push(cur);
+  }else for(i=0;i<items.length;i+=per)rows.push(items.slice(i,i+per));
   var n=rows.length+1,y0=cy-(n-1)*8,s="";
   s+='<text class="sn" x="'+cx+'" y="'+y0+'" text-anchor="middle">'+esc(num)+'</text>';
   rows.forEach(function(r,j){
-    s+='<text class="pl" x="'+cx+'" y="'+(y0+16*(j+1))+'" text-anchor="middle">'+r.map(function(it){
+    s+='<text class="pl'+(PLANET_MODE==="full"?' pfull':'')+'" x="'+cx+'" y="'+(y0+16*(j+1))+'" text-anchor="middle">'+r.map(function(it){
       if(typeof it==="string")return esc(it);
       return '<tspan class="tp'+(it.k===selP?' sel':'')+'" data-p="'+it.k+'">'+esc(it.s)+'</tspan>';
     }).join(" ")+'</text>';
@@ -19,9 +47,9 @@ var selP=null;
 var NPOLY=["200,0 300,100 200,200 100,100","0,0 200,0 100,100","0,0 100,100 0,200","100,100 200,200 100,300 0,200","0,200 100,300 0,400","0,400 100,300 200,400","100,300 200,200 300,300 200,400","200,400 300,300 400,400","400,400 300,300 400,200","300,100 400,200 300,300 200,200","400,200 300,100 400,0","400,0 300,100 200,0"];
 function hlClass(sg,hl){if(!hl)return "";if(sg===hl.own)return "hs-own";return hl.asp.indexOf(sg)>-1?"hs-asp":""}
 function northChart(signItems,lagnaSign,title,hl){
-  var polys=["200,0 300,100 200,200 100,100"];
+  var polys=["200,0 300,100 200,200 100,100"];_pgChart=planetUid();
   var lab=[[200,95],[100,38],[38,100],[100,200],[38,300],[100,362],[200,305],[300,362],[362,300],[300,200],[362,100],[300,38]];
-  var s='<svg class="chart" viewBox="0 0 400 400" role="img" aria-label="'+esc(title)+'"><rect class="bg" width="400" height="400"/>';
+  var s='<svg class="chart" viewBox="0 0 400 400" role="img" aria-label="'+esc(title)+'">'+(PLANET_MODE==="image"?planetDefs(_pgChart):"")+'<rect class="bg" width="400" height="400"/>';
   s+='<polygon class="asc" points="'+polys[0]+'"/>';
   for(var q=0;q<12;q++){var c0=hlClass((lagnaSign+q)%12,hl);if(c0)s+='<polygon class="'+c0+'" points="'+NPOLY[q]+'"/>'}
   s+='<rect class="ln" x="1" y="1" width="398" height="398"/><path class="ln" d="M0 0L400 400M400 0L0 400M200 0L400 200L200 400L0 200Z"/>';
@@ -32,8 +60,9 @@ function northChart(signItems,lagnaSign,title,hl){
   return s+'</svg>';
 }
 function southChart(signItems,lagnaSign,title,center,hl){
+  _pgChart=planetUid();
   var pos={11:[0,0],0:[1,0],1:[2,0],2:[3,0],10:[0,1],3:[3,1],9:[0,2],4:[3,2],8:[0,3],7:[1,3],6:[2,3],5:[3,3]};
-  var s='<svg class="chart" viewBox="0 0 400 400" role="img" aria-label="'+esc(title)+'"><rect class="bg" width="400" height="400"/>';
+  var s='<svg class="chart" viewBox="0 0 400 400" role="img" aria-label="'+esc(title)+'">'+(PLANET_MODE==="image"?planetDefs(_pgChart):"")+'<rect class="bg" width="400" height="400"/>';
   s+='<rect class="asc" x="'+pos[lagnaSign][0]*100+'" y="'+pos[lagnaSign][1]*100+'" width="100" height="100"/>';
   for(var q=0;q<12;q++){var c0=hlClass(q,hl);if(c0)s+='<rect class="'+c0+'" x="'+pos[q][0]*100+'" y="'+pos[q][1]*100+'" width="100" height="100"/>'}
   s+='<rect class="ln" x="1" y="1" width="398" height="398"/><path class="ln" d="M100 0V400M200 0V100M200 300V400M300 0V400M0 100H400M0 200H100M300 200H400M0 300H400"/>';
@@ -363,7 +392,7 @@ function chartsHtml(c){
 }
 function drishtiHtml(c){
   var h='<div class="chips noprint">';
-  ORDER.forEach(function(k){h+='<button class="chip'+(k===selP?' on':'')+'" data-p="'+k+'">'+gn(k)+'</button>'});
+  ORDER.forEach(function(k){h+='<button class="chip'+(k===selP?' on':'')+'" data-p="'+k+'">'+(PLANET_MODE==="image"?planetIcon(k,18,gn(k))+' ':'')+gn(k)+'</button>'});
   h+='</div>';
   if(!selP)return h+'<p class="note" style="margin-top:4px">'+t("dr_hint")+'</p>';
   h+='<div class="drishti"><h3>'+t("dr_title",{p:gn(selP)})+'</h3>';

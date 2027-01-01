@@ -110,3 +110,24 @@ html:root[data-theme] .moonCard .muted,html:root[data-theme] .moonCard small,htm
 html:root[data-theme] .moonCard .fact{background:#242236!important;border:1px solid #3d3a58!important}
 html:root[data-theme] .moonCard .fact span{color:#B8B1D8!important}
 html:root[data-theme] .moonCard .fact b{color:#FFFFFF!important}
+
+/* ---------- v16.1: planet display + widgets & home screen ---------- */
+svg .pfull{font-size:11px;font-weight:600}
+svg .tp.pimg{cursor:pointer}
+svg .tp.pimg .ring{stroke:none;stroke-width:1.6}
+svg .tp.pimg:hover .ring{stroke:var(--accent)}
+svg .tp.pimg.sel .ring{stroke:var(--accent);stroke-width:2.2;fill:var(--accent-soft,rgba(255,190,60,.2))}
+svg .tp.pimg .rmk{font-size:8px;font-weight:800;fill:var(--accent-ink,var(--accent))}
+svg .tp.pimg:hover,svg .tp.pimg.sel{fill:inherit;text-decoration:none}
+.pico{display:inline-block;vertical-align:-5px;margin-right:4px;flex:none}
+.chip .pico{vertical-align:-4px;margin-right:2px}
+.pmPrev{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;padding:10px;border:1px solid var(--border,var(--line));border-radius:14px;background:var(--surface-2,var(--soft))}
+.pmPrev .pvw{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px}
+.pmPrev .pvw.txt{padding:2px 8px;border-radius:999px;font-weight:700;font-size:13px;background:var(--surface,transparent);border:1px solid var(--border,var(--line))}
+.a2btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.a2btns .btn{text-decoration:none}
+.a2btns .btn[disabled]{opacity:.5;cursor:not-allowed}
+.a2list{margin:6px 0 0;padding-left:1.1em;line-height:1.5}
+.a2list li.me{font-weight:600}
+.a2ok{color:var(--success,#2e7d32)}
+.pills button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--accent)}

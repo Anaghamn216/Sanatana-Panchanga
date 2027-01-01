@@ -72,3 +72,12 @@ section,.wgh{background:#1C1B2B!important;border:1px solid var(--line)!important
 .wmoon svg{filter:none}
 .wpick select{background:#11111D}
 .wh.now{box-shadow:none;outline:2px solid var(--gold)}
+
+/* v16.1: widget off note and add-to-home-screen banner */
+.wff{margin:24px auto;max-width:420px;padding:22px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);text-align:center;color:#f3efe7}
+.wff h2{margin:0 0 8px;font-size:20px}.wff p{margin:6px 0 14px;line-height:1.5;color:#d6d0e6}
+.wff a,.wff button,.wadd a,.wadd button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;margin:4px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:#E3BD72;color:#1B1405;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.wff a.alt{background:transparent;color:#f3efe7}
+.wadd{margin:10px 0;padding:14px;border-radius:16px;background:rgba(227,189,114,.14);border:1px solid rgba(227,189,114,.5);color:#f3efe7}
+.wadd b{display:block;margin-bottom:6px}.wadd ul{margin:6px 0 0;padding-left:1.1em;line-height:1.5}.wadd li.me{font-weight:700}
+.wadd [hidden],.wff [hidden]{display:none!important}
