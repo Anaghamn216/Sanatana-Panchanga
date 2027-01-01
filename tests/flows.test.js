@@ -90,8 +90,8 @@ for(const [w,h] of [[360,740],[1100,800]])for(const lang of ["en","kn"])for(cons
 /* 8. fresh install works offline */
 {const ctx=await b.newContext({viewport:{width:900,height:900}});const p=await ctx.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(e.message));
  await p.goto(URL);await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await p.waitForTimeout(1500);
- const keys=await p.evaluate(()=>caches.keys());ok("service worker cache created: "+keys.join(","),keys.some(k=>k==="sanatana-panchanga-v16.1.0"),keys.join());
- const assets=await p.evaluate(async()=>{const c=await caches.open("sanatana-panchanga-v16.1.0");return (await c.keys()).map(r=>new URL(r.url).pathname)});
+ const keys=await p.evaluate(()=>caches.keys());ok("service worker cache created: "+keys.join(","),keys.some(k=>k==="sanatana-panchanga-v16.1.1"),keys.join());
+ const assets=await p.evaluate(async()=>{const c=await caches.open("sanatana-panchanga-v16.1.1");return (await c.keys()).map(r=>new URL(r.url).pathname)});
  ok("new v16 files are cached",["/css/v16.css","/js/icons.js","/js/pu-data.js","/js/purushartha.js","/js/home-settings.js"].every(f=>assets.includes(f)),assets.length+"");
  await ctx.setOffline(true);await p.reload();await p.waitForTimeout(800);
  ok("app loads offline",await p.evaluate(()=>!!document.getElementById("tabs")));
@@ -111,7 +111,7 @@ if(process.env.OLD_DIR&&fs.existsSync(process.env.OLD_DIR)){
  ok("v15.5 installed first: "+oldv.join(","),oldv.some(k=>/v15\.5/.test(k)),oldv.join());await ctx.close();
  ROOT=NEW;ctx=await pw.chromium.launchPersistentContext(ud,{viewport:{width:900,height:900}});p=ctx.pages()[0]||await ctx.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(e.message));
  await p.goto(URL);await p.waitForTimeout(2500);await p.reload();await p.waitForTimeout(1200);
- const nk=await p.evaluate(()=>caches.keys());ok("after update the v16.1.0 cache is active and the old one removed: "+nk.join(","),nk.length===1&&nk[0]==="sanatana-panchanga-v16.1.0",nk.join());
+ const nk=await p.evaluate(()=>caches.keys());ok("after update the v16.1.1 cache is active and the old one removed: "+nk.join(","),nk.length===1&&nk[0]==="sanatana-panchanga-v16.1.1",nk.join());
  await p.click("#welcome").catch(()=>{});await p.waitForTimeout(900);
  ok("saved profile survives the update",await p.evaluate(()=>{try{return JSON.parse(localStorage.getItem("jd-profiles"))[0].name==="Old Profile"}catch(e){return false}}));
  await p.click("#langsw button[data-l=en]");await p.click('#tabs button[data-t="health"]');await p.waitForTimeout(500);

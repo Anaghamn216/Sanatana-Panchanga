@@ -132,7 +132,7 @@ function predictCard(c){
     '<label for="prYear">'+K("Select year","ವರ್ಷ ಆರಿಸಿ")+'</label><select id="prYear">'+
     yrs.map(function(y){return '<option value="'+y+'"'+(y===prYear?' selected':'')+'>'+y+(y===new Date().getFullYear()?K(" (this year)"," (ಈ ವರ್ಷ)"):'')+'</option>'}).join("")+'</select>'+
     '<div id="prBody" style="margin-top:12px">'+predictBody(c)+'</div>'+
-    '<p class="note">'+K("Traditional rule-based reading (daśā lord placement + Jupiter/Saturn gochara from the Moon). For education and reflection only — not a guarantee; consult a learned astrologer for important decisions.","ಸಾಂಪ್ರದಾಯಿಕ ನಿಯಮಾಧಾರಿತ ವಿಶ್ಲೇಷಣೆ (ದಶಾಧಿಪತಿ ಸ್ಥಾನ + ಚಂದ್ರನಿಂದ ಗುರು/ಶನಿ ಗೋಚಾರ). ಕೇವಲ ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಚಿಂತನೆಗಾಗಿ — ಖಾತರಿ ಅಲ್ಲ; ಮುಖ್ಯ ನಿರ್ಧಾರಗಳಿಗೆ ಅರ್ಹ ಜ್ಯೋತಿಷಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.")+'</p></div>';
+    '<p class="note">'+K("Traditional rule-based reading (daśā lord placement + Jupiter/Saturn gochara from the Moon). For reflection only; it is not a prediction of events. For health, legal or money decisions consult a qualified professional.","ಸಾಂಪ್ರದಾಯಿಕ ನಿಯಮಾಧಾರಿತ ವಿಶ್ಲೇಷಣೆ (ದಶಾಧಿಪತಿ ಸ್ಥಾನ + ಚಂದ್ರನಿಂದ ಗುರು/ಶನಿ ಗೋಚಾರ). ಚಿಂತನೆಗಾಗಿ ಮಾತ್ರ; ಘಟನೆಗಳ ಭವಿಷ್ಯ ಅಲ್ಲ. ಆರೋಗ್ಯ, ಕಾನೂನು ಅಥವಾ ಹಣದ ನಿರ್ಧಾರಕ್ಕೆ ತಜ್ಞರನ್ನು ಕೇಳಿ.")+'</p></div>';
   return h;
 }
 function bindPredict(){

@@ -150,7 +150,7 @@ function yogaDoshaCard(C){
   h+=cy.Y.length?'<ul class="tips">'+cy.Y.map(function(y){return '<li><span class="tg">✔ <b>'+K(y.en,y.kn)+'</b></span> – '+K(y.tx[0],y.tx[1])+'</li>'}).join("")+'</ul>':'<p class="muted">'+K("None of the yogas checked is present.","ಪರಿಶೀಲಿಸಿದ ಯಾವ ಯೋಗವೂ ಇಲ್ಲ.")+'</p>';
   h+='<h3 class="sech">'+K("Doshas","ದೋಷಗಳು")+'</h3>';
   h+=(rows||'<p><span class="badge ok">'+t("d_absent")+'</span> '+K("None of the doshas checked is present.","ಪರಿಶೀಲಿಸಿದ ಯಾವ ದೋಷವೂ ಇಲ್ಲ.")+'</p>')+tr;
-  h+='<p class="note">'+K("Traditional, simplified rules (see the Learn tab). Not a verdict – consult a learned astrologer for important decisions.","ಸಂಪ್ರದಾಯದ ಸರಳ ನಿಯಮಗಳು (ಕಲಿಕೆ ಟ್ಯಾಬ್ ನೋಡಿ). ತೀರ್ಪಲ್ಲ – ಮುಖ್ಯ ನಿರ್ಧಾರಕ್ಕೆ ಜ್ಯೋತಿಷಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.")+'</p></div>';
+  h+='<p class="note">'+K("Traditional, simplified rules (see the Learn tab). For reflection only; it is not a prediction of events. For health, legal or money decisions consult a qualified professional.","ಸಂಪ್ರದಾಯದ ಸರಳ ನಿಯಮಗಳು (ಕಲಿಕೆ ಟ್ಯಾಬ್ ನೋಡಿ). ಚಿಂತನೆಗಾಗಿ ಮಾತ್ರ; ಘಟನೆಗಳ ಭವಿಷ್ಯ ಅಲ್ಲ. ಆರೋಗ್ಯ, ಕಾನೂನು ಅಥವಾ ಹಣದ ನಿರ್ಧಾರಕ್ಕೆ ತಜ್ಞರನ್ನು ಕೇಳಿ.")+'</p></div>';
   return h;
 }
 
